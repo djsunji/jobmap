@@ -732,7 +732,7 @@ if(!window.L||!L.markerClusterGroup){
 const map=L.map("map",{zoomControl:false,minZoom:6,maxZoom:20,zoomSnap:.5,zoomDelta:1,wheelPxPerZoomLevel:90}).setView([47.3769,8.5417],11);
 L.control.zoom({position:"topright",zoomInTitle:"Hineinzoomen",zoomOutTitle:"Herauszoomen"}).addTo(map);
 L.control.scale({imperial:false,position:"bottomright"}).addTo(map);
-const ATTR_CARTO='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende &copy; <a href="https://carto.com/attributions">CARTO</a>';
+const ATTR_MAP='Karte &copy; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende';
 const esri=(svc,o)=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/"+svc+"/MapServer/tile/{z}/{y}/{x}",Object.assign({maxZoom:20,maxNativeZoom:19,attribution:"Bilder &copy; Esri, Maxar, Earthstar Geographics"},o||{}));
 const BORDER=[[7.59,47.59],[7.70,47.54],[7.95,47.55],[8.22,47.61],[8.43,47.57],[8.56,47.62],[8.41,47.66],[8.47,47.76],[8.61,47.80],[8.73,47.72],[8.86,47.66],[9.02,47.68],[9.18,47.66],[9.38,47.57],[9.53,47.48],[9.67,47.45],[9.56,47.30],[9.49,47.18],[9.48,47.06],[9.61,47.06],[9.87,47.02],[10.13,46.98],[10.39,47.00],[10.49,46.87],[10.43,46.76],[10.49,46.62],[10.45,46.53],[10.29,46.56],[10.13,46.43],[10.05,46.23],[9.95,46.38],[9.72,46.30],[9.52,46.31],[9.30,46.50],[9.25,46.28],[9.15,46.17],[9.07,45.95],[9.03,45.82],[8.93,45.84],[8.86,45.97],[8.72,46.10],[8.60,46.14],[8.45,46.22],[8.44,46.46],[8.30,46.40],[8.13,46.19],[8.00,46.00],[7.87,45.93],[7.54,45.98],[7.17,45.87],[7.04,45.93],[6.80,46.13],[6.86,46.28],[6.79,46.40],[6.52,46.45],[6.22,46.31],[6.30,46.25],[6.12,46.15],[5.96,46.13],[6.10,46.28],[6.06,46.42],[6.14,46.58],[6.43,46.76],[6.46,46.95],[6.70,47.03],[6.94,47.22],[6.96,47.29],[6.88,47.36],[6.97,47.49],[7.13,47.50],[7.20,47.44],[7.44,47.46],[7.51,47.52],[7.59,47.59]];
 const LAKE_POLYS=[
@@ -762,16 +762,18 @@ const outline=(()=>{
   LAKE_LINES.forEach(l=>g.addLayer(L.polyline(ll(l.p),{color:"#B5D3EC",weight:Math.max(3,l.w*2),lineCap:"round",lineJoin:"round",interactive:false})));
   PLACES.filter(p=>p[4]>=3).forEach(p=>g.addLayer(L.marker([p[2],p[3]],{interactive:false,keyboard:false,icon:L.divIcon({className:"jm-city"+(p[4]>=7?" big":""),html:esc(p[0]),iconSize:null})})));
   return g;})();
+// Ruhige Grau-Karten von Esri (frei nutzbar mit Quellenangabe, ohne Schlüssel)
+const grayMap=n=>L.layerGroup([esri("Canvas/World_"+n+"_Gray_Base",{maxNativeZoom:16,attribution:ATTR_MAP}),esri("Canvas/World_"+n+"_Gray_Reference",{maxNativeZoom:16,attribution:""})]);
 const BASE={
   sat:L.layerGroup([esri("World_Imagery"),esri("Reference/World_Transportation",{attribution:"",opacity:.55}),esri("Reference/World_Boundaries_and_Places",{attribution:""})]),
-  light:L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:20,attribution:ATTR_CARTO}),
-  street:L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:20,attribution:ATTR_CARTO}),
-  dark:L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png",{subdomains:"abcd",maxZoom:20,attribution:ATTR_CARTO}),
+  light:grayMap("Light"),
+  dark:grayMap("Dark"),
+  street:esri("World_Street_Map",{maxNativeZoom:18,attribution:ATTR_MAP}),
   outline
 };
 const NAMES={sat:"Das Satellitenbild",light:"Die helle Karte",street:"Die Strassenkarte",dark:"Die dunkle Karte"};
-const NEXT={sat:"street",light:"street",street:"outline",dark:"outline"};
-const MASK={sat:.45,light:.16,street:.18,dark:.5,outline:.12};
+const NEXT={sat:"street",light:"street",dark:"street",street:"outline"};
+const MASK={sat:.45,light:.14,street:.18,dark:.45,outline:.12};
 let baseKind=store.get("jobmap-hintergrund","sat"),curLayer=null;if(baseKind!=="map"&&baseKind!=="sat")baseKind="sat";
 function showLayer(name){Object.keys(BASE).forEach(n=>{if(n!==name&&map.hasLayer(BASE[n]))map.removeLayer(BASE[n]);});if(!map.hasLayer(BASE[name]))BASE[name].addTo(map);curLayer=name;if(mask)mask.setStyle({fillOpacity:MASK[name]??.25});}
 function setBase(kind,save){
