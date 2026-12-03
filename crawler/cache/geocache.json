@@ -329,6 +329,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"8038 zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
 "8105 regensdorf": {
 "lat": 47.43982,
 "lon": 8.47514,
@@ -345,6 +351,12 @@
 "lat": 47.69952,
 "lon": 8.58338,
 "place": "Beringen",
+"plz": ""
+},
+"8304 wallisellen": {
+"lat": 47.4199,
+"lon": 8.59129,
+"place": "Wallisellen",
 "plz": ""
 },
 "8305 dietlikon": {
