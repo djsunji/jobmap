@@ -111,6 +111,7 @@ def build(r: dict, geo: Geocoder, now: dt.datetime, max_age: int):
     if not in_ch(lat, lon):
         return None  # nicht in der Schweiz oder Ort unbekannt
     place = place or (r.get("location") or "").split(",")[0].strip() or "Schweiz"
+    place = re.sub(r"[\s,]+(CH|Schweiz|Switzerland|Suisse)$", "", place, flags=re.I) or place
 
     text = f"{title} {r.get('description') or ''}"
     type_ = employment_type(title, r.get("employment_raw"))
@@ -165,7 +166,12 @@ def test_company(cfg: dict, http: Http, geo: Geocoder, now: dt.datetime, name: s
         else:
             jobs = jsonld.fetch(http, [{"name": c["name"], "urls": [f["url"]], "sitemap": f.get("sitemap"),
                                         "include": f.get("include"), "max_pages": 20}])
+        for j in jobs:
+            if c.get("place") and not (j.get("location") or j.get("city") or j.get("postal_code") or j.get("lat")):
+                j["location"] = c["place"]
         built = [j for j in (build(r, geo, now, 365) for r in jobs) if j]
+        if jobs and not built:
+            log.info("  Beispiel roh: %s", {k: jobs[0].get(k) for k in ("title", "location", "city", "postal_code", "url")})
         log.info("%s: %s Stellen roh, %s in der Schweiz verwertbar", f.get("type"), len(jobs), len(built))
         for j in built[:10]:
             log.info("  %s | %s %s | %s", j["title"], j["plz"], j["place"], j["url"])
