@@ -90,10 +90,8 @@ def probe_ats(http: Http, ats_name: str, slug: str, company: str) -> dict | None
         return None
     jobs = ats.HANDLERS[ats_name](http, slug, company)
     n_ch = _feed_ok(jobs)
-    if not feed_name and n_ch == 0:
-        return None
-    if feed_name and jobs and n_ch == 0:
-        return None  # Firma passt, aber keine Stellen in der Schweiz (z. B. ausländische Namensvetterin)
+    if n_ch == 0:
+        return None  # keine Stellen in der Schweiz (oder Namensvetterin im Ausland); nach retry_days neu prüfen
     return {"type": ats_name, "slug": slug, "jobs": n_ch}
 
 

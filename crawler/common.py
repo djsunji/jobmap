@@ -62,6 +62,7 @@ class Http:
         if robots and not self.allowed(url):
             log.info("robots.txt verbietet: %s", url)
             return None
+        last = ""
         for attempt in range(retries + 1):
             self._wait(url)
             try:
@@ -71,6 +72,7 @@ class Http:
                     log.warning("Fehler bei %s: %s", url, e)
                 continue
             if r.status_code == 429 or r.status_code >= 500:
+                last = f"HTTP {r.status_code} {r.text[:120]!r}"
                 time.sleep(5 * (attempt + 1))
                 continue
             if r.status_code >= 400:
@@ -79,7 +81,7 @@ class Http:
                 return None
             return r
         if not quiet:
-            log.warning("Keine Antwort nach %s Versuchen: %s", retries + 1, url)
+            log.warning("Keine Antwort nach %s Versuchen: %s %s", retries + 1, url, last)
         return None
 
     def get_json(self, url, **kw):
