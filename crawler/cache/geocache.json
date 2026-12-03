@@ -5,6 +5,12 @@
 "place": "Belmont-sur-Lausanne",
 "plz": ""
 },
+"1033 cheseaux-sur-lausanne": {
+"lat": 46.58435,
+"lon": 6.59913,
+"place": "Cheseaux-sur-Lausanne",
+"plz": ""
+},
 "1196 gland": {
 "lat": 46.41051,
 "lon": 6.28794,
@@ -36,12 +42,25 @@
 "place": "Genève",
 "plz": ""
 },
+"1234 vessy": {
+"lat": 46.72249,
+"lon": 9.54444,
+"place": "Vaz/Obervaz",
+"plz": ""
+},
 "1294 genthod": {
 "lat": 46.26373,
 "lon": 6.16352,
 "place": "Genthod",
 "plz": ""
 },
+"1348": {
+"lat": 46.56897,
+"lon": 6.19823,
+"place": "Le Brassus",
+"plz": "1348"
+},
+"1348 le brassus": null,
 "1530 payerne": {
 "lat": 46.84404,
 "lon": 6.96781,
@@ -118,6 +137,12 @@
 "lat": 47.39104,
 "lon": 8.04609,
 "place": "Aarau",
+"plz": ""
+},
+"5012 schönenwerd": {
+"lat": 47.37338,
+"lon": 8.00947,
+"place": "Schönenwerd",
 "plz": ""
 },
 "5040 schöftland": {
@@ -325,6 +350,8 @@
 "place": "Sennwald",
 "plz": ""
 },
+"alabama": null,
+"alabama florida north carolina south carolina texas": null,
 "argentina": {
 "lat": 47.0352,
 "lon": 7.24634,
@@ -368,12 +395,26 @@
 "place": "Baden",
 "plz": ""
 },
+"basel": {
+"lat": 47.55455,
+"lon": 7.59027,
+"place": "Basel",
+"plz": ""
+},
+"basel paris france": null,
 "belgium": {
 "lat": 46.37231,
 "lon": 8.94663,
 "place": "Pollegio",
 "plz": ""
 },
+"berlin": {
+"lat": 47.66504,
+"lon": 9.02954,
+"place": "Berlingen",
+"plz": ""
+},
+"berlin berlin germany": null,
 "bern": {
 "lat": 46.95456,
 "lon": 7.42068,
@@ -387,12 +428,17 @@
 "plz": ""
 },
 "boston": null,
+"boston chicago dallas detroit new york": null,
 "boston ma": {
 "lat": 46.89062,
 "lon": 7.91766,
 "place": "Escholzmatt-Marbach",
 "plz": ""
 },
+"boston ma united states": null,
+"boston ma united states chicago il united states": null,
+"boston ma united states chicago il united states college station tx united states dallas texas united states houston texas united states oakland ca united states": null,
+"boston ma united states new york ny united states washington dc united states": null,
 "brazil": {
 "lat": 47.01603,
 "lon": 7.53086,
@@ -403,6 +449,12 @@
 "lat": 46.9782,
 "lon": 7.43418,
 "place": "Bremgarten bei Bern",
+"plz": ""
+},
+"buenos aires": {
+"lat": 46.7681,
+"lon": 6.63288,
+"place": "Yverdon-les-Bains",
 "plz": ""
 },
 "bulgaria": {
@@ -418,12 +470,28 @@
 "plz": ""
 },
 "chicago": null,
+"chicago dallas detroit houston new york": null,
+"chicago dallas detroit new york": null,
+"chicago il united states": null,
 "chile": {
 "lat": 46.24604,
 "lon": 7.53379,
 "place": "Chalais",
 "plz": ""
 },
+"china": {
+"lat": 46.51558,
+"lon": 6.47755,
+"place": "Chigny",
+"plz": ""
+},
+"china singapore": {
+"lat": 46.51558,
+"lon": 6.47755,
+"place": "Chigny",
+"plz": ""
+},
+"china singapore sydney": null,
 "colombia": {
 "lat": 46.2869,
 "lon": 6.92468,
@@ -456,20 +524,40 @@
 },
 "denmark": null,
 "denver": null,
+"detroit": null,
 "dietikon": {
 "lat": 47.40145,
 "lon": 8.38893,
 "place": "Dietikon",
 "plz": ""
 },
+"district of columbia": null,
+"district of columbia maryland massachusetts new york virginia": null,
 "estonia": {
 "lat": 46.17548,
 "lon": 7.89515,
 "place": "Eisten",
 "plz": ""
 },
+"europe middle east africa": null,
+"europe middle east africa manchester": null,
+"field based - germany": null,
+"field based - united states": null,
 "finland": null,
+"florida": {
+"lat": 47.16014,
+"lon": 7.02483,
+"place": "Villeret",
+"plz": ""
+},
+"florida north carolina south carolina texas": null,
 "france": {
+"lat": 46.68638,
+"lon": 6.64669,
+"place": "Vuarrens",
+"plz": ""
+},
+"france paris": {
 "lat": 46.68638,
 "lon": 6.64669,
 "place": "Vuarrens",
@@ -512,9 +600,31 @@
 "place": "Gurwolf",
 "plz": ""
 },
+"hong kong": {
+"lat": 47.26746,
+"lon": 8.27048,
+"place": "Schongau",
+"plz": ""
+},
 "hungary": null,
+"hybrid": null,
+"hybrid san francisco ca & palo alto ca remote - united states": null,
+"hybrid san francisco ca & palo alto ca san francisco - 1800 owens": null,
 "hybrid working (zurich region & commutable areas)": null,
 "hybrid working zurich region & commutable areas": null,
+"illinois": {
+"lat": 47.43143,
+"lon": 8.71555,
+"place": "Illnau-Effretikon",
+"plz": ""
+},
+"illinois michigan wisconsin": null,
+"illinois minnesota": {
+"lat": 47.43143,
+"lon": 8.71555,
+"place": "Illnau-Effretikon",
+"plz": ""
+},
 "india": {
 "lat": 47.00225,
 "lon": 7.10794,
@@ -540,6 +650,8 @@
 "place": "Oetwil am See",
 "plz": ""
 },
+"john baker helvetiaplatz": null,
+"jung oerlikon": null,
 "kanton aargau": {
 "lat": 47.31525,
 "lon": 9.34957,
@@ -643,6 +755,38 @@
 "place": "Guiin",
 "plz": ""
 },
+"langenthal (ch)": {
+"lat": 47.21292,
+"lon": 7.8073,
+"place": "Langenthal",
+"plz": ""
+},
+"lausanne": {
+"lat": 46.52865,
+"lon": 6.63852,
+"place": "Lausanne",
+"plz": ""
+},
+"le brassus": {
+"lat": 46.66204,
+"lon": 6.28381,
+"place": "Le Lieu",
+"plz": ""
+},
+"le locle": {
+"lat": 47.05764,
+"lon": 6.74637,
+"place": "Le Locle",
+"plz": ""
+},
+"london": {
+"lat": 47.44135,
+"lon": 8.6748,
+"place": "Lindau",
+"plz": ""
+},
+"london england united kingdom": null,
+"london united kingdom": null,
 "los angeles": {
 "lat": 47.38959,
 "lon": 7.93143,
@@ -651,13 +795,58 @@
 },
 "los angeles ca": null,
 "luxembourg": null,
+"massachusetts": {
+"lat": 46.44254,
+"lon": 9.1931,
+"place": "Mesocco",
+"plz": ""
+},
 "mexico": null,
+"meyrin": {
+"lat": 46.23215,
+"lon": 6.07614,
+"place": "Meyrin",
+"plz": ""
+},
 "miami": null,
+"milan": {
+"lat": 47.28143,
+"lon": 8.64606,
+"place": "Meilen",
+"plz": ""
+},
+"milan italy": {
+"lat": 47.28143,
+"lon": 8.64606,
+"place": "Meilen",
+"plz": ""
+},
+"minnesota": {
+"lat": 46.90978,
+"lon": 7.12546,
+"place": "Villars-les-Moines",
+"plz": ""
+},
+"munich": null,
+"munich germany": null,
 "netherlands": null,
 "neuenburg": {
 "lat": 47.02097,
 "lon": 6.94808,
 "place": "Neuenburg",
+"plz": ""
+},
+"new jersey": {
+"lat": 46.87417,
+"lon": 7.27855,
+"place": "Wünnewil-Flamatt",
+"plz": ""
+},
+"new jersey new york": null,
+"new york": {
+"lat": 46.87417,
+"lon": 7.27855,
+"place": "Wünnewil-Flamatt",
 "plz": ""
 },
 "new york ny": {
@@ -680,6 +869,19 @@
 "place": "Nuglar-St. Pantaleon",
 "plz": ""
 },
+"palo alto - 3160 porter": null,
+"paris": {
+"lat": 46.78633,
+"lon": 7.0145,
+"place": "Prez",
+"plz": ""
+},
+"paris france": {
+"lat": 46.68638,
+"lon": 6.64669,
+"place": "Vuarrens",
+"plz": ""
+},
 "philadelphia": {
 "lat": 46.34939,
 "lon": 8.04937,
@@ -692,6 +894,14 @@
 "place": "Founex",
 "plz": ""
 },
+"plainsboro": {
+"lat": 46.68656,
+"lon": 6.89064,
+"place": "Billens-Hennens",
+"plz": ""
+},
+"plainsboro nj": null,
+"plainsboro nj redwood city california united states": null,
 "poland": {
 "lat": 47.45234,
 "lon": 7.5221,
@@ -722,6 +932,44 @@
 "place": "Essertines-sur-Rolle",
 "plz": ""
 },
+"redwood city": {
+"lat": 47.15261,
+"lon": 6.99112,
+"place": "St. Immer",
+"plz": ""
+},
+"redwood city california united states": null,
+"remote (amsterdam": null,
+"remote (belgium)": null,
+"remote (copenhagen": null,
+"remote (poland)": null,
+"remote (spain)": null,
+"remote (stockholm": null,
+"remote (united states)": null,
+"remote - germany": null,
+"remote - netherlands": null,
+"remote - spain": null,
+"remote - united states": null,
+"remote - united states san francisco - 1800 owens": null,
+"remote - usa": {
+"lat": 47.71886,
+"lon": 8.64022,
+"place": "Sciaffusa",
+"plz": ""
+},
+"remote amsterdam netherlands": null,
+"remote belgium": null,
+"remote canada": {
+"lat": 46.51799,
+"lon": 8.70346,
+"place": "Quinto",
+"plz": ""
+},
+"remote copenhagen denmark": null,
+"remote poland": null,
+"remote spain": null,
+"remote stockholm sweden": null,
+"remote united states": null,
 "romania": {
 "lat": 47.56498,
 "lon": 9.35965,
@@ -734,7 +982,17 @@
 "place": "San Gallo",
 "plz": ""
 },
+"san francisco": {
+"lat": 47.42358,
+"lon": 9.38851,
+"place": "San Gallo",
+"plz": ""
+},
+"san francisco - 1800 owens": null,
 "san francisco bay area": null,
+"san francisco bay area ca hybrid": null,
+"san francisco ca hybrid": null,
+"san francisco california united states": null,
 "sankt gallen": {
 "lat": 47.42358,
 "lon": 9.38851,
@@ -759,6 +1017,12 @@
 "place": "Worb",
 "plz": ""
 },
+"schaffhausen": {
+"lat": 47.71886,
+"lon": 8.64022,
+"place": "Schaffhausen",
+"plz": ""
+},
 "schwyz": {
 "lat": 47.02584,
 "lon": 8.65572,
@@ -771,12 +1035,26 @@
 "place": "Sattel",
 "plz": ""
 },
+"seoul": {
+"lat": 47.44903,
+"lon": 8.81491,
+"place": "Zell",
+"plz": ""
+},
+"seoul seoul south korea": null,
+"shanghai": {
+"lat": 47.26746,
+"lon": 8.27048,
+"place": "Schongau",
+"plz": ""
+},
 "siders": {
 "lat": 46.27641,
 "lon": 7.50851,
 "place": "Siders",
 "plz": ""
 },
+"singapore": null,
 "sitten": {
 "lat": 46.21694,
 "lon": 7.34285,
@@ -809,6 +1087,37 @@
 "place": "Stein am Rhein",
 "plz": ""
 },
+"sydney": {
+"lat": 47.66553,
+"lon": 8.85758,
+"place": "Stein am Rhein",
+"plz": ""
+},
+"taylor (tx)": null,
+"taylor tx": null,
+"tel aviv-yafo": null,
+"tel aviv-yafo tel aviv district israel": null,
+"texas": null,
+"tokyo japan": {
+"lat": 47.51548,
+"lon": 9.4254,
+"place": "Arbon",
+"plz": ""
+},
+"tokyo prefecture": {
+"lat": 47.51548,
+"lon": 9.4254,
+"place": "Arbon",
+"plz": ""
+},
+"tokyo prefecture japan": null,
+"toronto": {
+"lat": 46.03212,
+"lon": 6.9966,
+"place": "Trient",
+"plz": ""
+},
+"toronto on canada": null,
 "turkey": null,
 "uk": {
 "lat": 46.31306,
@@ -817,6 +1126,8 @@
 "plz": ""
 },
 "united arab emirates": null,
+"united kingdom": null,
+"united states": null,
 "us": {
 "lat": 47.35183,
 "lon": 8.72271,
@@ -845,6 +1156,24 @@
 "lat": 47.56858,
 "lon": 9.10549,
 "place": "Weinfelden",
+"plz": ""
+},
+"witterswil": {
+"lat": 47.48723,
+"lon": 7.52623,
+"place": "Witterswil",
+"plz": ""
+},
+"zug": {
+"lat": 47.15155,
+"lon": 8.52127,
+"place": "Zug",
+"plz": ""
+},
+"zurich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zurich",
 "plz": ""
 },
 "zürich": {
