@@ -187,6 +187,12 @@ select option,select optgroup{background:var(--paper);color:var(--ink)}
 .empty p{margin:0;color:var(--ink-2);font-size:15px}
 .more{padding:18px 24px}
 .src{margin-top:auto;padding:18px 24px 26px;font-size:13px;color:var(--ink-2)}
+/* Werbefenster: in der Liste zwischen den Stellen, klar als Anzeige markiert */
+.ad{padding:12px 24px 14px;border-bottom:1px solid var(--rule);background:var(--ground)}
+.ad-label{display:block;margin:0 0 6px;font-size:12px;color:var(--ink-2)}
+.ad-box{display:block;min-height:100px}
+.ad-demo{display:grid;place-items:center;min-height:100px;border:1.5px dashed var(--ink-2);border-radius:6px;color:var(--ink-2);font-size:14px;text-align:center;padding:12px}
+@media (max-width:900px){.ad{padding:12px 16px 14px}}
 
 /* ---------- Karte ---------- */
 .map-wrap{position:relative;min-width:0;background:var(--ground)}
@@ -407,6 +413,21 @@ select option,select optgroup{background:var(--paper);color:var(--ink)}
 <script>
 (function(){
 "use strict";
+// ---------- Werbung ----------
+// Ausgeschaltet, bis ein Werbekonto (z. B. Google AdSense) bereitsteht. Zum Einschalten:
+// enabled:true, client:"ca-pub-…" und die Anzeigenblock-ID bei slot eintragen.
+// Vorschau der Werbefenster ohne Konto: Seite mit ?werbung=1 öffnen.
+const ADS={enabled:false,client:"",slot:"",first:4,every:20};
+const ADS_DEMO=new URLSearchParams(location.search).get("werbung")==="1";
+const adsOn=()=>(ADS.enabled&&ADS.client&&ADS.slot)||ADS_DEMO;
+if(ADS.enabled&&ADS.client&&ADS.slot){const s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";
+  s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client="+encodeURIComponent(ADS.client);document.head.appendChild(s);}
+function adHTML(){
+  const inner=ADS_DEMO&&!(ADS.enabled&&ADS.client&&ADS.slot)?'<div class="ad-demo">Werbefläche (Vorschau)</div>'
+    :`<ins class="adsbygoogle ad-box" data-ad-client="${ADS.client}" data-ad-slot="${ADS.slot}" data-ad-format="fluid" data-ad-layout-key="-fb+5w+4e-db+86" data-full-width-responsive="true"></ins>`;
+  return `<aside class="ad" aria-label="Anzeige"><span class="ad-label">Anzeige</span>${inner}</aside>`;
+}
+function fillAds(root){if(!(ADS.enabled&&ADS.client&&ADS.slot))return;root.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(()=>{try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}});}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
@@ -679,9 +700,10 @@ function renderList(){
   if(!state.ready){L.innerHTML='<p class="loading">Einen Moment, die aktuellen Stellen werden geladen.</p>';return;}
   const f=readFilters(),n=visible.length,focusId=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("job")?document.activeElement.dataset.id:null;
   let h=state.sample?'<p class="notice">Beispieldaten: Die aktuellen Stellen konnten gerade nicht geladen werden. Diese Inserate sind erfunden.</p>':"";
-  h+=n?visible.slice(0,state.limit).map(jobHTML).join(""):emptyHTML(f);
+  const ads=adsOn()&&!f.saved;
+  h+=n?visible.slice(0,state.limit).map((j,i)=>jobHTML(j)+(ads&&n>i+1&&(i+1===ADS.first||(i+1>ADS.first&&(i+1-ADS.first)%ADS.every===0))?adHTML():"")).join(""):emptyHTML(f)+(ads?adHTML():"");
   if(n>state.limit)h+=`<div class="more"><button type="button" class="btn" data-more>${fmtN(Math.min(150,n-state.limit))} weitere Stellen zeigen</button></div>`;
-  L.innerHTML=h;
+  L.innerHTML=h;fillAds(L);
   if(focusId){const el=L.querySelector(`[data-id="${focusId}"]`);if(el)el.focus({preventScroll:true});}
 }
 function hoverCard(id,on){const el=$("list").querySelector(`[data-id="${id}"]`);if(el)el.classList.toggle("hover",on);}
