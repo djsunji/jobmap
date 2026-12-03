@@ -1,4 +1,6 @@
-# Holt jede Nacht neue Stellen, speichert data/jobs.json und veröffentlicht die Website neu.
+# Holt jede Nacht neue Stellen und veröffentlicht die Website neu.
+# Die Stellen (data/jobs/: Kacheln) liegen im Zweig «daten», der jedes Mal mit nur einem Stand
+# überschrieben wird – so wächst das Repository nicht mit jedem Lauf. Firmenregister und Ort-Cache bleiben in main.
 name: Stellen aktualisieren
 
 on:
@@ -36,6 +38,10 @@ jobs:
       - name: Abhängigkeiten installieren
         run: pip install -r crawler/requirements.txt
 
+      - name: Stellen vom letzten Lauf holen (Zweig «daten»)
+        run: |
+          git fetch --depth=1 origin daten && git worktree add data/jobs FETCH_HEAD || echo "Noch kein Zweig «daten» – Start mit data/jobs.json"
+
       - name: Crawler starten
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
@@ -54,13 +60,21 @@ jobs:
         run: |
           git config user.name  "jobmap-bot"
           git config user.email "jobmap-bot@users.noreply.github.com"
-          git add data/jobs.json data/companies.json crawler/cache/geocache.json
+          git add data/companies.json crawler/cache/geocache.json
+          git rm -q --cached --ignore-unmatch data/jobs.json
           if git diff --cached --quiet; then
-            echo "Keine Änderungen."
+            echo "Keine Änderungen im Register."
           else
-            git commit -m "Stellen aktualisiert ($(date -u +%Y-%m-%d))"
-            git push
+            git commit -m "Firmenregister und Orte aktualisiert ($(date -u +%Y-%m-%d))"
+            for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
           fi
+          # Stellen als einzelner Stand in den Zweig «daten» (ohne Verlauf)
+          tmp=$(mktemp -d); cp data/jobs/*.json "$tmp"/
+          cd "$tmp" && git init -q -b daten && git add . \
+            && git -c user.name=jobmap-bot -c user.email=jobmap-bot@users.noreply.github.com commit -q -m "Stellen $(date -u +%Y-%m-%d)" \
+            && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" daten
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   deploy:
     needs: crawl

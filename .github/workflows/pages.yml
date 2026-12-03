@@ -27,11 +27,15 @@ jobs:
         with:
           ref: main
 
+      - name: Stellen holen (Zweig «daten»)
+        run: git fetch --depth=1 origin daten && git worktree add _daten FETCH_HEAD || echo "Kein Zweig «daten»"
+
       - name: Website-Dateien zusammenstellen
         run: |
-          mkdir -p _site/data
+          mkdir -p _site/data/jobs
           cp index.html _site/
-          [ -f data/jobs.json ] && cp data/jobs.json _site/data/ || echo '{"jobs":[]}' > _site/data/jobs.json
+          if [ -f _daten/index.json ]; then cp _daten/*.json _site/data/jobs/; fi
+          [ -f data/jobs.json ] && cp data/jobs.json _site/data/ || true
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

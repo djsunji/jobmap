@@ -9,7 +9,6 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
-import json
 import logging
 import re
 import sys
@@ -24,6 +23,7 @@ from common import ROOT, Http, log, norm  # noqa: E402
 from geocode import Geocoder  # noqa: E402
 from sources import adzuna, ats, careerjet, jooble, jsonld  # noqa: E402
 import discover  # noqa: E402
+import store  # noqa: E402
 from registry import Registry, key_of  # noqa: E402
 
 CH_BOX = (45.8, 47.9, 5.9, 10.6)  # lat min/max, lon min/max
@@ -192,7 +192,7 @@ def short(text: str, n: int) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(ROOT / "crawler" / "sources.yaml"))
-    ap.add_argument("--out", default=str(ROOT / "data" / "jobs.json"))
+    ap.add_argument("--out", default=str(ROOT / "data" / "jobs"), help="Ordner für die Kacheln")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--discover-minutes", type=float, default=None, help="Zeitbudget für die Firmensuche (Standard aus sources.yaml)")
     ap.add_argument("--no-discover", action="store_true", help="keine neuen Firmen suchen, nur bekannte Quellen abholen")
@@ -309,11 +309,8 @@ def main():
         jobs.append(j)
     # Stellen aus Portalen sammeln sich an: was heute nicht neu geholt wurde, bleibt bis keep_days alt
     keep_days = int((cfg.get("adzuna") or {}).get("keep_days", 0))
-    if keep_days and Path(args.out).exists():
-        try:
-            old = json.loads(Path(args.out).read_text(encoding="utf-8")).get("jobs", [])
-        except (OSError, ValueError):
-            old = []
+    if keep_days:
+        old = store.load(Path(args.out), legacy=ROOT / "data" / "jobs.json")
         uids, kept = {j["uid"] for j in jobs}, 0
         cutoff = (now - dt.timedelta(days=keep_days)).date().isoformat()
         for j in old:
@@ -348,12 +345,7 @@ def main():
     if not jobs:
         log.warning("Keine Stellen gefunden – bestehende jobs.json bleibt unverändert.")
         return
-    out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps({"generated": now.isoformat(timespec="seconds"), "count": len(jobs),
-                               "sources": by_source, "jobs": jobs}, ensure_ascii=False, separators=(",", ":")),
-                   encoding="utf-8")
-    log.info("Gespeichert: %s", out)
+    store.save(Path(args.out), jobs, now, by_source)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@
 user_agent: "JobmapBot/0.2 (+https://github.com/djsunji/jobmap)"
 delay_seconds: 2          # Pause zwischen zwei Anfragen an dieselbe Website
 max_age_days: 45          # ältere Inserate werden weggelassen
-max_jobs: 10000           # Obergrenze für data/jobs.json, damit die Karte schnell lädt (direkte Stellen haben Vorrang)
+max_jobs: 80000           # Obergrenze insgesamt; die Website lädt nur die Kacheln im gewählten Umkreis
 
 # 1) Adzuna – offizielle Job-API mit Schweizer Stellen (gratis Schlüssel, siehe README)
 adzuna:

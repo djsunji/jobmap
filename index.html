@@ -548,8 +548,32 @@ const state={loc:null,radius:15,selected:null,hover:null,ready:false,sample:fals
 let JOBS=[],visible=[],outside=[],catCounts={};
 const byId=id=>JOBS[id-1];
 const keyOf=j=>j.uid?"u"+j.uid:"s"+j.id;
-let saved=new Set(store.get("jobmap-merkliste",[]));
-const persistSaved=()=>store.set("jobmap-merkliste",[...saved]);
+// Merkliste: Schlüssel der Stelle und ihre Kachel (damit gemerkte Stellen überall nachgeladen werden können)
+const savedTiles=new Map(store.get("jobmap-merkliste",[]).map(s=>{const p=String(s).split("|");return [p[0],p[1]||null];}));
+let saved=new Set(savedTiles.keys());
+const persistSaved=()=>store.set("jobmap-merkliste",[...savedTiles].map(([k,t])=>t?k+"|"+t:k));
+// Kacheln: die Website lädt nur die Stellen im gewählten Umkreis (data/jobs/t<r>-<c>.json)
+const TILES={grid:null,counts:{},loaded:new Set(),pending:new Set()};
+let POINTS=null,outsideN=0,pendingGroup=P.get("gruppe");
+function tileOf(lat,lon){const g=TILES.grid;return g?Math.floor((lat-g.lat0)/g.dlat)+"-"+Math.floor((lon-g.lon0)/g.dlon):null;}
+function neededTiles(){
+  const g=TILES.grid;if(!g)return [];
+  if(state.saved)return [...savedTiles.values()].filter(Boolean);
+  if(!state.loc)return Object.keys(TILES.counts);
+  const r=state.radius,dla=r/110.6,dlo=r/(111.3*Math.cos(state.loc.lat*Math.PI/180)),out=[];
+  const r0=Math.floor((state.loc.lat-dla-g.lat0)/g.dlat),r1=Math.floor((state.loc.lat+dla-g.lat0)/g.dlat);
+  const c0=Math.floor((state.loc.lon-dlo-g.lon0)/g.dlon),c1=Math.floor((state.loc.lon+dlo-g.lon0)/g.dlon);
+  for(let a=r0;a<=r1;a++)for(let b=c0;b<=c1;b++)out.push(a+"-"+b);
+  return out;
+}
+function ensureTiles(){
+  const need=neededTiles().filter(k=>TILES.counts[k]&&!TILES.loaded.has(k)&&!TILES.pending.has(k));
+  if(!need.length)return;
+  need.forEach(k=>TILES.pending.add(k));state.loading=true;
+  Promise.all(need.map(k=>fetch("data/jobs/t"+k+".json").then(r=>r.ok?r.json():{jobs:[]}).catch(()=>({jobs:[]}))
+    .then(d=>{addJobs(d.jobs||[]);TILES.pending.delete(k);TILES.loaded.add(k);})))
+    .then(()=>{state.loading=TILES.pending.size>0;updateOptionalFilters();fillSub();update();});
+}
 const SOURCE_LINKS={Adzuna:["https://www.adzuna.ch","Jobs by Adzuna"],Careerjet:["https://www.careerjet.ch","Jobs by Careerjet"],Jooble:["https://ch.jooble.org","Jobs by Jooble"]};
 let SRC=[];
 
@@ -603,7 +627,9 @@ function fillSub(){
   const cnt={};JOBS.forEach(j=>{if(j.cat===cat)cnt[j.sub]=(cnt[j.sub]||0)+1;});
   const subs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
   fSub.innerHTML='<option value="">Alle</option>'+subs.map(g=>`<option value="${esc(g)}">${esc(g)} (${cnt[g]})</option>`).join("");
-  if(subs.includes(cur))fSub.value=cur;layoutFilters();
+  if(subs.includes(cur))fSub.value=cur;
+  if(pendingGroup&&subs.includes(pendingGroup)){fSub.value=pendingGroup;pendingGroup=null;}
+  layoutFilters();
 }
 function layoutFilters(){
   const cells=[...document.querySelectorAll("#filters .fbox")].filter(el=>!el.hidden);
@@ -646,6 +672,13 @@ function compute(){
     if(!matches(j,f))continue;
     (inR?visible:outside).push(j);
   }
+  outsideN=outside.length;
+  const onlyCat=!(f.q||f.sub||f.pensum||f.type||f.salary||f.level||f.mode);
+  if(POINTS&&state.loc&&!f.saved&&onlyCat){  // ganze Schweiz aus der Punkteliste, auch nicht geladene Kacheln
+    const ci=f.cat?POINTS.cats.indexOf(f.cat):-1;outsideN=0;
+    for(const p of POINTS.p){if(ci>=0&&p[2]!==ci)continue;if(f.date<999&&p[3]>f.date)continue;
+      if(haversine(state.loc.lat,state.loc.lon,p[0],p[1])>state.radius)outsideN++;}
+  }
   const sv=j=>j.sal?(j.sal.monthly?j.sal.monthly*13:(j.sal.max||j.sal.min||0)):-1;
   if(f.sort==="date")visible.sort((a,b)=>(a.days??999)-(b.days??999)||(a.dist??0)-(b.dist??0));
   else if(f.sort==="salary")visible.sort((a,b)=>sv(b)-sv(a)||(a.dist??0)-(b.dist??0));
@@ -683,21 +716,22 @@ function renderCount(){
   const f=readFilters(),n=visible.length,sub=$("countSub");
   if(!state.ready){$("count").textContent="Stellen werden geladen …";sub.textContent="";return;}
   if(f.saved){$("count").textContent=n===1?"1 gemerkte Stelle":fmtN(n)+" gemerkte Stellen";sub.textContent="Alle Stellen auf deiner Merkliste, unabhängig von Umkreis und Filtern.";return;}
-  $("count").textContent=n===1?"1 Stelle":fmtN(n)+" Stellen";
+  $("count").textContent=state.loading&&!n?"Stellen werden geladen …":n===1?"1 Stelle":fmtN(n)+" Stellen";
   const srcs=sourceLinks();
+  if(state.loading){sub.textContent="Weitere Stellen in deinem Umkreis werden geladen …";return;}
   if(!state.loc){sub.innerHTML="In der ganzen Schweiz."+(srcs?" Quelle: "+srcs+".":"");return;}
   const nr=nextRadius();
   sub.innerHTML=`Bis ${state.radius} km Luftlinie ab ${esc(state.loc.label)}.`+
-    (outside.length&&nr&&n?` ${fmtN(outside.length)} weitere liegen ausserhalb: <button type="button" class="linkish" data-widen>auf ${nr} km erweitern</button>.`:"")+(srcs?" Quelle: "+srcs+".":"");
+    (outsideN&&nr&&n?` ${fmtN(outsideN)} weitere liegen ausserhalb: <button type="button" class="linkish" data-widen>auf ${nr} km erweitern</button>.`:"")+(srcs?" Quelle: "+srcs+".":"");
 }
 function emptyHTML(f){
   if(f.saved)return `<div class="empty"><h3>Noch nichts gemerkt</h3><p>Tippe bei einer Stelle auf das Herz. Gemerkte Stellen bleiben in diesem Browser gespeichert.</p></div>`;
-  const nr=nextRadius(),acts=[outside.length&&nr?`<button type="button" class="btn primary" data-widen>Umkreis auf ${nr} km erweitern</button>`:"",anyFilter(f)?`<button type="button" class="btn" data-reset>Filter zurücksetzen</button>`:""].join("");
-  return `<div class="empty"><h3>Keine Stellen${state.loc?` im Umkreis von ${state.radius} km`:""}</h3><p>${outside.length?`Weiter weg gibt es ${fmtN(outside.length)} passende Stellen.`:"Versuche ein anderes Stichwort oder setze die Filter zurück."}</p>${acts?`<div class="actions">${acts}</div>`:""}</div>`;
+  const nr=nextRadius(),acts=[outsideN&&nr?`<button type="button" class="btn primary" data-widen>Umkreis auf ${nr} km erweitern</button>`:"",anyFilter(f)?`<button type="button" class="btn" data-reset>Filter zurücksetzen</button>`:""].join("");
+  return `<div class="empty"><h3>Keine Stellen${state.loc?` im Umkreis von ${state.radius} km`:""}</h3><p>${outsideN?`Weiter weg gibt es ${fmtN(outsideN)} passende Stellen.`:"Versuche ein anderes Stichwort oder setze die Filter zurück."}</p>${acts?`<div class="actions">${acts}</div>`:""}</div>`;
 }
 function renderList(){
   const L=$("list");
-  if(!state.ready){L.innerHTML='<p class="loading">Einen Moment, die aktuellen Stellen werden geladen.</p>';return;}
+  if(!state.ready||(state.loading&&!visible.length)){L.innerHTML='<p class="loading">Einen Moment, die aktuellen Stellen werden geladen.</p>';return;}
   const f=readFilters(),n=visible.length,focusId=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("job")?document.activeElement.dataset.id:null;
   let h=state.sample?'<p class="notice">Beispieldaten: Die aktuellen Stellen konnten gerade nicht geladen werden. Diese Inserate sind erfunden.</p>':"";
   const ads=adsOn()&&!f.saved;
@@ -723,7 +757,8 @@ $("list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.ta
 $("list").addEventListener("mouseover",e=>{const c=e.target.closest(".job"),id=c?+c.dataset.id:null;if(id!==state.hover){highlight(state.hover,false);state.hover=id;highlight(id,true);}});
 $("list").addEventListener("mouseleave",()=>{highlight(state.hover,false);state.hover=null;});
 function toggleSaved(j,btn){
-  const k=keyOf(j),on=!saved.has(k);on?saved.add(k):saved.delete(k);persistSaved();
+  const k=keyOf(j),on=!saved.has(k);
+  if(on){saved.add(k);savedTiles.set(k,tileOf(j.lat,j.lon));}else{saved.delete(k);savedTiles.delete(k);}persistSaved();
   if(state.saved){update();return;}
   if(btn){btn.setAttribute("aria-pressed",on);btn.setAttribute("aria-label",on?"Von der Merkliste entfernen":"Auf die Merkliste setzen");btn.title=on?"Gemerkt":"Merken";}
   syncSavedUI();
@@ -830,7 +865,10 @@ function renderMap(){
     m.on("mouseover",()=>hoverCard(j.id,true));m.on("mouseout",()=>hoverCard(j.id,false));
     markers.set(j.id,m);return m;});
   cluster.addLayers(ms);
-  if(!state.saved){const far=cssVar("--far");for(const j of outside)L.circleMarker([j.lat,j.lon],{renderer:canvas,radius:3,stroke:false,fillColor:far,fillOpacity:.9,interactive:false}).addTo(farLayer);}
+  if(!state.saved){const far=cssVar("--far"),dot=(la,lo)=>L.circleMarker([la,lo],{renderer:canvas,radius:3,stroke:false,fillColor:far,fillOpacity:.9,interactive:false}).addTo(farLayer);
+    const f=readFilters(),ci=POINTS&&f.cat?POINTS.cats.indexOf(f.cat):-1;
+    if(POINTS&&state.loc){for(const p of POINTS.p){if(ci>=0&&p[2]!==ci)continue;if(haversine(state.loc.lat,state.loc.lon,p[0],p[1])>state.radius)dot(p[0],p[1]);}}
+    else for(const j of outside)dot(j.lat,j.lon);}
   drawRing();
 }
 
@@ -996,7 +1034,7 @@ function syncFilterUI(){
   $("resetWrap").hidden=!anyFilter(f);
   syncSavedUI();
 }
-function update(){compute();renderCount();renderList();renderCats();renderMap();showMapCard();syncFilterUI();syncURL();}
+function update(){ensureTiles();compute();renderCount();renderList();renderCats();renderMap();showMapCard();syncFilterUI();syncURL();}
 function setLoc(loc,o){o=o||{};state.loc=loc;state.selected=null;state.limit=150;$("geoMsg").hidden=true;
   if(state.saved){state.saved=false;}
   update();if(o.fit)fitRadius();if(o.animate)animateRing();saveState();}
@@ -1070,28 +1108,32 @@ function renderSources(){
   const el=$("srcNote");
   if(state.sample){el.textContent="Beispieldaten. Die echten Stellen werden jede Nacht aktualisiert.";return;}
   const when=state.generated?new Date(state.generated).toLocaleDateString("de-CH",{day:"numeric",month:"long",year:"numeric"}):"";
-  el.innerHTML=`${fmtN(JOBS.length)} Stellen${when?", Stand "+when:""}.`+(SRC.length?" Quelle: "+sourceLinks()+".":"");
+  el.innerHTML=`${fmtN(state.total||JOBS.length)} Stellen in der Schweiz${when?", Stand "+when:""}.`+(SRC.length?" Quelle: "+sourceLinks()+".":"");
   SRC.forEach(x=>{if(SOURCE_LINKS[x])map.attributionControl.addAttribution(`<a href="${SOURCE_LINKS[x][0]}" target="_blank" rel="noopener">${SOURCE_LINKS[x][1]}</a>`);});
 }
+function addJobs(list){
+  const now=Date.now();
+  list.forEach(j=>{if(typeof j.lat!=="number"||typeof j.lon!=="number")return;
+    JOBS.push(Object.assign({},j,{id:JOBS.length+1,cat:CAT_COLORS[j.cat]?j.cat:"Weitere Berufe",sub:j.sub||"Andere",
+      days:j.posted?Math.max(0,Math.floor((now-Date.parse(j.posted))/864e5)):null,tasks:j.tasks||[],req:j.req||[],
+      title:cleanTxt(j.title).replace(/\s*[\(\[]\s*(?:[mwfdhxa]\s*\/\s*)*[mwfdhxa]\s*[\)\]]|\s*\((?:all genders?|alle|w\/m\/d|m\/w\/d)\)/gi,"").trim(),company:cleanTxt(j.company),desc:cleanTxt(j.desc)}));});
+}
+async function getJSON(u){const ctl=window.AbortController?new AbortController():null,timer=setTimeout(()=>{if(ctl)ctl.abort();},15000);
+  try{const r=await fetch(u,{cache:"no-cache",signal:ctl?ctl.signal:undefined});return r.ok?await r.json():null;}catch(e){return null;}finally{clearTimeout(timer);}}
 (async function loadJobs(){
   let ok=false;
-  try{
-    const ctl=window.AbortController?new AbortController():null,timer=setTimeout(()=>{if(ctl)ctl.abort();},12000);
-    const r=await fetch("data/jobs.json",{cache:"no-cache",signal:ctl?ctl.signal:undefined});clearTimeout(timer);
-    if(r.ok){const d=await r.json();
-      if(d&&Array.isArray(d.jobs)&&d.jobs.length){
-        const now=Date.now();JOBS=[];
-        d.jobs.forEach(j=>{if(typeof j.lat!=="number"||typeof j.lon!=="number")return;
-          JOBS.push(Object.assign({},j,{id:JOBS.length+1,cat:CAT_COLORS[j.cat]?j.cat:"Weitere Berufe",sub:j.sub||"Andere",
-            days:j.posted?Math.max(0,Math.floor((now-Date.parse(j.posted))/864e5)):null,tasks:j.tasks||[],req:j.req||[],
-            title:cleanTxt(j.title).replace(/\s*[\(\[]\s*(?:[mwfdhxa]\s*\/\s*)*[mwfdhxa]\s*[\)\]]|\s*\((?:all genders?|alle|w\/m\/d|m\/w\/d)\)/gi,"").trim(),company:cleanTxt(j.company),desc:cleanTxt(j.desc)}));});
-        state.generated=d.generated||null;ok=JOBS.length>0;
-      }}
-  }catch(e){console.info("Keine echten Stellen geladen:",e);}
+  const idx=await getJSON("data/jobs/index.json");
+  if(idx&&idx.grid&&idx.tiles&&idx.count){  // Kacheln: geladen wird nur, was im Umkreis liegt
+    TILES.grid=idx.grid;TILES.counts=idx.tiles;state.generated=idx.generated||null;state.total=idx.count;
+    SRC=Object.keys(idx.sources||{}).filter(s=>SOURCE_LINKS[s]);ok=true;
+    getJSON("data/jobs/punkte.json").then(d=>{if(d&&d.p){POINTS=d;if(state.ready)update();}});
+  }else{  // ältere einzelne Datei
+    const d=await getJSON("data/jobs.json");
+    if(d&&Array.isArray(d.jobs)&&d.jobs.length){addJobs(d.jobs);state.generated=d.generated||null;ok=JOBS.length>0;}
+  }
   if(!ok){JOBS=sampleJobs();state.sample=true;}
-  SRC=[...new Set(JOBS.map(j=>j.source).filter(Boolean))];
+  if(!TILES.grid)SRC=[...new Set(JOBS.map(j=>j.source).filter(Boolean))];
   state.ready=true;updateOptionalFilters();fillSub();
-  if(P.get("gruppe"))fSub.value=P.get("gruppe");
   renderSources();update();
 })();
 })();
