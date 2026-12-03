@@ -177,6 +177,9 @@ def test_company(cfg: dict, http: Http, geo: Geocoder, now: dt.datetime, name: s
             log.info("  %s | %s %s | %s", j["title"], j["plz"], j["place"], j["url"])
 
 
+PORTALS = {"Adzuna", "Jooble", "Careerjet"}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(ROOT / "crawler" / "sources.yaml"))
@@ -295,6 +298,25 @@ def main():
             continue
         seen.add(key)
         jobs.append(j)
+    # Stellen aus Portalen sammeln sich an: was heute nicht neu geholt wurde, bleibt bis keep_days alt
+    keep_days = int((cfg.get("adzuna") or {}).get("keep_days", 0))
+    if keep_days and Path(args.out).exists():
+        try:
+            old = json.loads(Path(args.out).read_text(encoding="utf-8")).get("jobs", [])
+        except (OSError, ValueError):
+            old = []
+        uids, kept = {j["uid"] for j in jobs}, 0
+        cutoff = (now - dt.timedelta(days=keep_days)).date().isoformat()
+        for j in old:
+            if j.get("source") not in PORTALS or j.get("uid") in uids or (j.get("posted") or "") < cutoff:
+                continue
+            key = re.sub(r"\W+", " ", norm(f"{j['title']}|{j['company']}|{j['place']}")).strip()
+            if key in seen:
+                continue
+            seen.add(key)
+            jobs.append(j)
+            kept += 1
+        log.info("Aus früheren Läufen behalten: %s Portal-Stellen (jünger als %s Tage)", kept, keep_days)
     jobs.sort(key=lambda j: j["posted"], reverse=True)
 
     by_source: dict[str, int] = {}

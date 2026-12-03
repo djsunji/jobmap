@@ -9,9 +9,12 @@ max_age_days: 45          # ältere Inserate werden weggelassen
 # 1) Adzuna – offizielle Job-API mit Schweizer Stellen (gratis Schlüssel, siehe README)
 adzuna:
   enabled: true
-  max_days_old: 30
-  max_requests: 40          # pro Lauf; Gratis-Kontingent nicht überschreiten
-  max_pages_per_query: 20   # 50 Stellen pro Seite
+  # Gratis-Kontingent: 1500 Anfragen pro Monat. 40 pro Nacht = ca. 1240 im Monat,
+  # Rest als Reserve für manuelle Läufe (jeder Start von «Stellen aktualisieren» braucht bis zu 40).
+  max_requests: 40          # pro Lauf
+  max_pages_per_query: 40   # 50 Stellen pro Seite
+  max_days_old: 3           # nur neue Stellen holen …
+  keep_days: 28             # … und bereits geholte so lange behalten (sammelt sich über die Tage an)
   queries:
     - {}                    # alle Stellen in der Schweiz, neueste zuerst
     # Beispiele für gezielte Abfragen:

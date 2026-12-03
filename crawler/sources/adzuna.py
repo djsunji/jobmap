@@ -32,6 +32,11 @@ def fetch(http: Http, cfg: dict) -> list[dict]:
             params.update({k: v for k, v in q.items() if v})
             data = http.get_json(API.format(page=page), params=params)
             results = (data or {}).get("results") or []
+            if page == 1 and data:
+                total = data.get("count") or 0
+                cap = min(int(cfg.get("max_pages_per_query", 20)), budget + 1) * per_page
+                log.info("Adzuna %s: %s Stellen der letzten %s Tage verfügbar%s", q or "alle", total, params["max_days_old"],
+                         f" – nur {cap} abholbar, Rest fehlt (Budget/Seiten erhöhen oder aufteilen)" if total > cap else "")
             for x in results:
                 sal_ok = str(x.get("salary_is_predicted", "0")) == "0"
                 loc = x.get("location") or {}
