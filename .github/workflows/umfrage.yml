@@ -1,0 +1,27 @@
+# Bestandesaufnahme: Welche Bewerbungssysteme nutzen die Firmen im Register? Ergebnis steht im Protokoll.
+name: Bewerbungssysteme zählen
+
+on:
+  workflow_dispatch:
+    inputs:
+      anzahl:
+        description: "Wie viele Firmen-Websites lesen"
+        required: false
+        default: "150"
+
+permissions:
+  contents: read
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r crawler/requirements.txt
+      - env:
+          ANZAHL: ${{ github.event.inputs.anzahl }}
+        run: python crawler/crawl.py --survey "${ANZAHL:-150}"

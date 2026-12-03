@@ -163,6 +163,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--discover-minutes", type=float, default=None, help="Zeitbudget für die Firmensuche (Standard aus sources.yaml)")
     ap.add_argument("--no-discover", action="store_true", help="keine neuen Firmen suchen, nur bekannte Quellen abholen")
+    ap.add_argument("--survey", type=int, metavar="N", help="Bestandesaufnahme: N Firmen-Websites nach Bewerbungssystemen durchsehen")
     ap.add_argument("--test", metavar="FIRMA", help="nur diese Firma suchen und ihre Stellen zeigen (speichert nichts)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
@@ -174,6 +175,8 @@ def main():
 
     if args.test:
         return test_company(cfg, http, geo, now, args.test)
+    if args.survey:
+        return discover.survey(http, Registry(), n=args.survey)
 
     # 1) Stellenportale (Adzuna, Jooble, Careerjet)
     portal: list[dict] = []

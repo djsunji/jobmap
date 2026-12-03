@@ -218,3 +218,50 @@ def run(http: Http, reg: Registry, minutes: float = 15, max_companies: int = 400
                 c["status"] = "none"
     log.info("Firmensuche: %s Firmen geprüft, %s mit eigener Quelle gefunden. Register: %s", done, found, reg.stats())
     return {"checked": done, "found": found}
+
+
+IFRAME = re.compile(r'<(?:iframe|script)\b[^>]*src=["\']([^"\']+)["\']', re.I)
+
+
+def survey(http: Http, reg: Registry, n: int = 150, minutes: float = 25) -> None:
+    """Bestandesaufnahme: Welche Bewerbungssysteme nutzen Schweizer Firmen auf ihren Karriereseiten?
+    Liest Websites (bekannt oder erraten) und zählt fremde Adressen in Karriere-Links und eingebetteten Fenstern."""
+    from collections import Counter, defaultdict
+    t_end = time.time() + minutes * 60
+    hosts, examples, seen = Counter(), defaultdict(list), 0
+    pool = sorted(reg.items.values(), key=lambda c: (not c.get("domain"), -c.get("seen", 0)))
+    for c in pool:
+        if seen >= n or time.time() > t_end:
+            break
+        if c["status"] == "skip":
+            continue
+        domain = c.get("domain") or guess_domain(http, c["name"])
+        if not domain:
+            continue
+        seen += 1
+        home = f"https://{domain}/"
+        html = http.get_text(home, robots=True, retries=0, quiet=True) or ""
+        urls = [urljoin(home, h) for h, t in HREF.findall(html) if CAREER_WORDS.search(h) or CAREER_WORDS.search(t)]
+        pages = [html]
+        for u in [u for u in urls if urlparse(u).netloc.lower().endswith(domain)][:2]:
+            pages.append(http.get_text(u, robots=True, retries=0, quiet=True) or "")
+        found = set()
+        for p in pages:
+            cand = [urljoin(home, h) for h, t in HREF.findall(p) if CAREER_WORDS.search(h) or CAREER_WORDS.search(t)]
+            cand += [urljoin(home, s) for s in IFRAME.findall(p)]
+            for u in cand:
+                host = urlparse(u).netloc.lower()
+                if not host or host.endswith(domain) or any(x in host for x in ("google", "facebook", "linkedin", "youtube",
+                        "instagram", "twitter", "x.com", "cookiebot", "usercentrics", "cloudflare", "jquery", "gstatic",
+                        "hotjar", "onetrust", "vimeo", "maps", "fonts", "cdn", "tiktok", "xing", "kununu", "jobs.ch", "jobup")):
+                    continue
+                base = re.sub(r"^(www\d*|[a-z]*\d+[a-z0-9-]*)\.", "", host)  # recruitingapp-1234.umantis.com → umantis.com
+                base = ".".join(base.split(".")[-2:]) if not base.endswith((".co.uk",)) else base
+                found.add(base)
+                if len(examples[base]) < 3:
+                    examples[base].append(f"{c['name']}: {u[:140]}")
+        for b in found:
+            hosts[b] += 1
+    log.info("Bestandesaufnahme: %s Websites gelesen", seen)
+    for b, k in hosts.most_common(45):
+        log.info("%4d  %s   z. B. %s", k, b, " | ".join(examples[b]))
