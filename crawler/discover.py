@@ -95,7 +95,7 @@ def probe_ats(http: Http, ats_name: str, slug: str, company: str) -> dict | None
     return {"type": ats_name, "slug": slug, "jobs": n_ch}
 
 
-def scan_site(http: Http, domain: str, company: str, max_pages: int = 4) -> list[dict]:
+def scan_site(http: Http, domain: str, company: str, max_pages: int = 4, workday: bool = False) -> list[dict]:
     """Website einer Firma lesen: Links auf Bewerbungssysteme und JobPosting-Inserate finden."""
     home = f"https://{domain}/"
     html = http.get_text(home, robots=True, retries=0, quiet=True)
@@ -124,6 +124,8 @@ def scan_site(http: Http, domain: str, company: str, max_pages: int = 4) -> list
     for url, text in pages:
         blob = url + " " + text
         for rx, kind in ATS_LINKS:
+            if kind == "workday" and not workday:
+                continue  # Workday sperrt automatische Abfragen (HTTP 429) – nicht umgehen
             for m in rx.finditer(blob):
                 if kind == "workday":
                     slug = f"{m.group(1).lower()}|{m.group(2).lower()}|{m.group(3)}"
@@ -178,7 +180,7 @@ def _probe_kind(http: Http, kind: str, slugs: list[str], company: str) -> dict |
 
 
 def run(http: Http, reg: Registry, minutes: float = 15, max_companies: int = 400, retry_days: int = 30,
-        guess_domains: bool = True, api_delay: float = 0.5) -> dict:
+        guess_domains: bool = True, api_delay: float = 0.5, workday: bool = False) -> dict:
     """Prüft Firmen aus dem Register, bis Zeit- oder Mengenbudget aufgebraucht ist.
     Die fünf Bewerbungssysteme werden pro Firma gleichzeitig abgefragt (je eigener, höflicher Client)."""
     t_end = time.time() + minutes * 60
@@ -203,7 +205,7 @@ def run(http: Http, reg: Registry, minutes: float = 15, max_companies: int = 400
                     if domain:
                         c["domain"] = domain
                 if domain:
-                    for feed in scan_site(http, domain, name):
+                    for feed in scan_site(http, domain, name, workday=workday):
                         if reg.add_feed(c, feed):
                             new += 1
             except Exception as e:  # eine Firma darf den Lauf nicht stoppen

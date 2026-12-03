@@ -198,6 +198,14 @@ def main():
         if dom:
             reg.learn(s.get("name") or dom.removeprefix("www.").split(".")[0], "Liste", dom)
 
+    dcfg0 = cfg.get("discovery") or {}
+    if not dcfg0.get("workday", False):  # Workday blockiert Abfragen von Servern; solche Quellen entfernen
+        for c in reg.items.values():
+            if any(f.get("type") == "workday" for f in c.get("feeds", [])):
+                c["feeds"] = [f for f in c["feeds"] if f.get("type") != "workday"]
+                if c["status"] == "active" and not c["feeds"]:
+                    c["status"], c["checked"], c["note"] = "none", reg.today, "nur Workday (gesperrt)"
+
     # 3) Firmensuche mit Zeitbudget: neue Firmen auf eigene Stellenquellen prüfen
     dcfg = cfg.get("discovery") or {}
     if not args.no_discover and dcfg.get("enabled", True):
@@ -205,7 +213,7 @@ def main():
         minutes = args.discover_minutes if args.discover_minutes is not None else float(dcfg.get("minutes", 15))
         discover.run(probe_http, reg, minutes=minutes, max_companies=int(dcfg.get("max_companies", 400)),
                      retry_days=int(dcfg.get("retry_days", 30)), guess_domains=bool(dcfg.get("guess_domains", True)),
-                     api_delay=float(dcfg.get("api_delay_seconds", 0.5)))
+                     api_delay=float(dcfg.get("api_delay_seconds", 0.5)), workday=bool(dcfg.get("workday", False)))
 
     # 4) Eigene Quellen der Firmen abholen (Links führen direkt zur Firma)
     direct: list[dict] = []

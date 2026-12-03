@@ -55,6 +55,7 @@ discovery:
   guess_domains: true       # <firmenname>.ch ausprobieren und am Seitentitel überprüfen
   api_delay_seconds: 0.5    # Pause zwischen Anfragen an dasselbe Bewerbungssystem
   site_max_pages: 60        # höchstens so viele Inseratseiten pro Karriereseite
+  workday: false            # Workday sperrt Abfragen von Servern (HTTP 429) – darum aus
   portal_threshold: 1500    # liefert eine Quelle mehr Stellen, ist es vermutlich ein Stellenportal
 
 # Websites von Firmen, die du sicher dabei haben willst (der Crawler sucht dort Stellen selbst)
