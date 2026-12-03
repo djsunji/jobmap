@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       firma:
-        description: "Firmenname, z. B. Lonza"
+        description: "Firmenname (z. B. Lonza) oder Adressen mit Komma getrennt"
         required: true
 
 permissions:

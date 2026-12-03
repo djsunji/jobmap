@@ -135,6 +135,21 @@ def build(r: dict, geo: Geocoder, now: dt.datetime, max_age: int):
     }
 
 
+def inspect_urls(http: Http, urls: str):
+    """Rohansicht von Adressen (zum Einbauen neuer Quellen): Status, robots.txt, JSON-LD und Anfang der Seite."""
+    for u in [x.strip() for x in urls.split(",") if x.strip()]:
+        r = http.get(u, retries=0)
+        allowed = http.allowed(u)
+        if r is None:
+            log.info("=== %s: keine Antwort (robots erlaubt: %s)", u, allowed)
+            continue
+        body = r.text or ""
+        log.info("=== %s → %s %s, %s Zeichen, robots erlaubt: %s, JobPosting: %s, Endadresse: %s", u, r.status_code,
+                 r.headers.get("content-type"), len(body), allowed, "JobPosting" in body, r.url)
+        print(re.sub(r"\s+", " ", body)[:6000])
+        print("=== Links:", " ".join(sorted(set(re.findall(r'href=["\']([^"\']+)', body)))[:80]))
+
+
 def test_company(cfg: dict, http: Http, geo: Geocoder, now: dt.datetime, name: str):
     """Eine Firma von Hand prüfen: gefundene Quellen und die ersten Stellen ausgeben."""
     reg = Registry()
@@ -173,6 +188,8 @@ def main():
     geo = Geocoder(http, ROOT / "crawler" / "cache" / "geocache.json")
     now = dt.datetime.now(dt.timezone.utc)
 
+    if args.test and args.test.startswith("http"):
+        return inspect_urls(http, args.test)
     if args.test:
         return test_company(cfg, http, geo, now, args.test)
     if args.survey:
