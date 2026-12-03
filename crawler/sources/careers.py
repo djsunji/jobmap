@@ -1,4 +1,4 @@
-"""Schweizer Bewerbungssysteme ohne JSON-Schnittstelle: Refline, Abacus (abacuscity.ch), Umantis.
+"""Bewerbungssysteme mit öffentlichen Stellenlisten: Refline, Abacus (abacuscity.ch), Umantis, softgarden.
 
 Alle drei veröffentlichen pro Firma eine öffentliche Stellenliste (HTML), robots.txt erlaubt das Lesen.
 Gelesen wird die Liste und – wo nötig – die einzelnen Inserate (JSON-LD JobPosting, sonst Text).
@@ -110,4 +110,32 @@ def umantis(http: Http, slug: str, name: str) -> list[dict]:
     return out
 
 
-HANDLERS = {"refline": refline, "abacus": abacus, "umantis": umantis}
+def softgarden(http: Http, slug: str, name: str) -> list[dict]:
+    """softgarden: Karriereseite auf eigener Domain oder <firma>.softgarden.io (slug = Hostname).
+    Neue Karriereseiten bieten /jobs.feed.json (schema.org-Datenfeed für Maschinen);
+    ältere Stellenbörsen /de/vacancies mit JSON-LD in jedem Inserat."""
+    feed = http.get_text(f"https://{slug}/jobs.feed.json", robots=True, retries=1, quiet=True)
+    if feed and feed.lstrip().startswith("{"):
+        jobs = jsonld.parse_jobpostings(f'<script type="application/ld+json">{feed}</script>', f"https://{slug}/", name)
+        for j in jobs:
+            j["source"], j["company"] = name, name
+            j["source_id"] = f"softgarden:{slug}:{j.get('url')}"
+        return jobs
+    base = f"https://{slug}/de/vacancies"
+    page = http.get_text(base, robots=True, quiet=True)
+    if not page:
+        return []
+    seen, out = set(), []
+    for href, label in A.findall(page):
+        u = urljoin(base, htmllib.unescape(href))
+        m = re.search(r"/job/(\d+)/", u)
+        if not m or m.group(1) in seen:
+            continue
+        seen.add(m.group(1))
+        if len(out) >= MAX_DETAILS:
+            break
+        out.append(_detail(http, u.split("?")[0], _text(label), name, f"softgarden:{slug}:{m.group(1)}"))
+    return out
+
+
+HANDLERS = {"refline": refline, "abacus": abacus, "umantis": umantis, "softgarden": softgarden}

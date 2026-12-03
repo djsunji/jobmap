@@ -29,6 +29,7 @@ ATS_LINKS = [
     (re.compile(r"(?:apply|pub|m|www)\.refline\.ch/(\d{5,7})/", re.I), "refline"),
     (re.compile(r"https?://([a-z0-9-]+\.abacuscity\.ch)", re.I), "abacus"),
     (re.compile(r"https?://(recruitingapp-\d+(?:\.[a-z]{2})?)\.umantis\.com", re.I), "umantis"),
+    (re.compile(r"https?://((?!matomo|pcw|static|www)[a-z0-9-]+\.softgarden\.io)", re.I), "softgarden"),
     (re.compile(r"https?://([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)"), "workday"),
 ]
 BAD_SLUGS = {"www", "api", "embed", "jobs", "careers", "static", "assets", "js", "css", "app", "login", "wday"}
@@ -124,6 +125,15 @@ def scan_site(http: Http, domain: str, company: str, max_pages: int = 4, workday
         else:
             pages.append((u, ""))  # externer Link: nur die Adresse selbst auswerten
     feeds, found = [], set()
+    # softgarden-Karriereseite auf eigener Domain (z. B. jobs.firma.ch): am Datenfeed /jobs.feed.json erkennen
+    for url, text in pages:
+        if text and re.search(r"pcw-(?:cdn|api)\.softgarden\.de", text):
+            r = http.get(url, retries=0, quiet=True)
+            host = urlparse(r.url if r is not None else url).netloc.lower()
+            f = http.get_text(f"https://{host}/jobs.feed.json", retries=0, quiet=True)
+            if host and f and f.lstrip().startswith("{") and ("softgarden", host) not in found:
+                found.add(("softgarden", host))
+                feeds.append({"type": "softgarden", "slug": host})
     for url, text in pages:
         blob = url + " " + text
         for rx, kind in ATS_LINKS:

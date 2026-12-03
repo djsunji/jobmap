@@ -23,7 +23,7 @@ def _walk(obj):
         t = obj.get("@type")
         if t == "JobPosting" or (isinstance(t, list) and "JobPosting" in t):
             yield obj
-        for k in ("@graph", "mainEntity", "itemListElement"):
+        for k in ("@graph", "mainEntity", "itemListElement", "dataFeedElement", "item"):
             if k in obj:
                 yield from _walk(obj[k])
 
