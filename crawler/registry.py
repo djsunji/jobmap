@@ -102,7 +102,7 @@ class Registry:
         self.today = dt.date.today().isoformat()
 
     # -- Lernen: neue Firmen aufnehmen -------------------------------------
-    def learn(self, name: str, via: str, domain: str | None = None) -> dict | None:
+    def learn(self, name: str, via: str, domain: str | None = None, place: str | None = None) -> dict | None:
         name = (name or "").strip()
         k = key_of(name)
         if len(k) < 2:
@@ -113,6 +113,12 @@ class Registry:
                  "via": via, "first": self.today, "seen": 0, "feeds": []}
             self.items[k] = c
         c["seen"] = c.get("seen", 0) + 1
+        if place:  # häufigster Arbeitsort aus den Portalen: Ersatz, wenn ein Inserat keinen Ort nennt
+            pl = c.setdefault("places", {})
+            pl[place] = pl.get(place, 0) + 1
+            if len(pl) > 8:
+                pl.pop(min(pl, key=pl.get))
+            c["place"] = max(pl, key=pl.get)
         c["last_seen"] = self.today
         if domain and not c.get("domain"):
             c["domain"] = domain

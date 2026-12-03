@@ -26,6 +26,9 @@ ATS_LINKS = [
     (re.compile(r"(?:careers|jobs)\.smartrecruiters\.com/([A-Za-z0-9][A-Za-z0-9_-]{1,60})", re.I), "smartrecruiters"),
     (re.compile(r"(?:boards|job-boards)\.(?:eu\.)?greenhouse\.io/(?:embed/job_board(?:/js)?\?for=)?([a-z0-9][a-z0-9_-]{1,60})", re.I), "greenhouse"),
     (re.compile(r"jobs\.(?:eu\.)?lever\.co/([a-z0-9][a-z0-9_.-]{1,60})", re.I), "lever"),
+    (re.compile(r"(?:apply|pub|m|www)\.refline\.ch/(\d{5,7})/", re.I), "refline"),
+    (re.compile(r"https?://([a-z0-9-]+\.abacuscity\.ch)", re.I), "abacus"),
+    (re.compile(r"https?://(recruitingapp-\d+(?:\.[a-z]{2})?)\.umantis\.com", re.I), "umantis"),
     (re.compile(r"https?://([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)"), "workday"),
 ]
 BAD_SLUGS = {"www", "api", "embed", "jobs", "careers", "static", "assets", "js", "css", "app", "login", "wday"}

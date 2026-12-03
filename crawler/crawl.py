@@ -209,7 +209,8 @@ def main():
     # 2) Lernen: jede Firma, die als Arbeitgeber auftaucht, kommt ins Register
     reg = Registry()
     for r in portal:
-        reg.learn(r.get("company"), r.get("source") or "Portal")
+        reg.learn(r.get("company"), r.get("source") or "Portal",
+                  place=", ".join(filter(None, [str(r.get("postal_code") or ""), r.get("city") or ""])) or None)
     for c in cfg.get("ats_companies") or []:
         reg.learn(c.get("name") or c.get("slug"), "Liste")
     for s in cfg.get("seed_domains") or []:
@@ -251,6 +252,9 @@ def main():
                 log.warning("%s liefert %s Stellen – als Stellenportal aussortiert.", c["name"], len(jobs))
                 continue
             reg.record_feed(f, len(jobs), True)
+            for j in jobs:  # Inserat ohne Ort: bekannten Ort der Firma verwenden
+                if c.get("place") and not (j.get("location") or j.get("city") or j.get("postal_code") or j.get("lat")):
+                    j["location"] = c["place"]
             direct += jobs
         except Exception as e:  # eine kaputte Quelle soll den Rest nicht stoppen
             reg.record_feed(f, 0, False)

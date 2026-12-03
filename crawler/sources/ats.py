@@ -166,6 +166,10 @@ HANDLERS = {"workday": workday, "greenhouse": greenhouse, "lever": lever, "smart
             "personio": personio, "recruitee": recruitee}
 
 
+from sources import careers  # noqa: E402  (Refline, Abacus, Umantis)
+HANDLERS.update(careers.HANDLERS)
+
+
 def fetch(http: Http, companies: list[dict]) -> list[dict]:
     out = []
     for c in companies or []:
