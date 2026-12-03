@@ -184,6 +184,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--discover-minutes", type=float, default=None, help="Zeitbudget für die Firmensuche (Standard aus sources.yaml)")
     ap.add_argument("--no-discover", action="store_true", help="keine neuen Firmen suchen, nur bekannte Quellen abholen")
+    ap.add_argument("--discover-only", action="store_true", help="nur Firmensuche (Register), keine Stellen abholen")
     ap.add_argument("--survey", type=int, metavar="N", help="Bestandesaufnahme: N Firmen-Websites nach Bewerbungssystemen durchsehen")
     ap.add_argument("--test", metavar="FIRMA", help="nur diese Firma suchen und ihre Stellen zeigen (speichert nichts)")
     args = ap.parse_args()
@@ -198,6 +199,15 @@ def main():
         return inspect_urls(http, args.test)
     if args.test:
         return test_company(cfg, http, geo, now, args.test)
+    if args.discover_only:
+        dcfg = cfg.get("discovery") or {}
+        reg = Registry()
+        discover.run(Http(cfg.get("user_agent", "JobmapBot/0.1"), float(dcfg.get("delay_seconds", 2))), reg,
+                     minutes=args.discover_minutes or float(dcfg.get("minutes", 15)), max_companies=100000,
+                     retry_days=int(dcfg.get("retry_days", 30)), guess_domains=bool(dcfg.get("guess_domains", True)),
+                     api_delay=float(dcfg.get("api_delay_seconds", 0.5)), workday=bool(dcfg.get("workday", False)))
+        reg.save()
+        return
     if args.survey:
         return discover.survey(http, Registry(), n=args.survey)
 

@@ -1,0 +1,48 @@
+# Zusätzliche Firmensuche tagsüber: prüft Firmen im Register auf eigene Stellenquellen
+# und speichert nur data/companies.json. Die gefundenen Quellen holt der nächtliche Lauf ab.
+name: Firmensuche
+
+on:
+  schedule:
+    - cron: "40 7 * * *"
+    - cron: "40 13 * * *"
+    - cron: "40 19 * * *"
+  workflow_dispatch:
+    inputs:
+      minuten:
+        description: "Wie lange suchen (Minuten)"
+        required: false
+        default: "150"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jobmap-update   # nie gleichzeitig mit dem nächtlichen Lauf
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: crawler/requirements.txt
+      - run: pip install -r crawler/requirements.txt
+      - name: Firmen prüfen
+        env:
+          MINUTEN: ${{ github.event.inputs.minuten }}
+        run: python crawler/crawl.py --discover-only --discover-minutes "${MINUTEN:-150}"
+      - name: Register speichern
+        run: |
+          git config user.name  "jobmap-bot"
+          git config user.email "jobmap-bot@users.noreply.github.com"
+          git add data/companies.json
+          if git diff --cached --quiet; then echo "Keine Änderungen."; exit 0; fi
+          git commit -m "Firmenregister aktualisiert ($(date -u +%Y-%m-%d))"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done
+          exit 1
