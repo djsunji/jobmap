@@ -132,7 +132,7 @@ def build(r: dict, geo: Geocoder, now: dt.datetime, max_age: int):
         "url": r["url"],
         "source": r.get("source") or "",
         "logo": r.get("logo") or None,
-        "desc": r.get("description") or "",
+        "desc": short(r.get("description") or "", 240),
     }
 
 
@@ -178,6 +178,15 @@ def test_company(cfg: dict, http: Http, geo: Geocoder, now: dt.datetime, name: s
 
 
 PORTALS = {"Adzuna", "Jooble", "Careerjet"}
+
+
+def short(text: str, n: int) -> str:
+    """Kurzbeschreibung für die Karte; die volle Beschreibung steht im Inserat selbst."""
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(" ", 1)[0].rstrip(",.;:-–")
+    return cut + " …"
 
 
 def main():
@@ -318,6 +327,13 @@ def main():
             kept += 1
         log.info("Aus früheren Läufen behalten: %s Portal-Stellen (jünger als %s Tage)", kept, keep_days)
     jobs.sort(key=lambda j: j["posted"], reverse=True)
+    # Obergrenze, damit die Seite auch auf dem Handy schnell lädt: alle direkten Stellen, dann die neusten aus Portalen
+    max_jobs = int(cfg.get("max_jobs", 10000))
+    if len(jobs) > max_jobs:
+        direct_jobs = [j for j in jobs if j["source"] not in PORTALS]
+        portal_jobs = [j for j in jobs if j["source"] in PORTALS][:max(0, max_jobs - len(direct_jobs))]
+        jobs = sorted(direct_jobs + portal_jobs, key=lambda j: j["posted"], reverse=True)
+        log.info("Auf %s Stellen begrenzt (max_jobs)", len(jobs))
 
     by_source: dict[str, int] = {}
     for j in jobs:
