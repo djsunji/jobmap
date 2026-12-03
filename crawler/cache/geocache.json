@@ -1,4 +1,379 @@
 {
+"1003 lausanne": {
+"lat": 46.5263,
+"lon": 6.68654,
+"place": "Belmont-sur-Lausanne",
+"plz": ""
+},
+"1196 gland": {
+"lat": 46.41051,
+"lon": 6.28794,
+"place": "Gland",
+"plz": ""
+},
+"1205 genève": {
+"lat": 46.20456,
+"lon": 6.14246,
+"place": "Genève",
+"plz": ""
+},
+"1212 lancy": {
+"lat": 46.18501,
+"lon": 6.11925,
+"place": "Lancy",
+"plz": ""
+},
+"1213": {
+"lat": 46.19325,
+"lon": 6.11679,
+"place": "Petit-Lancy",
+"plz": "1213"
+},
+"1213 petit-lancy": null,
+"1227 genève": {
+"lat": 46.20456,
+"lon": 6.14246,
+"place": "Genève",
+"plz": ""
+},
+"1294 genthod": {
+"lat": 46.26373,
+"lon": 6.16352,
+"place": "Genthod",
+"plz": ""
+},
+"1530 payerne": {
+"lat": 46.84404,
+"lon": 6.96781,
+"place": "Corcelles-près-Payerne",
+"plz": ""
+},
+"1630 bulle": {
+"lat": 46.60516,
+"lon": 7.06694,
+"place": "Bulle",
+"plz": ""
+},
+"1700 freiburg": {
+"lat": 46.80337,
+"lon": 7.16178,
+"place": "Freiburg",
+"plz": ""
+},
+"1860 aigle": {
+"lat": 46.31642,
+"lon": 6.96974,
+"place": "Aigle",
+"plz": ""
+},
+"3052 zollikofen": {
+"lat": 46.99524,
+"lon": 7.45362,
+"place": "Zollikofen",
+"plz": ""
+},
+"3250 lyss": {
+"lat": 47.0823,
+"lon": 7.31827,
+"place": "Lyss",
+"plz": ""
+},
+"3627 heimberg": {
+"lat": 46.7898,
+"lon": 7.60079,
+"place": "Heimberg",
+"plz": ""
+},
+"4053 basel": {
+"lat": 47.55455,
+"lon": 7.59027,
+"place": "Basel",
+"plz": ""
+},
+"4222 zwingen": {
+"lat": 47.43581,
+"lon": 7.5302,
+"place": "Zwingen",
+"plz": ""
+},
+"4332 stein": {
+"lat": 47.66553,
+"lon": 8.85758,
+"place": "Stein am Rhein",
+"plz": ""
+},
+"4718 holderbank": {
+"lat": 47.3313,
+"lon": 7.75238,
+"place": "Holderbank",
+"plz": ""
+},
+"4800 zofingen": {
+"lat": 47.29136,
+"lon": 7.95814,
+"place": "Zofingen",
+"plz": ""
+},
+"5000 aarau": {
+"lat": 47.39104,
+"lon": 8.04609,
+"place": "Aarau",
+"plz": ""
+},
+"5040 schöftland": {
+"lat": 47.30621,
+"lon": 8.05936,
+"place": "Schöftland",
+"plz": ""
+},
+"5322 koblenz": {
+"lat": 47.60535,
+"lon": 8.24528,
+"place": "Koblenz",
+"plz": ""
+},
+"5405 baden": {
+"lat": 47.47017,
+"lon": 8.29215,
+"place": "Baden",
+"plz": ""
+},
+"5430 wettingen": {
+"lat": 47.46344,
+"lon": 8.33242,
+"place": "Wettingen",
+"plz": ""
+},
+"5506 mägenwil": {
+"lat": 47.4144,
+"lon": 8.23146,
+"place": "Mägenwil",
+"plz": ""
+},
+"5600 lenzburg": {
+"lat": 47.38542,
+"lon": 8.18748,
+"place": "Lenzburg",
+"plz": ""
+},
+"5734 reinach": {
+"lat": 47.50056,
+"lon": 7.59753,
+"place": "Reinach",
+"plz": ""
+},
+"6020 emmen": {
+"lat": 47.08824,
+"lon": 8.29348,
+"place": "Emmen",
+"plz": ""
+},
+"6131 willisau": {
+"lat": 47.05289,
+"lon": 7.9574,
+"place": "Hergiswil bei Willisau",
+"plz": ""
+},
+"6210 sursee": {
+"lat": 47.1782,
+"lon": 8.10303,
+"place": "Sursee",
+"plz": ""
+},
+"6370 stans": {
+"lat": 46.95629,
+"lon": 8.3607,
+"place": "Stans",
+"plz": ""
+},
+"6423 schwyz": {
+"lat": 47.02584,
+"lon": 8.65572,
+"place": "Schwyz",
+"plz": ""
+},
+"6467 schattdorf": {
+"lat": 46.85103,
+"lon": 8.66187,
+"place": "Schattdorf",
+"plz": ""
+},
+"6592 sant'antonino": {
+"lat": 46.15145,
+"lon": 8.98046,
+"place": "Sant'Antonino",
+"plz": ""
+},
+"6916 grancia": {
+"lat": 45.96727,
+"lon": 8.92839,
+"place": "Grancia",
+"plz": ""
+},
+"7000 chur": {
+"lat": 46.83236,
+"lon": 9.51654,
+"place": "Chur",
+"plz": ""
+},
+"7270": {
+"lat": 46.78541,
+"lon": 9.81327,
+"place": "Davos Platz",
+"plz": "7270"
+},
+"7270 davos platz": null,
+"7323 vilters-wangs": {
+"lat": 47.00629,
+"lon": 9.41729,
+"place": "Vilters-Wangs",
+"plz": ""
+},
+"7503 samedan": {
+"lat": 46.53516,
+"lon": 9.84612,
+"place": "Samedan",
+"plz": ""
+},
+"8001 zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
+"8105 regensdorf": {
+"lat": 47.43982,
+"lon": 8.47514,
+"place": "Regensdorf",
+"plz": ""
+},
+"8200 schaffhausen": {
+"lat": 47.71886,
+"lon": 8.64022,
+"place": "Schaffhausen",
+"plz": ""
+},
+"8305 dietlikon": {
+"lat": 47.42268,
+"lon": 8.61399,
+"place": "Dietlikon",
+"plz": ""
+},
+"8340 hinwil": {
+"lat": 47.30289,
+"lon": 8.85042,
+"place": "Hinwil",
+"plz": ""
+},
+"8370 sirnach": {
+"lat": 47.45344,
+"lon": 8.99903,
+"place": "Sirnach",
+"plz": ""
+},
+"8404 winterthur": {
+"lat": 47.49905,
+"lon": 8.72023,
+"place": "Winterthur",
+"plz": ""
+},
+"8600 dübendorf": {
+"lat": 47.38813,
+"lon": 8.61664,
+"place": "Dübendorf",
+"plz": ""
+},
+"8604 volketswil": {
+"lat": 47.39486,
+"lon": 8.68196,
+"place": "Volketswil",
+"plz": ""
+},
+"8620 wetzikon": {
+"lat": 47.32245,
+"lon": 8.80632,
+"place": "Wetzikon",
+"plz": ""
+},
+"8800 thalwil": {
+"lat": 47.28745,
+"lon": 8.5604,
+"place": "Thalwil",
+"plz": ""
+},
+"8820 wädenswil": {
+"lat": 47.20575,
+"lon": 8.64943,
+"place": "Wädenswil",
+"plz": ""
+},
+"8853 lachen": {
+"lat": 47.19688,
+"lon": 8.85433,
+"place": "Lachen",
+"plz": ""
+},
+"9100 herisau": {
+"lat": 47.3804,
+"lon": 9.272,
+"place": "Herisau",
+"plz": ""
+},
+"9469 sennwald": {
+"lat": 47.24121,
+"lon": 9.46279,
+"place": "Sennwald",
+"plz": ""
+},
+"argentina": {
+"lat": 47.0352,
+"lon": 7.24634,
+"place": "Bargen",
+"plz": ""
+},
+"atlanta": null,
+"austin": {
+"lat": 46.17548,
+"lon": 7.89515,
+"place": "Eisten",
+"plz": ""
+},
+"austin tx": {
+"lat": 46.17548,
+"lon": 7.89515,
+"place": "Eisten",
+"plz": ""
+},
+"australia": {
+"lat": 47.35183,
+"lon": 8.72271,
+"place": "Uster",
+"plz": ""
+},
+"austria": {
+"lat": 47.35183,
+"lon": 8.72271,
+"place": "Uster",
+"plz": ""
+},
+"baar  (zug)": {
+"lat": 47.18727,
+"lon": 8.5324,
+"place": "Baar",
+"plz": ""
+},
+"baden": {
+"lat": 47.47017,
+"lon": 8.29215,
+"place": "Baden",
+"plz": ""
+},
+"belgium": {
+"lat": 46.37231,
+"lon": 8.94663,
+"place": "Pollegio",
+"plz": ""
+},
 "bern": {
 "lat": 46.95456,
 "lon": 7.42068,
@@ -11,10 +386,66 @@
 "place": "Biel/Bienne",
 "plz": ""
 },
+"boston": null,
+"boston ma": {
+"lat": 46.89062,
+"lon": 7.91766,
+"place": "Escholzmatt-Marbach",
+"plz": ""
+},
+"brazil": {
+"lat": 47.01603,
+"lon": 7.53086,
+"place": "Bäriswil",
+"plz": ""
+},
 "bremgarten": {
 "lat": 46.9782,
 "lon": 7.43418,
 "place": "Bremgarten bei Bern",
+"plz": ""
+},
+"bulgaria": {
+"lat": 47.53011,
+"lon": 8.54125,
+"place": "Bülach",
+"plz": ""
+},
+"canada": {
+"lat": 46.51799,
+"lon": 8.70346,
+"place": "Quinto",
+"plz": ""
+},
+"chicago": null,
+"chile": {
+"lat": 46.24604,
+"lon": 7.53379,
+"place": "Chalais",
+"plz": ""
+},
+"colombia": {
+"lat": 46.2869,
+"lon": 6.92468,
+"place": "Collombey-Muraz",
+"plz": ""
+},
+"croatia": {
+"lat": 47.23719,
+"lon": 7.36304,
+"place": "Court",
+"plz": ""
+},
+"czechia": {
+"lat": 47.15155,
+"lon": 8.52127,
+"place": "Zug",
+"plz": ""
+},
+"dallas": {
+"lat": 46.92584,
+"lon": 6.94079,
+"place": "Delley-Portalban",
 "plz": ""
 },
 "delsberg": {
@@ -23,10 +454,25 @@
 "place": "Delsberg",
 "plz": ""
 },
+"denmark": null,
+"denver": null,
 "dietikon": {
 "lat": 47.40145,
 "lon": 8.38893,
 "place": "Dietikon",
+"plz": ""
+},
+"estonia": {
+"lat": 46.17548,
+"lon": 7.89515,
+"place": "Eisten",
+"plz": ""
+},
+"finland": null,
+"france": {
+"lat": 46.68638,
+"lon": 6.64669,
+"place": "Vuarrens",
 "plz": ""
 },
 "freiburg": {
@@ -35,10 +481,23 @@
 "place": "Freiburg",
 "plz": ""
 },
+"geneva": {
+"lat": 46.20456,
+"lon": 6.14246,
+"place": "Genève",
+"plz": ""
+},
 "genf": {
 "lat": 46.20456,
 "lon": 6.14246,
 "place": "Genf",
+"plz": ""
+},
+"germany": null,
+"greece": {
+"lat": 47.00198,
+"lon": 8.52607,
+"place": "Gersau",
 "plz": ""
 },
 "greyerz": {
@@ -51,6 +510,34 @@
 "lat": 46.90517,
 "lon": 7.10507,
 "place": "Gurwolf",
+"plz": ""
+},
+"hungary": null,
+"hybrid working (zurich region & commutable areas)": null,
+"hybrid working zurich region & commutable areas": null,
+"india": {
+"lat": 47.00225,
+"lon": 7.10794,
+"place": "Anet",
+"plz": ""
+},
+"indianapolis": {
+"lat": 46.35656,
+"lon": 7.5985,
+"place": "Inden",
+"plz": ""
+},
+"ireland": {
+"lat": 47.55245,
+"lon": 9.2313,
+"place": "Erlen",
+"plz": ""
+},
+"israel": null,
+"italy": {
+"lat": 47.2746,
+"lon": 8.71821,
+"place": "Oetwil am See",
 "plz": ""
 },
 "kanton aargau": {
@@ -150,16 +637,77 @@
 "place": "Zürich",
 "plz": ""
 },
+"kenya": {
+"lat": 46.84668,
+"lon": 7.18502,
+"place": "Guiin",
+"plz": ""
+},
+"los angeles": {
+"lat": 47.38959,
+"lon": 7.93143,
+"place": "Lostorf",
+"plz": ""
+},
+"los angeles ca": null,
+"luxembourg": null,
+"mexico": null,
+"miami": null,
+"netherlands": null,
 "neuenburg": {
 "lat": 47.02097,
 "lon": 6.94808,
 "place": "Neuenburg",
 "plz": ""
 },
+"new york ny": {
+"lat": 46.94448,
+"lon": 8.45772,
+"place": "Beckenried",
+"plz": ""
+},
+"new zealand": {
+"lat": 46.87417,
+"lon": 7.27855,
+"place": "Wünnewil-Flamatt",
+"plz": ""
+},
+"nigeria": null,
+"norway": null,
 "nugle-bäntlion": {
 "lat": 47.46948,
 "lon": 7.69333,
 "place": "Nuglar-St. Pantaleon",
+"plz": ""
+},
+"philadelphia": {
+"lat": 46.34939,
+"lon": 8.04937,
+"place": "Mörel-Filet",
+"plz": ""
+},
+"phoenix": {
+"lat": 46.33249,
+"lon": 6.19622,
+"place": "Founex",
+"plz": ""
+},
+"poland": {
+"lat": 47.45234,
+"lon": 7.5221,
+"place": "Blauen",
+"plz": ""
+},
+"portland": {
+"lat": 47.0242,
+"lon": 7.15343,
+"place": "Brüttelen",
+"plz": ""
+},
+"portugal": {
+"lat": 46.88255,
+"lon": 9.78952,
+"place": "Conters im Prättigau",
 "plz": ""
 },
 "pruntrut": {
@@ -168,6 +716,25 @@
 "place": "Pruntrut",
 "plz": ""
 },
+"raleigh": {
+"lat": 46.48088,
+"lon": 6.30395,
+"place": "Essertines-sur-Rolle",
+"plz": ""
+},
+"romania": {
+"lat": 47.56498,
+"lon": 9.35965,
+"place": "Romanshorn",
+"plz": ""
+},
+"san diego": {
+"lat": 47.42358,
+"lon": 9.38851,
+"place": "San Gallo",
+"plz": ""
+},
+"san francisco bay area": null,
 "sankt gallen": {
 "lat": 47.42358,
 "lon": 9.38851,
@@ -186,6 +753,24 @@
 "place": "St. Moritz",
 "plz": ""
 },
+"saudi arabia": {
+"lat": 46.93037,
+"lon": 7.56969,
+"place": "Worb",
+"plz": ""
+},
+"schwyz": {
+"lat": 47.02584,
+"lon": 8.65572,
+"place": "Schwyz",
+"plz": ""
+},
+"seattle wa": {
+"lat": 47.08166,
+"lon": 8.62742,
+"place": "Sattel",
+"plz": ""
+},
 "siders": {
 "lat": 46.27641,
 "lon": 7.50851,
@@ -198,16 +783,62 @@
 "place": "Sitten",
 "plz": ""
 },
+"slovenia": {
+"lat": 46.11181,
+"lon": 6.96015,
+"place": "Salvan",
+"plz": ""
+},
+"south africa": null,
+"spain": null,
 "st. gallen": {
 "lat": 47.42358,
 "lon": 9.38851,
 "place": "St. Gallen",
 "plz": ""
 },
+"steinhausen": {
+"lat": 47.19865,
+"lon": 8.48484,
+"place": "Steinhausen",
+"plz": ""
+},
+"sweden": {
+"lat": 47.66553,
+"lon": 8.85758,
+"place": "Stein am Rhein",
+"plz": ""
+},
+"turkey": null,
+"uk": {
+"lat": 46.31306,
+"lon": 7.64962,
+"place": "Leuk",
+"plz": ""
+},
+"united arab emirates": null,
+"us": {
+"lat": 47.35183,
+"lon": 8.72271,
+"place": "Uster",
+"plz": ""
+},
 "volketswil": {
 "lat": 47.39486,
 "lon": 8.68196,
 "place": "Volketswil",
+"plz": ""
+},
+"wallisellen": {
+"lat": 47.4199,
+"lon": 8.59129,
+"place": "Wallisellen",
+"plz": ""
+},
+"washington dc": {
+"lat": 46.87399,
+"lon": 6.9365,
+"place": "Grandcour",
 "plz": ""
 },
 "weinfelden": {
