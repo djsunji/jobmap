@@ -28,6 +28,7 @@ LEGAL = {"ag", "gmbh", "sa", "sarl", "sagl", "ltd", "llc", "inc", "kg", "co", "c
          "ch", "international", "the", "und", "et", "and", "der", "die", "das"}
 # Stellenportale, Platzhalter und Personalvermittler ohne eigenes Firmenprofil
 NOT_EMPLOYER = re.compile(r"job-?room|jobs?\.ch|jobup|indeed|linkedin|stepstone|monster|jooble|adzuna|careerjet|"
+                          r"jobgether|jobgate|jobscout|jobwinner|jobchannel|jobagent|jobcloud|yousty|glassdoor|xing|"
                           r"unbekannt|unknown|anonym|vertraulich|confidential|^n/?a$|^-$|^privat", re.I)
 
 
@@ -95,6 +96,9 @@ class Registry:
         except (OSError, ValueError):
             data = {}
         self.items: dict[str, dict] = {c["key"]: c for c in data.get("companies", []) if c.get("key")}
+        for c in self.items.values():  # nachträglich als Stellenportal erkannt
+            if c["status"] != "skip" and NOT_EMPLOYER.search(c.get("name", "")):
+                c["status"], c["feeds"] = "skip", []
         self.today = dt.date.today().isoformat()
 
     # -- Lernen: neue Firmen aufnehmen -------------------------------------
@@ -158,6 +162,9 @@ class Registry:
             if c["status"] == "active" and not keep:
                 c["status"] = "none"
                 c["checked"] = self.today
+
+    def mark_portal(self, c: dict, why: str):
+        c["status"], c["feeds"], c["note"] = "skip", [], why
 
     def stats(self) -> dict:
         s: dict[str, int] = {}

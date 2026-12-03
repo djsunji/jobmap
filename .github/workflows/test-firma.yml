@@ -1,0 +1,28 @@
+# Eine Firma von Hand prüfen: Actions → «Firma testen» → Run workflow → Firmenname eingeben.
+# Zeigt im Protokoll, welche Stellenquellen gefunden werden und die ersten Stellen. Speichert nichts.
+name: Firma testen
+
+on:
+  workflow_dispatch:
+    inputs:
+      firma:
+        description: "Firmenname, z. B. Lonza"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r crawler/requirements.txt
+      - name: Firma prüfen
+        env:
+          FIRMA: ${{ github.event.inputs.firma }}
+        run: python crawler/crawl.py --test "$FIRMA"

@@ -78,6 +78,8 @@ class Http:
                     log.warning("HTTP %s bei %s", r.status_code, url)
                 return None
             return r
+        if not quiet:
+            log.warning("Keine Antwort nach %s Versuchen: %s", retries + 1, url)
         return None
 
     def get_json(self, url, **kw):

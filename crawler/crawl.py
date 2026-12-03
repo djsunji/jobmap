@@ -24,7 +24,7 @@ from common import ROOT, Http, log, norm  # noqa: E402
 from geocode import Geocoder  # noqa: E402
 from sources import adzuna, ats, careerjet, jooble, jsonld  # noqa: E402
 import discover  # noqa: E402
-from registry import Registry  # noqa: E402
+from registry import Registry, key_of  # noqa: E402
 
 CH_BOX = (45.8, 47.9, 5.9, 10.6)  # lat min/max, lon min/max
 
@@ -47,6 +47,24 @@ def parse_date(v):
         return d
     except ValueError:
         return None
+
+
+FOREIGN = re.compile(r"\b(usa|u\.s\.|united states|canada|mexico|brazil|germany|deutschland|france|frankreich|italy|italia|"
+                     r"italien|austria|österreich|osterreich|united kingdom|england|london|ireland|spain|espana|portugal|"
+                     r"netherlands|belgium|poland|polska|czech|romania|india|china|singapore|japan|australia|"
+                     r"remote\s*[-–(]\s*(?:us|uk|eu|emea|americas))\b", re.I)
+SWISS = re.compile(r"schweiz|switzerland|suisse|svizzera|\bch\b|\b[1-9]\d{3}\b", re.I)
+
+
+def plausible(hit: dict, text: str) -> bool:
+    """Schützt vor Fehltreffern der Ortssuche (z. B. «United States» → «Uster»)."""
+    t = norm(text or "")
+    if FOREIGN.search(t) and not SWISS.search(t):
+        return False
+    if hit.get("plz") and hit["plz"] in t:
+        return True
+    words = [w for w in re.findall(r"[a-z]{3,}", norm(hit.get("place") or ""))]
+    return any(re.search(r"\b" + re.escape(w), t) for w in words)
 
 
 def salary(r: dict, type_: str):
@@ -83,6 +101,8 @@ def build(r: dict, geo: Geocoder, now: dt.datetime, max_age: int):
     plz, place = str(r.get("postal_code") or ""), r.get("city") or ""
     if not in_ch(lat, lon) or not place:
         hit = geo.lookup(postal_code=plz, city=place, text=r.get("location") or "")
+        if hit and not plausible(hit, f"{plz} {place} {r.get('location') or ''}"):
+            hit = None
         if hit:
             if not in_ch(lat, lon):
                 lat, lon = hit["lat"], hit["lon"]
@@ -115,6 +135,27 @@ def build(r: dict, geo: Geocoder, now: dt.datetime, max_age: int):
     }
 
 
+def test_company(cfg: dict, http: Http, geo: Geocoder, now: dt.datetime, name: str):
+    """Eine Firma von Hand prüfen: gefundene Quellen und die ersten Stellen ausgeben."""
+    reg = Registry()
+    c = reg.items.get(key_of(name)) or reg.learn(name, "Test")
+    if c["status"] in ("none", "skip"):
+        c["status"] = "candidate"
+    if not c.get("feeds"):
+        discover.run(Http(cfg.get("user_agent", "JobmapBot/0.1"), 2), reg, minutes=5, max_companies=1, retry_days=0)
+    log.info("Quellen von %s: %s", c["name"], c.get("feeds"))
+    for f in c.get("feeds", []):
+        if f.get("type") in ats.HANDLERS:
+            jobs = ats.HANDLERS[f["type"]](http, f["slug"], c["name"])
+        else:
+            jobs = jsonld.fetch(http, [{"name": c["name"], "urls": [f["url"]], "sitemap": f.get("sitemap"),
+                                        "include": f.get("include"), "max_pages": 20}])
+        built = [j for j in (build(r, geo, now, 365) for r in jobs) if j]
+        log.info("%s: %s Stellen roh, %s in der Schweiz verwertbar", f.get("type"), len(jobs), len(built))
+        for j in built[:10]:
+            log.info("  %s | %s %s | %s", j["title"], j["plz"], j["place"], j["url"])
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=str(ROOT / "crawler" / "sources.yaml"))
@@ -122,6 +163,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--discover-minutes", type=float, default=None, help="Zeitbudget für die Firmensuche (Standard aus sources.yaml)")
     ap.add_argument("--no-discover", action="store_true", help="keine neuen Firmen suchen, nur bekannte Quellen abholen")
+    ap.add_argument("--test", metavar="FIRMA", help="nur diese Firma suchen und ihre Stellen zeigen (speichert nichts)")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
 
@@ -129,6 +171,9 @@ def main():
     http = Http(cfg.get("user_agent", "JobmapBot/0.1"), float(cfg.get("delay_seconds", 2)))
     geo = Geocoder(http, ROOT / "crawler" / "cache" / "geocache.json")
     now = dt.datetime.now(dt.timezone.utc)
+
+    if args.test:
+        return test_company(cfg, http, geo, now, args.test)
 
     # 1) Stellenportale (Adzuna, Jooble, Careerjet)
     portal: list[dict] = []
@@ -172,6 +217,10 @@ def main():
                 jobs = jsonld.fetch(http, [{"name": c["name"], "urls": [f["url"]], "sitemap": f.get("sitemap"),
                                             "include": f.get("include"), "max_pages": int(dcfg.get("site_max_pages", 60))}])
             else:
+                continue
+            if len(jobs) > int(dcfg.get("portal_threshold", 1500)):
+                reg.mark_portal(c, f"{len(jobs)} Stellen in einer Quelle – vermutlich ein Stellenportal")
+                log.warning("%s liefert %s Stellen – als Stellenportal aussortiert.", c["name"], len(jobs))
                 continue
             reg.record_feed(f, len(jobs), True)
             direct += jobs
