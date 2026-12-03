@@ -58,7 +58,7 @@ class Http:
             time.sleep(delay - since)
         self._last[host] = time.time()
 
-    def get(self, url: str, *, params=None, robots: bool = False, retries: int = 2, method="GET", json_body=None, auth=None, headers=None):
+    def get(self, url: str, *, params=None, robots: bool = False, retries: int = 2, method="GET", json_body=None, auth=None, headers=None, quiet: bool = False):
         if robots and not self.allowed(url):
             log.info("robots.txt verbietet: %s", url)
             return None
@@ -67,13 +67,15 @@ class Http:
             try:
                 r = self.s.request(method, url, params=params, json=json_body, auth=auth, headers=headers, timeout=self.timeout)
             except requests.RequestException as e:
-                log.warning("Fehler bei %s: %s", url, e)
+                if not quiet:
+                    log.warning("Fehler bei %s: %s", url, e)
                 continue
             if r.status_code == 429 or r.status_code >= 500:
                 time.sleep(5 * (attempt + 1))
                 continue
             if r.status_code >= 400:
-                log.warning("HTTP %s bei %s", r.status_code, url)
+                if not quiet:
+                    log.warning("HTTP %s bei %s", r.status_code, url)
                 return None
             return r
         return None
@@ -85,7 +87,8 @@ class Http:
         try:
             return r.json()
         except ValueError:
-            log.warning("Keine gültige JSON-Antwort: %s", url)
+            if not kw.get("quiet"):
+                log.warning("Keine gültige JSON-Antwort: %s", url)
             return None
 
     def get_text(self, url, **kw):

@@ -11,6 +11,7 @@ Den „slug“ einer Firma findest du in der Adresse ihrer Stellenseite, z. B.
 from __future__ import annotations
 
 import datetime as dt
+import re
 import xml.etree.ElementTree as ET
 
 from common import Http, clean_text, log
@@ -107,7 +108,61 @@ def recruitee(http: Http, slug: str, name: str) -> list[dict]:
     return out
 
 
-HANDLERS = {"greenhouse": greenhouse, "lever": lever, "smartrecruiters": smartrecruiters,
+WD_POSTED = re.compile(r"(\d+)\+? days? ago", re.I)
+
+
+def _wd_country(facets, names=("switzerland", "schweiz", "suisse", "svizzera")):
+    """Sucht in den Workday-Filtern die ID für «Schweiz» (Feld heisst je nach Firma etwas anders)."""
+    for f in facets or []:
+        param = f.get("facetParameter") or ""
+        for v in f.get("values") or []:
+            if "values" in v:  # verschachtelte Gruppe
+                hit = _wd_country([v], names)
+                if hit:
+                    return hit
+            elif "ountry" in param and str(v.get("descriptor", "")).strip().lower() in names:
+                return param, v.get("id")
+    return None
+
+
+def workday(http: Http, slug: str, name: str) -> list[dict]:
+    """Workday-Karriereseiten (viele Grossfirmen). slug = «tenant|wd3|site» aus der Adresse
+    https://<tenant>.<wd3>.myworkdayjobs.com/<site>."""
+    tenant, wd, site = slug.split("|")
+    base = f"https://{tenant}.{wd}.myworkdayjobs.com"
+    api = f"{base}/wday/cxs/{tenant}/{site}/jobs"
+    body = {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""}
+    first = http.get_json(api, method="POST", json_body=body, headers={"Accept": "application/json"})
+    if not first:
+        return []
+    hit = _wd_country(first.get("facets"))
+    if hit:
+        body["appliedFacets"] = {hit[0]: [hit[1]]}
+    elif (first.get("total") or 0) > 300:
+        log.info("Workday %s: kein Länderfilter für die Schweiz, zu viele Stellen weltweit – übersprungen.", tenant)
+        return []
+    out, now = [], dt.datetime.now(dt.timezone.utc)
+    for offset in range(0, 400, 20):
+        body["offset"] = offset
+        data = first if (offset == 0 and not hit) else http.get_json(api, method="POST", json_body=body, headers={"Accept": "application/json"})
+        items = (data or {}).get("jobPostings") or []
+        for j in items:
+            p = (j.get("postedOn") or "").lower()
+            m = WD_POSTED.search(p)
+            days = 0 if "today" in p else 1 if "yesterday" in p else int(m.group(1)) if m else None
+            loc = j.get("locationsText") or ""
+            if re.match(r"\d+ (locations|standorte)", loc, re.I):
+                loc = ""
+            out.append({"source": name, "source_id": f"wd:{tenant}:{j.get('externalPath')}", "title": clean_text(j.get("title")),
+                        "company": name, "url": base + "/" + site + (j.get("externalPath") or ""),
+                        "location": loc, "city": loc.split(",")[0] if loc else "",
+                        "posted": (now - dt.timedelta(days=days)).isoformat() if days is not None else None})
+        if len(items) < 20:
+            break
+    return out
+
+
+HANDLERS = {"workday": workday, "greenhouse": greenhouse, "lever": lever, "smartrecruiters": smartrecruiters,
             "personio": personio, "recruitee": recruitee}
 
 

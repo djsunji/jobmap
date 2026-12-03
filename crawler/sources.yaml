@@ -2,7 +2,7 @@
 # Nur Quellen eintragen, die das Abholen erlauben (offizielle APIs, öffentliche Feeds, robots.txt erlaubt).
 
 # So stellt sich der Crawler bei Websites vor. <DEIN-NAME> durch deinen GitHub-Namen ersetzen.
-user_agent: "JobmapBot/0.1 (+https://github.com/<DEIN-NAME>/jobmap)"
+user_agent: "JobmapBot/0.2 (+https://github.com/djsunji/jobmap)"
 delay_seconds: 2          # Pause zwischen zwei Anfragen an dieselbe Website
 max_age_days: 45          # ältere Inserate werden weggelassen
 
@@ -34,13 +34,32 @@ jooble:
 #    dass Jobmap die Resultate nächtlich abholen und zwischenspeichern darf.
 careerjet:
   enabled: false
-  referer: "https://<DEIN-NAME>.github.io/jobmap/"
+  referer: "https://djsunji.github.io/jobmap/"
   user_ip: ""                 # von Careerjet vorgegebenen Wert eintragen, falls sie einen nennen
   locales: [de_CH, fr_CH]     # deutsch- und französischsprachige Schweiz (it_CH ergänzen für Tessin)
   page_size: 100
   max_requests: 60
   locations: [Zürich, Bern, Basel, Genève, Lausanne, Luzern, "St. Gallen", Lugano, Winterthur, Aarau,
               Fribourg, Neuchâtel, Sion, Chur, Zug, Biel, Thun, Schaffhausen, Solothurn, Olten]
+
+# 1c) Lernende Firmensuche (crawler/discover.py, Register in data/companies.json)
+#     Jede Firma, die bei Adzuna/Jooble/Careerjet als Arbeitgeber auftaucht, kommt ins Register.
+#     Jede Nacht wird ein Teil davon geprüft: hat die Firma ein Bewerbungssystem (Personio, Recruitee,
+#     SmartRecruiters, Greenhouse, Lever) oder eine Karriereseite mit Inseraten (inkl. Workday-Links)?
+#     Gefundene Quellen werden ab dann jede Nacht direkt abgeholt – mit Link direkt zur Firma.
+discovery:
+  enabled: true
+  minutes: 30               # Zeitbudget pro Nacht für die Suche
+  max_companies: 600        # höchstens so viele Firmen pro Nacht prüfen
+  retry_days: 30            # Firmen ohne Fund nach so vielen Tagen erneut prüfen
+  guess_domains: true       # <firmenname>.ch ausprobieren und am Seitentitel überprüfen
+  api_delay_seconds: 0.5    # Pause zwischen Anfragen an dasselbe Bewerbungssystem
+  site_max_pages: 60        # höchstens so viele Inseratseiten pro Karriereseite
+
+# Websites von Firmen, die du sicher dabei haben willst (der Crawler sucht dort Stellen selbst)
+seed_domains: []
+  # - zuehlke.com
+  # - { name: "Muster AG", domain: "muster.ch" }
 
 # 3) Firmen mit öffentlichem Stellen-Feed im Bewerbungssystem
 #    ats: greenhouse | lever | smartrecruiters | personio | recruitee

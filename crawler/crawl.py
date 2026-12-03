@@ -23,6 +23,8 @@ from classify import classify, employment_type, level, pensum, work_mode  # noqa
 from common import ROOT, Http, log, norm  # noqa: E402
 from geocode import Geocoder  # noqa: E402
 from sources import adzuna, ats, careerjet, jooble, jsonld  # noqa: E402
+import discover  # noqa: E402
+from registry import Registry  # noqa: E402
 
 CH_BOX = (45.8, 47.9, 5.9, 10.6)  # lat min/max, lon min/max
 
@@ -118,6 +120,8 @@ def main():
     ap.add_argument("--config", default=str(ROOT / "crawler" / "sources.yaml"))
     ap.add_argument("--out", default=str(ROOT / "data" / "jobs.json"))
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--discover-minutes", type=float, default=None, help="Zeitbudget für die Firmensuche (Standard aus sources.yaml)")
+    ap.add_argument("--no-discover", action="store_true", help="keine neuen Firmen suchen, nur bekannte Quellen abholen")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s", datefmt="%H:%M:%S")
 
@@ -126,17 +130,62 @@ def main():
     geo = Geocoder(http, ROOT / "crawler" / "cache" / "geocache.json")
     now = dt.datetime.now(dt.timezone.utc)
 
-    raw: list[dict] = []
+    # 1) Stellenportale (Adzuna, Jooble, Careerjet)
+    portal: list[dict] = []
     if (cfg.get("adzuna") or {}).get("enabled", True):
-        raw += adzuna.fetch(http, cfg.get("adzuna") or {})
+        portal += adzuna.fetch(http, cfg.get("adzuna") or {})
     if (cfg.get("jooble") or {}).get("enabled", True):
-        raw += jooble.fetch(http, cfg.get("jooble") or {})
+        portal += jooble.fetch(http, cfg.get("jooble") or {})
     if (cfg.get("careerjet") or {}).get("enabled", False):
-        raw += careerjet.fetch(http, cfg.get("careerjet") or {})
+        portal += careerjet.fetch(http, cfg.get("careerjet") or {})
     else:
         log.info("Careerjet ist in sources.yaml ausgeschaltet.")
+
+    # 2) Lernen: jede Firma, die als Arbeitgeber auftaucht, kommt ins Register
+    reg = Registry()
+    for r in portal:
+        reg.learn(r.get("company"), r.get("source") or "Portal")
+    for c in cfg.get("ats_companies") or []:
+        reg.learn(c.get("name") or c.get("slug"), "Liste")
+    for s in cfg.get("seed_domains") or []:
+        s = {"domain": s} if isinstance(s, str) else s
+        dom = re.sub(r"^https?://|/.*$", "", s.get("domain", "")).lower()
+        if dom:
+            reg.learn(s.get("name") or dom.removeprefix("www.").split(".")[0], "Liste", dom)
+
+    # 3) Firmensuche mit Zeitbudget: neue Firmen auf eigene Stellenquellen prüfen
+    dcfg = cfg.get("discovery") or {}
+    if not args.no_discover and dcfg.get("enabled", True):
+        probe_http = Http(cfg.get("user_agent", "JobmapBot/0.1"), float(dcfg.get("delay_seconds", 2)))
+        minutes = args.discover_minutes if args.discover_minutes is not None else float(dcfg.get("minutes", 15))
+        discover.run(probe_http, reg, minutes=minutes, max_companies=int(dcfg.get("max_companies", 400)),
+                     retry_days=int(dcfg.get("retry_days", 30)), guess_domains=bool(dcfg.get("guess_domains", True)),
+                     api_delay=float(dcfg.get("api_delay_seconds", 0.5)))
+
+    # 4) Eigene Quellen der Firmen abholen (Links führen direkt zur Firma)
+    direct: list[dict] = []
+    for c, f in reg.active_feeds():
+        try:
+            if f.get("type") in ats.HANDLERS:
+                jobs = ats.HANDLERS[f["type"]](http, f["slug"], c["name"])
+            elif f.get("type") == "site":
+                jobs = jsonld.fetch(http, [{"name": c["name"], "urls": [f["url"]], "sitemap": f.get("sitemap"),
+                                            "include": f.get("include"), "max_pages": int(dcfg.get("site_max_pages", 60))}])
+            else:
+                continue
+            reg.record_feed(f, len(jobs), True)
+            direct += jobs
+        except Exception as e:  # eine kaputte Quelle soll den Rest nicht stoppen
+            reg.record_feed(f, 0, False)
+            log.warning("Fehler bei %s (%s): %s", c["name"], f.get("type"), e)
+    reg.prune()
+    log.info("Direkt bei Firmen: %s Stellen aus %s Quellen", len(direct), len(reg.active_feeds()))
+
+    # Direkte Quellen zuerst: bei Doppelten gewinnt der Link zur Firma
+    raw: list[dict] = direct
     raw += ats.fetch(http, cfg.get("ats_companies") or [])
     raw += jsonld.fetch(http, cfg.get("career_sites") or [])
+    raw += portal
     log.info("Rohdaten: %s Stellen", len(raw))
 
     jobs, seen = [], set()
@@ -157,6 +206,8 @@ def main():
     log.info("Fertig: %s Stellen nach Bereinigung %s", len(jobs), by_source)
 
     geo.save()
+    if not args.dry_run:
+        reg.save()
     if args.dry_run:
         return
     if not jobs:

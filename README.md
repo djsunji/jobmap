@@ -94,3 +94,20 @@ geöffnet zeigt sie Beispieldaten.
 ## Branchen anpassen
 Welche Stelle in welche Branche und Berufsgruppe kommt, steht in `crawler/classify.py` (Stichwortregeln).
 Landet etwas falsch, dort ein Stichwort ergänzen. Nicht zuordenbare Stellen erscheinen unter „Weitere Berufe“.
+
+---
+
+## Lernende Firmensuche
+
+Der Crawler lernt laufend neue Arbeitgeber kennen und holt deren Stellen direkt bei der Firma ab:
+
+1. **Lernen:** Jede Firma, die bei Adzuna, Jooble oder Careerjet als Arbeitgeber auftaucht, kommt ins Register `data/companies.json`.
+2. **Suchen:** Jede Nacht prüft `crawler/discover.py` (Standard: 30 Minuten) neue Firmen: Gibt es ein Bewerbungssystem mit
+   öffentlicher Schnittstelle (Personio, Recruitee, SmartRecruiters, Greenhouse, Lever)? Hat die Firma eine Website
+   (`<name>.ch`, am Seitentitel überprüft) mit Karriereseite, Workday-Link oder Inseraten im schema.org-Format?
+3. **Abholen:** Gefundene Quellen werden ab dann jede Nacht abgeholt. Bei doppelten Inseraten gewinnt der direkte Link zur Firma.
+4. **Aufräumen:** Quellen, die 7 Nächte hintereinander nicht antworten, fliegen raus; Firmen ohne Fund werden nach 30 Tagen neu geprüft.
+
+Eigene Wunschfirmen: in `crawler/sources.yaml` unter `seed_domains` die Website eintragen.
+Einstellungen (Zeitbudget usw.) unter `discovery:`. Einen Lauf mit längerer Suche startest du unter
+**Actions → Stellen aktualisieren → Run workflow** und trägst bei «Minuten für die Firmensuche» z. B. 90 ein.
