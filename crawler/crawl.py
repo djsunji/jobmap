@@ -157,7 +157,7 @@ def test_company(cfg: dict, http: Http, geo: Geocoder, now: dt.datetime, name: s
     if c["status"] in ("none", "skip"):
         c["status"] = "candidate"
     if not c.get("feeds"):
-        discover.run(Http(cfg.get("user_agent", "JobmapBot/0.1"), 2), reg, minutes=5, max_companies=1, retry_days=0)
+        discover.run(Http(cfg.get("user_agent", "JobmapBot/0.1"), 2), reg, minutes=5, only=c)
     log.info("Quellen von %s: %s", c["name"], c.get("feeds"))
     for f in c.get("feeds", []):
         if f.get("type") in ats.HANDLERS:

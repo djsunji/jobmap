@@ -183,14 +183,14 @@ def _probe_kind(http: Http, kind: str, slugs: list[str], company: str) -> dict |
 
 
 def run(http: Http, reg: Registry, minutes: float = 15, max_companies: int = 400, retry_days: int = 30,
-        guess_domains: bool = True, api_delay: float = 0.5, workday: bool = False) -> dict:
+        guess_domains: bool = True, api_delay: float = 0.5, workday: bool = False, only: dict | None = None) -> dict:
     """Prüft Firmen aus dem Register, bis Zeit- oder Mengenbudget aufgebraucht ist.
     Die fünf Bewerbungssysteme werden pro Firma gleichzeitig abgefragt (je eigener, höflicher Client)."""
     t_end = time.time() + minutes * 60
     clients = {k: Http(http.ua, api_delay) for k in KINDS}
     done = found = 0
     with ThreadPoolExecutor(max_workers=len(KINDS)) as pool:
-        for c in reg.to_probe(retry_days)[:max_companies]:
+        for c in ([only] if only else reg.to_probe(retry_days)[:max_companies]):
             if time.time() > t_end:
                 break
             done += 1
