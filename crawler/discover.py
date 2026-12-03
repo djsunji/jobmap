@@ -38,7 +38,7 @@ def _feed_ok(jobs: list[dict]) -> int:
     """Anzahl Stellen, die nach Schweiz aussehen (Ortsangaben); Rest filtert crawl.py später ohnehin."""
     ch = re.compile(r"schweiz|switzerland|suisse|svizzera|\bch\b|zürich|zurich|bern|basel|gen[eè]v|lausanne|luzern|"
                     r"st\.? ?gallen|winterthur|zug\b|lugano|aarau|baden|olten|chur|thun|biel|fribourg|neuch|sion|schaffhausen|"
-                    r"solothurn|wil\b|uster|frauenfeld|rapperswil|kreuzlingen|\b[1-9]\d{3}\b", re.I)
+                    r"solothurn|wil\b|uster|frauenfeld|rapperswil|kreuzlingen", re.I)
     return sum(1 for j in jobs if ch.search(" ".join(str(j.get(k) or "") for k in ("location", "city", "postal_code"))))
 
 
