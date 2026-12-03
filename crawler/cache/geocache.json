@@ -85,12 +85,44 @@
 "place": "Aigle",
 "plz": ""
 },
+"2000": {
+"lat": 46.98853,
+"lon": 6.94845,
+"place": "Neuchâtel",
+"plz": "2000"
+},
+"2000 region yverdon, neuchâtel, berner jura, jura": null,
+"3005 bern": {
+"lat": 46.95456,
+"lon": 7.42068,
+"place": "Bern",
+"plz": ""
+},
+"3011 bern": {
+"lat": 46.95456,
+"lon": 7.42068,
+"place": "Bern",
+"plz": ""
+},
 "3052 zollikofen": {
 "lat": 46.99524,
 "lon": 7.45362,
 "place": "Zollikofen",
 "plz": ""
 },
+"3122": {
+"lat": 46.90963,
+"lon": 7.47223,
+"place": "Kehrsatz",
+"plz": "3122"
+},
+"3122 kehrsatz": {
+"lat": 46.91183,
+"lon": 7.47087,
+"place": "Kehrsatz",
+"plz": ""
+},
+"3122 kehrsatz-bern": null,
 "3250 lyss": {
 "lat": 47.0823,
 "lon": 7.31827,
@@ -107,6 +139,12 @@
 "lat": 47.55455,
 "lon": 7.59027,
 "place": "Basel",
+"plz": ""
+},
+"4133 pratteln": {
+"lat": 47.51603,
+"lon": 7.69371,
+"place": "Pratteln",
 "plz": ""
 },
 "4222 zwingen": {
@@ -187,7 +225,20 @@
 "place": "Reinach",
 "plz": ""
 },
+"6020": {
+"lat": 47.07821,
+"lon": 8.25837,
+"place": "Emmenbrücke",
+"plz": "6020"
+},
 "6020 emmen": {
+"lat": 47.08824,
+"lon": 8.29348,
+"place": "Emmen",
+"plz": ""
+},
+"6020 emmenbrücke": null,
+"6032 emmen": {
 "lat": 47.08824,
 "lon": 8.29348,
 "place": "Emmen",
@@ -203,6 +254,12 @@
 "lat": 47.1782,
 "lon": 8.10303,
 "place": "Sursee",
+"plz": ""
+},
+"6252 dagmersellen": {
+"lat": 47.21289,
+"lon": 8.01434,
+"place": "Dagmersellen",
 "plz": ""
 },
 "6370 stans": {
@@ -266,6 +323,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"8005 zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
 "8105 regensdorf": {
 "lat": 47.43982,
 "lon": 8.47514,
@@ -278,10 +341,22 @@
 "place": "Schaffhausen",
 "plz": ""
 },
+"8222 beringen": {
+"lat": 47.69952,
+"lon": 8.58338,
+"place": "Beringen",
+"plz": ""
+},
 "8305 dietlikon": {
 "lat": 47.42268,
 "lon": 8.61399,
 "place": "Dietlikon",
+"plz": ""
+},
+"8320 fehraltorf": {
+"lat": 47.38481,
+"lon": 8.75133,
+"place": "Fehraltorf",
 "plz": ""
 },
 "8340 hinwil": {
@@ -302,6 +377,13 @@
 "place": "Winterthur",
 "plz": ""
 },
+"8442": {
+"lat": 47.54817,
+"lon": 8.71073,
+"place": "Hettlingen",
+"plz": "8442"
+},
+"8442 hettlingen ch": null,
 "8600 dübendorf": {
 "lat": 47.38813,
 "lon": 8.61664,
@@ -336,6 +418,12 @@
 "lat": 47.19688,
 "lon": 8.85433,
 "place": "Lachen",
+"plz": ""
+},
+"8952 schlieren": {
+"lat": 47.3946,
+"lon": 8.44554,
+"place": "Schlieren",
 "plz": ""
 },
 "9100 herisau": {
@@ -651,6 +739,13 @@
 "plz": ""
 },
 "john baker helvetiaplatz": null,
+"jona": {
+"lat": 47.22957,
+"lon": 8.85979,
+"place": "Rapperswil-Jona",
+"plz": ""
+},
+"jona st. gallen wettingen aargau": null,
 "jung oerlikon": null,
 "kanton aargau": {
 "lat": 47.31525,
@@ -755,6 +850,12 @@
 "place": "Guiin",
 "plz": ""
 },
+"kriens": {
+"lat": 47.01633,
+"lon": 8.25973,
+"place": "Kriens",
+"plz": ""
+},
 "langenthal (ch)": {
 "lat": 47.21292,
 "lon": 7.8073,
@@ -779,6 +880,13 @@
 "place": "Le Locle",
 "plz": ""
 },
+"liebefeld bern": {
+"lat": 46.95456,
+"lon": 7.42068,
+"place": "Bern",
+"plz": ""
+},
+"liebefeld, bern, switzerland": null,
 "london": {
 "lat": 47.44135,
 "lon": 8.6748,
@@ -869,6 +977,12 @@
 "place": "Nuglar-St. Pantaleon",
 "plz": ""
 },
+"olten": {
+"lat": 47.33999,
+"lon": 7.89352,
+"place": "Olten",
+"plz": ""
+},
 "palo alto - 3160 porter": null,
 "paris": {
 "lat": 46.78633,
@@ -939,6 +1053,7 @@
 "plz": ""
 },
 "redwood city california united states": null,
+"region fribourg, unterwallis, waadt lavaux-gebiet": null,
 "remote (amsterdam": null,
 "remote (belgium)": null,
 "remote (copenhagen": null,
@@ -1093,6 +1208,12 @@
 "place": "Stein am Rhein",
 "plz": ""
 },
+"tampere": {
+"lat": 46.71207,
+"lon": 6.88133,
+"place": "Dompierre",
+"plz": ""
+},
 "taylor (tx)": null,
 "taylor tx": null,
 "tel aviv-yafo": null,
@@ -1140,10 +1261,23 @@
 "place": "Volketswil",
 "plz": ""
 },
+"waardenburg": {
+"lat": 47.09157,
+"lon": 9.45434,
+"place": "Wartau",
+"plz": ""
+},
+"waardenburg gelderland netherlands": null,
 "wallisellen": {
 "lat": 47.4199,
 "lon": 8.59129,
 "place": "Wallisellen",
+"plz": ""
+},
+"warsaw": {
+"lat": 46.78227,
+"lon": 7.84805,
+"place": "Eriz",
 "plz": ""
 },
 "washington dc": {
@@ -1158,12 +1292,17 @@
 "place": "Weinfelden",
 "plz": ""
 },
+"wiesbaden": null,
+"wiesbaden hesse germany": null,
 "witterswil": {
 "lat": 47.48723,
 "lon": 7.52623,
 "place": "Witterswil",
 "plz": ""
 },
+"xxx": null,
+"xxx region fribourg, unterwallis, waadt lavaux-gebiet": null,
+"xxx xxx region fribourg unterwallis waadt lavaux-gebiet": null,
 "zug": {
 "lat": 47.15155,
 "lon": 8.52127,
