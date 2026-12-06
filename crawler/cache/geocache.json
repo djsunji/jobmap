@@ -1,14 +1,94 @@
 {
+"- -": null,
+"- - -": null,
+"- aarau": {
+"lat": 47.39104,
+"lon": 8.04609,
+"place": "Aarau",
+"plz": ""
+},
 "- basel": {
 "lat": 47.55455,
 "lon": 7.59027,
 "place": "Basel",
 "plz": ""
 },
+"- bern": {
+"lat": 46.95456,
+"lon": 7.42068,
+"place": "Bern",
+"plz": ""
+},
+"- biberist": {
+"lat": 47.1813,
+"lon": 7.55554,
+"place": "Biberist",
+"plz": ""
+},
+"- bäretswil": {
+"lat": 47.34057,
+"lon": 8.86698,
+"place": "Bäretswil",
+"plz": ""
+},
+"- davos": {
+"lat": 46.76395,
+"lon": 9.84906,
+"place": "Davos",
+"plz": ""
+},
+"- eschenbach": {
+"lat": 47.12578,
+"lon": 8.31018,
+"place": "Eschenbach",
+"plz": ""
+},
+"- frauenfeld": {
+"lat": 47.55665,
+"lon": 8.90656,
+"place": "Frauenfeld",
+"plz": ""
+},
+"- illnau-effretikon": {
+"lat": 47.43143,
+"lon": 8.71555,
+"place": "Illnau-Effretikon",
+"plz": ""
+},
+"- mönchaltorf": {
+"lat": 47.31098,
+"lon": 8.71926,
+"place": "Mönchaltorf",
+"plz": ""
+},
+"- uster": {
+"lat": 47.35183,
+"lon": 8.72271,
+"place": "Uster",
+"plz": ""
+},
+"- winterthur": {
+"lat": 47.49905,
+"lon": 8.72023,
+"place": "Winterthur",
+"plz": ""
+},
+"- zug": {
+"lat": 47.15155,
+"lon": 8.52127,
+"place": "Zug",
+"plz": ""
+},
 "- zurich": {
 "lat": 47.37721,
 "lon": 8.52731,
 "place": "Zurich",
+"plz": ""
+},
+"- zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
 "plz": ""
 },
 "1003 lausanne": {
@@ -467,6 +547,18 @@
 "place": "Zug",
 "plz": ""
 },
+"6312 steinhausen": {
+"lat": 47.19865,
+"lon": 8.48484,
+"place": "Steinhausen",
+"plz": ""
+},
+"6331 hünenberg": {
+"lat": 47.20125,
+"lon": 8.41356,
+"place": "Hünenberg",
+"plz": ""
+},
 "6370 stans": {
 "lat": 46.95629,
 "lon": 8.3607,
@@ -600,6 +692,12 @@
 "place": "Regensdorf",
 "plz": ""
 },
+"8180 bülach": {
+"lat": 47.53011,
+"lon": 8.54125,
+"place": "Bülach",
+"plz": ""
+},
 "8200 schaffhausen": {
 "lat": 47.71886,
 "lon": 8.64022,
@@ -691,6 +789,12 @@
 "place": "Lachen",
 "plz": ""
 },
+"8902 urdorf": {
+"lat": 47.38089,
+"lon": 8.42744,
+"place": "Urdorf",
+"plz": ""
+},
 "8952 schlieren": {
 "lat": 47.3946,
 "lon": 8.44554,
@@ -719,6 +823,12 @@
 "lat": 47.24121,
 "lon": 9.46279,
 "place": "Sennwald",
+"plz": ""
+},
+"9524 zuzwil": {
+"lat": 47.04974,
+"lon": 7.46987,
+"place": "Zuzwil",
 "plz": ""
 },
 "affoltern am albis": {
@@ -996,6 +1106,12 @@
 "place": "Quinto",
 "plz": ""
 },
+"ch - zã¼rich": {
+"lat": 47.21784,
+"lon": 7.44805,
+"place": "Selzach",
+"plz": ""
+},
 "ch-6010": {
 "lat": 46.53864,
 "lon": 9.95991,
@@ -1123,6 +1239,12 @@
 "lat": 46.92584,
 "lon": 6.94079,
 "place": "Delley-Portalban",
+"plz": ""
+},
+"de - berlin": {
+"lat": 47.66504,
+"lon": 9.02954,
+"place": "Berlingen",
 "plz": ""
 },
 "delsberg": {
