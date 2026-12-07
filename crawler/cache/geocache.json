@@ -146,6 +146,12 @@
 "plz": "1213"
 },
 "1213 petit-lancy": null,
+"1224 chêne-bougeries": {
+"lat": 46.19202,
+"lon": 6.17772,
+"place": "Chêne-Bougeries",
+"plz": ""
+},
 "1226 thônex": {
 "lat": 46.1952,
 "lon": 6.20802,
@@ -183,6 +189,8 @@
 "plz": "1348"
 },
 "1348 le brassus": null,
+"135 w 26th street": null,
+"135 w 26th street new york ny 10001": null,
 "1530 payerne": {
 "lat": 46.84404,
 "lon": 6.96781,
@@ -221,6 +229,12 @@
 "plz": ""
 },
 "3005 bern": {
+"lat": 46.95456,
+"lon": 7.42068,
+"place": "Bern",
+"plz": ""
+},
+"3007 bern": {
 "lat": 46.95456,
 "lon": 7.42068,
 "place": "Bern",
@@ -801,12 +815,20 @@
 "place": "Schlieren",
 "plz": ""
 },
+"8953": {
+"lat": 47.4014,
+"lon": 8.38899,
+"place": "Dietikon",
+"plz": "8953"
+},
 "8953 dietikon": {
 "lat": 47.40145,
 "lon": 8.38893,
 "place": "Dietikon",
 "plz": ""
 },
+"8953 limmatal": null,
+"8953 limmattal": null,
 "9100 herisau": {
 "lat": 47.3804,
 "lon": 9.272,
@@ -831,6 +853,8 @@
 "place": "Zuzwil",
 "plz": ""
 },
+"9th arrondissement of paris": null,
+"9th arrondissement of paris 75009 paris france": null,
 "affoltern am albis": {
 "lat": 47.28192,
 "lon": 8.44875,
@@ -960,6 +984,12 @@
 "plz": ""
 },
 "basel paris france": null,
+"beirut lebanon": {
+"lat": 47.11543,
+"lon": 7.25774,
+"place": "Port",
+"plz": ""
+},
 "belgium": {
 "lat": 46.37231,
 "lon": 8.94663,
@@ -974,6 +1004,8 @@
 "plz": ""
 },
 "berlin berlin germany": null,
+"berlin berlin germany hamburg hamburg germany münchen bavaria germany": null,
+"berlin berlin germany münchen bavaria germany": null,
 "berlin charlottenburg": {
 "lat": 47.66504,
 "lon": 9.02954,
@@ -1071,6 +1103,13 @@
 "place": "Brugg",
 "plz": ""
 },
+"brussels-capital": {
+"lat": 46.78633,
+"lon": 7.0145,
+"place": "Prez",
+"plz": ""
+},
+"brussels-capital belgium": null,
 "buenos aires": {
 "lat": 46.7681,
 "lon": 6.63288,
@@ -1106,6 +1145,13 @@
 "place": "Quinto",
 "plz": ""
 },
+"capital tower": {
+"lat": 47.58198,
+"lon": 8.74527,
+"place": "Thalheim an der Thur",
+"plz": ""
+},
+"capital tower boulevard mly youssef casablanca maroc": null,
 "ch - zã¼rich": {
 "lat": 47.21784,
 "lon": 7.44805,
@@ -1126,6 +1172,13 @@
 "plz": ""
 },
 "ch-8604 volketswil": null,
+"ch-8856": {
+"lat": 46.53864,
+"lon": 9.95991,
+"place": "La Punt Chamues-ch",
+"plz": ""
+},
+"ch-8856 tuggen": null,
 "chicago": null,
 "chicago dallas detroit houston new york": null,
 "chicago dallas detroit new york": null,
@@ -1669,6 +1722,12 @@
 "place": "Prilly",
 "plz": ""
 },
+"lausanne vaud": {
+"lat": 46.5263,
+"lon": 6.68654,
+"place": "Belmont-sur-Lausanne",
+"plz": ""
+},
 "le brassus": {
 "lat": 46.66204,
 "lon": 6.28381,
@@ -1798,6 +1857,13 @@
 },
 "minnesota - minneapolis": null,
 "missouri - kansas city": null,
+"montréal": {
+"lat": 46.44832,
+"lon": 6.93596,
+"place": "Montreux",
+"plz": ""
+},
+"montréal quebec canada": null,
 "munich": null,
 "munich germany": null,
 "mã¼nchen": {
@@ -2207,6 +2273,8 @@
 "place": "St. Gallen",
 "plz": ""
 },
+"stationsplein 32": null,
+"stationsplein 32 3511 ed utrecht": null,
 "steinhausen": {
 "lat": 47.19865,
 "lon": 8.48484,
