@@ -164,6 +164,19 @@
 "place": "Genève",
 "plz": ""
 },
+"1228 plan-les-ouates": {
+"lat": 46.16372,
+"lon": 6.11979,
+"place": "Plan-les-Ouates",
+"plz": ""
+},
+"123": {
+"lat": 46.18462,
+"lon": 6.17673,
+"place": "Conches",
+"plz": "1231"
+},
+"123 test": null,
 "1234 vessy": {
 "lat": 46.72249,
 "lon": 9.54444,
@@ -222,10 +235,29 @@
 "plz": "2000"
 },
 "2000 region yverdon, neuchâtel, berner jura, jura": null,
+"2027": {
+"lat": 46.9115,
+"lon": 6.73114,
+"place": "Montalchez",
+"plz": "2027"
+},
+"2027 bürgenstock": null,
+"2027 hotel": {
+"lat": 47.11001,
+"lon": 7.8456,
+"place": "Huttwil",
+"plz": ""
+},
 "2502 biel": {
 "lat": 47.50904,
 "lon": 7.52285,
 "place": "Biel-Benken",
+"plz": ""
+},
+"2800 delémont": {
+"lat": 47.37165,
+"lon": 7.33109,
+"place": "Delémont",
 "plz": ""
 },
 "3005 bern": {
@@ -275,6 +307,12 @@
 "lat": 47.0823,
 "lon": 7.31827,
 "place": "Lyss",
+"plz": ""
+},
+"3400 burgdorf": {
+"lat": 47.05662,
+"lon": 7.61725,
+"place": "Burgdorf",
 "plz": ""
 },
 "3627 heimberg": {
@@ -609,6 +647,12 @@
 "place": "Grancia",
 "plz": ""
 },
+"6934 bioggio": {
+"lat": 46.01788,
+"lon": 8.91561,
+"place": "Bioggio",
+"plz": ""
+},
 "7000 chur": {
 "lat": 46.83236,
 "lon": 9.51654,
@@ -785,6 +829,12 @@
 "place": "Wetzikon",
 "plz": ""
 },
+"8640 rapperswil": {
+"lat": 47.06637,
+"lon": 7.41499,
+"place": "Rapperswil",
+"plz": ""
+},
 "8800 thalwil": {
 "lat": 47.28745,
 "lon": 8.5604,
@@ -855,6 +905,18 @@
 },
 "9th arrondissement of paris": null,
 "9th arrondissement of paris 75009 paris france": null,
+"aadorf": {
+"lat": 47.50005,
+"lon": 8.91719,
+"place": "Aadorf",
+"plz": ""
+},
+"aarau": {
+"lat": 47.39104,
+"lon": 8.04609,
+"place": "Aarau",
+"plz": ""
+},
 "affoltern am albis": {
 "lat": 47.28192,
 "lon": 8.44875,
@@ -878,8 +940,10 @@
 },
 "amsterdam": null,
 "amsterdam netherlands": null,
+"amsterdam netherlands chicago united states hong kong hong kong london united kingdom new york united states sydney australia": null,
 "amsterdam netherlands remote": null,
 "amsterdam, netherlands (remote)": null,
+"angel steakhouse": null,
 "argentina": {
 "lat": 47.0352,
 "lon": 7.24634,
@@ -920,6 +984,12 @@
 "lat": 47.35183,
 "lon": 8.72271,
 "place": "Uster",
+"plz": ""
+},
+"australia india": {
+"lat": 47.00225,
+"lon": 7.10794,
+"place": "Anet",
 "plz": ""
 },
 "austria": {
@@ -984,6 +1054,24 @@
 "plz": ""
 },
 "basel paris france": null,
+"baz basel": {
+"lat": 47.55455,
+"lon": 7.59027,
+"place": "Basel",
+"plz": ""
+},
+"baz embrach": {
+"lat": 47.50999,
+"lon": 8.59958,
+"place": "Embrach",
+"plz": ""
+},
+"baz flumenthal": {
+"lat": 47.2348,
+"lon": 7.59981,
+"place": "Flumenthal",
+"plz": ""
+},
 "beirut lebanon": {
 "lat": 47.11543,
 "lon": 7.25774,
@@ -1048,6 +1136,12 @@
 "place": "Bienne",
 "plz": ""
 },
+"birsfelden": {
+"lat": 47.55126,
+"lon": 7.63207,
+"place": "Birsfelden",
+"plz": ""
+},
 "boston": null,
 "boston chicago dallas detroit new york": null,
 "boston ma": {
@@ -1056,7 +1150,9 @@
 "place": "Escholzmatt-Marbach",
 "plz": ""
 },
+"boston ma new york city ny remote-friendly travel required united states san francisco ca seattle wa washington dc": null,
 "boston ma new york city ny san francisco ca seattle wa washington dc": null,
+"boston ma new york city ny washington dc": null,
 "boston ma remote-friendly travel-required san francisco ca seattle wa new york city ny washington dc": null,
 "boston ma san francisco ca new york city ny": null,
 "boston ma san francisco ca new york city ny seattle wa": null,
@@ -1065,6 +1161,7 @@
 "boston ma united states chicago il united states": null,
 "boston ma united states chicago il united states college station tx united states dallas texas united states houston texas united states oakland ca united states": null,
 "boston ma united states new york ny united states washington dc united states": null,
+"boston massachusetts united states": null,
 "bothell": null,
 "bothell washington united states": null,
 "bothell washington united states boulder colorado united states college park maryland united states": null,
@@ -1116,6 +1213,13 @@
 "place": "Yverdon-les-Bains",
 "plz": ""
 },
+"buffalo": {
+"lat": 46.67967,
+"lon": 6.56812,
+"place": "Bavois",
+"plz": ""
+},
+"buffalo ny rochester ny": null,
 "bulgaria": {
 "lat": 47.53011,
 "lon": 8.54125,
@@ -1184,6 +1288,7 @@
 "chicago dallas detroit new york": null,
 "chicago il minneapolis mn": null,
 "chicago il united states": null,
+"chicago united states": null,
 "chile": {
 "lat": 46.24604,
 "lon": 7.53379,
@@ -1294,6 +1399,7 @@
 "place": "Delley-Portalban",
 "plz": ""
 },
+"dallas tx": null,
 "de - berlin": {
 "lat": 47.66504,
 "lon": 9.02954,
@@ -1328,6 +1434,12 @@
 "lat": 47.34532,
 "lon": 7.94837,
 "place": "Dulliken",
+"plz": ""
+},
+"dã¼bendorf mzh": {
+"lat": 46.26454,
+"lon": 8.67395,
+"place": "Maggia",
 "plz": ""
 },
 "dã¼sseldorf": {
@@ -1401,6 +1513,12 @@
 "place": "Frick",
 "plz": ""
 },
+"ganze schweiz": {
+"lat": 46.89846,
+"lon": 7.39894,
+"place": "Köniz",
+"plz": ""
+},
 "geneva": {
 "lat": 46.20456,
 "lon": 6.14246,
@@ -1459,6 +1577,7 @@
 "place": "Greyerz",
 "plz": ""
 },
+"gss suhr inkl. asp gesundheit": null,
 "gurwolf": {
 "lat": 46.90517,
 "lon": 7.10507,
@@ -1472,10 +1591,18 @@
 "plz": ""
 },
 "göteborg västra götaland sweden": null,
+"göteborg västra götaland sweden toronto ontario canada": null,
+"homeoffice": null,
 "hong kong": {
 "lat": 47.26746,
 "lon": 8.27048,
 "place": "Schongau",
+"plz": ""
+},
+"horgen": {
+"lat": 47.23604,
+"lon": 8.59298,
+"place": "Horgen",
 "plz": ""
 },
 "hungary": null,
@@ -1589,6 +1716,13 @@
 },
 "jona st. gallen wettingen aargau": null,
 "jung oerlikon": null,
+"jurasüdfuss": null,
+"jurasüdfuss solothurn": {
+"lat": 47.20806,
+"lon": 7.5298,
+"place": "Solothurn",
+"plz": ""
+},
 "kanton aargau": {
 "lat": 47.31525,
 "lon": 9.34957,
@@ -1704,6 +1838,12 @@
 "place": "Kallnach",
 "plz": ""
 },
+"la chaux-de-fonds": {
+"lat": 47.11421,
+"lon": 6.84379,
+"place": "La Chaux-de-Fonds",
+"plz": ""
+},
 "langenthal (ch)": {
 "lat": 47.21292,
 "lon": 7.8073,
@@ -1754,6 +1894,12 @@
 "plz": ""
 },
 "liebefeld, bern, switzerland": null,
+"liestal altmarktstrasse": {
+"lat": 47.48346,
+"lon": 7.72502,
+"place": "Liestal",
+"plz": ""
+},
 "london": {
 "lat": 47.44135,
 "lon": 8.6748,
@@ -1857,6 +2003,8 @@
 },
 "minnesota - minneapolis": null,
 "missouri - kansas city": null,
+"mit guter verkehrsanbindung": null,
+"mit guter verkehrsanbindung modern ausgestatteten arbeitspl": null,
 "montréal": {
 "lat": 46.44832,
 "lon": 6.93596,
@@ -1864,6 +2012,18 @@
 "plz": ""
 },
 "montréal quebec canada": null,
+"moosseedorf": {
+"lat": 47.01114,
+"lon": 7.48706,
+"place": "Moosseedorf",
+"plz": ""
+},
+"mumbai india": {
+"lat": 47.00225,
+"lon": 7.10794,
+"place": "Anet",
+"plz": ""
+},
 "munich": null,
 "munich germany": null,
 "mã¼nchen": {
@@ -1910,6 +2070,7 @@
 "new york city ny san francisco ca new york city ny": null,
 "new york city ny san francisco ca new york city ny seattle wa": null,
 "new york city ny san francisco ca seattle wa": null,
+"new york city ny san francisco ca seattle wa washington dc": null,
 "new york city ny san francisco ca washington dc": null,
 "new york city ny seattle wa san francisco ca new york city ny seattle wa": null,
 "new york ny": {
@@ -1934,6 +2095,12 @@
 "place": "Nuglar-St. Pantaleon",
 "plz": ""
 },
+"oberaargau": {
+"lat": 47.12778,
+"lon": 8.64331,
+"place": "Oberägeri",
+"plz": ""
+},
 "oftringen": {
 "lat": 47.31401,
 "lon": 7.9384,
@@ -1949,6 +2116,8 @@
 },
 "oregon": null,
 "oregon united states": null,
+"ostschweiz": null,
+"ostschweiz sankt gallen": null,
 "oxford": null,
 "oxford england united kingdom": null,
 "palo alto - 3160 porter": null,
@@ -2049,7 +2218,19 @@
 "plz": ""
 },
 "redwood city california united states": null,
+"region bern": {
+"lat": 46.95456,
+"lon": 7.42068,
+"place": "Bern",
+"plz": ""
+},
 "region fribourg, unterwallis, waadt lavaux-gebiet": null,
+"region zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
 "reinach": {
 "lat": 47.50056,
 "lon": 7.59753,
@@ -2099,6 +2280,7 @@
 "remote-friendly (travel-required)": null,
 "remote-friendly travel required san francisco ca": null,
 "remote-friendly travel required united states": null,
+"remote-friendly travel required united states san francisco ca": null,
 "remote-friendly travel-required san francisco ca seattle wa new york city ny": null,
 "remote-friendly united states": null,
 "renens": {
@@ -2179,6 +2361,13 @@
 "place": "St. Moritz",
 "plz": ""
 },
+"santa clara": {
+"lat": 46.28719,
+"lon": 9.15134,
+"place": "Santa Maria in Calanca",
+"plz": ""
+},
+"santa clara california united states": null,
 "saudi arabia": {
 "lat": 46.93037,
 "lon": 7.56969,
@@ -2195,6 +2384,12 @@
 "lat": 47.3946,
 "lon": 8.44554,
 "place": "Schlieren",
+"plz": ""
+},
+"schweiz": {
+"lat": 47.71862,
+"lon": 8.4951,
+"place": "Gächlingen",
 "plz": ""
 },
 "schweizweit": {
@@ -2344,6 +2539,12 @@
 "place": "Röthenbach im Emmental",
 "plz": ""
 },
+"thun": {
+"lat": 46.74046,
+"lon": 7.60764,
+"place": "Thun",
+"plz": ""
+},
 "tokyo japan": {
 "lat": 47.51548,
 "lon": 9.4254,
@@ -2431,6 +2632,12 @@
 "place": "Hausen am Albis",
 "plz": ""
 },
+"us - washington dc": {
+"lat": 47.49021,
+"lon": 9.28518,
+"place": "Hauptwil-Gottshaus",
+"plz": ""
+},
 "victoria": null,
 "victoria australia remote-friendly australia": null,
 "visp valais": {
@@ -2452,6 +2659,12 @@
 "plz": ""
 },
 "waardenburg gelderland netherlands": null,
+"wallis": {
+"lat": 47.4199,
+"lon": 8.59129,
+"place": "Wallisellen",
+"plz": ""
+},
 "wallisellen": {
 "lat": 47.4199,
 "lon": 8.59129,
@@ -2514,6 +2727,12 @@
 "xxx": null,
 "xxx region fribourg, unterwallis, waadt lavaux-gebiet": null,
 "xxx xxx region fribourg unterwallis waadt lavaux-gebiet": null,
+"zsa iwb": {
+"lat": 46.63541,
+"lon": 6.31429,
+"place": "L'Abbaye",
+"plz": ""
+},
 "zug": {
 "lat": 47.15155,
 "lon": 8.52127,
@@ -2534,6 +2753,12 @@
 },
 "zã¼rich langstrasse": null,
 "zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
+"zürich oberland": {
 "lat": 47.37721,
 "lon": 8.52731,
 "place": "Zürich",
