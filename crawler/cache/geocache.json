@@ -7,7 +7,14 @@
 "place": "Aarau",
 "plz": ""
 },
+"- aargau": null,
 "- basel": {
+"lat": 47.55455,
+"lon": 7.59027,
+"place": "Basel",
+"plz": ""
+},
+"- basel-land": {
 "lat": 47.55455,
 "lon": 7.59027,
 "place": "Basel",
@@ -37,6 +44,18 @@
 "place": "Davos",
 "plz": ""
 },
+"- dübendorf": {
+"lat": 47.38813,
+"lon": 8.61664,
+"place": "Dübendorf",
+"plz": ""
+},
+"- embrach": {
+"lat": 47.50999,
+"lon": 8.59958,
+"place": "Embrach",
+"plz": ""
+},
 "- eschenbach": {
 "lat": 47.12578,
 "lon": 8.31018,
@@ -47,6 +66,12 @@
 "lat": 47.55665,
 "lon": 8.90656,
 "place": "Frauenfeld",
+"plz": ""
+},
+"- fribourg": {
+"lat": 46.80337,
+"lon": 7.16178,
+"place": "Fribourg",
 "plz": ""
 },
 "- illnau-effretikon": {
@@ -222,6 +247,31 @@
 "place": "Freiburg",
 "plz": ""
 },
+"1700 fribourg": {
+"lat": 46.80337,
+"lon": 7.16178,
+"place": "Fribourg",
+"plz": ""
+},
+"1752 villars-sur-glâne": {
+"lat": 46.79625,
+"lon": 7.12305,
+"place": "Villars-sur-Glâne",
+"plz": ""
+},
+"1785": {
+"lat": 46.89643,
+"lon": 7.13997,
+"place": "Cressier FR",
+"plz": "1785"
+},
+"1785 merchtem": null,
+"1800 vevey": {
+"lat": 46.4938,
+"lon": 6.87153,
+"place": "Corsier-sur-Vevey",
+"plz": ""
+},
 "1860 aigle": {
 "lat": 46.31642,
 "lon": 6.96974,
@@ -303,6 +353,12 @@
 "plz": ""
 },
 "3122 kehrsatz-bern": null,
+"3150 schwarzenburg": {
+"lat": 46.82457,
+"lon": 7.361,
+"place": "Schwarzenburg",
+"plz": ""
+},
 "3250 lyss": {
 "lat": 47.0823,
 "lon": 7.31827,
@@ -319,6 +375,12 @@
 "lat": 46.7898,
 "lon": 7.60079,
 "place": "Heimberg",
+"plz": ""
+},
+"3920 zermatt": {
+"lat": 45.99043,
+"lon": 7.74208,
+"place": "Zermatt",
 "plz": ""
 },
 "3931 lalden": {
@@ -501,6 +563,12 @@
 "place": "Reinach",
 "plz": ""
 },
+"6000 luzern": {
+"lat": 47.05473,
+"lon": 8.30089,
+"place": "Luzern",
+"plz": ""
+},
 "6002 luzern": {
 "lat": 47.05473,
 "lon": 8.30089,
@@ -575,6 +643,12 @@
 "place": "Hergiswil bei Willisau",
 "plz": ""
 },
+"6208 oberkirch": {
+"lat": 47.15417,
+"lon": 8.11008,
+"place": "Oberkirch",
+"plz": ""
+},
 "6210 sursee": {
 "lat": 47.1782,
 "lon": 8.10303,
@@ -594,6 +668,12 @@
 "plz": ""
 },
 "6300  zug": {
+"lat": 47.15155,
+"lon": 8.52127,
+"place": "Zug",
+"plz": ""
+},
+"6300 zug": {
 "lat": 47.15155,
 "lon": 8.52127,
 "place": "Zug",
@@ -627,6 +707,12 @@
 "lat": 46.85103,
 "lon": 8.66187,
 "place": "Schattdorf",
+"plz": ""
+},
+"6592 san'antonino": {
+"lat": 46.15145,
+"lon": 8.98046,
+"place": "Sant'Antonino",
 "plz": ""
 },
 "6592 sant'antonino": {
@@ -708,6 +794,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"8006 zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
 "8008 zürich": {
 "lat": 47.37721,
 "lon": 8.52731,
@@ -748,6 +840,12 @@
 "lat": 47.43982,
 "lon": 8.47514,
 "place": "Regensdorf",
+"plz": ""
+},
+"8152 opfikon": {
+"lat": 47.42878,
+"lon": 8.57322,
+"place": "Opfikon",
 "plz": ""
 },
 "8180 bülach": {
@@ -796,6 +894,18 @@
 "lat": 47.45344,
 "lon": 8.99903,
 "place": "Sirnach",
+"plz": ""
+},
+"8400 winterthur": {
+"lat": 47.49905,
+"lon": 8.72023,
+"place": "Winterthur",
+"plz": ""
+},
+"8401 winterthur": {
+"lat": 47.49905,
+"lon": 8.72023,
+"place": "Winterthur",
 "plz": ""
 },
 "8404 winterthur": {
@@ -944,6 +1054,8 @@
 "amsterdam netherlands remote": null,
 "amsterdam, netherlands (remote)": null,
 "angel steakhouse": null,
+"apj remote": null,
+"apj remote remote singapore tokyo prefecture japan": null,
 "argentina": {
 "lat": 47.0352,
 "lon": 7.24634,
@@ -1100,18 +1212,22 @@
 "place": "Berlingen",
 "plz": ""
 },
+"berlin hauptbahnhof teilen jetzt bewerben quality in every m": null,
 "berlin tegel": {
 "lat": 47.66504,
 "lon": 9.02954,
 "place": "Berlingen",
 "plz": ""
 },
+"berlin teilen jetzt bewerben quality in every moment starts": null,
 "bern": {
 "lat": 46.95456,
 "lon": 7.42068,
 "place": "Bern",
 "plz": ""
 },
+"bern / biel / solothurn": null,
+"bern biel solothurn region bern": null,
 "bern lorraine": {
 "lat": 46.95456,
 "lon": 7.42068,
@@ -1182,6 +1298,12 @@
 "brazil - rio de janeiro": null,
 "brazil - sao paulo": null,
 "bremgarten": {
+"lat": 46.9782,
+"lon": 7.43418,
+"place": "Bremgarten bei Bern",
+"plz": ""
+},
+"bremgarten bei bern": {
 "lat": 46.9782,
 "lon": 7.43418,
 "place": "Bremgarten bei Bern",
@@ -1416,6 +1538,12 @@
 "denmark - copenhagen": null,
 "denver": null,
 "detroit": null,
+"diessenhofen": {
+"lat": 47.67936,
+"lon": 8.72605,
+"place": "Diessenhofen",
+"plz": ""
+},
 "dietikon": {
 "lat": 47.40145,
 "lon": 8.38893,
@@ -1464,6 +1592,12 @@
 },
 "europe middle east africa": null,
 "europe middle east africa manchester": null,
+"europe:": {
+"lat": 46.93037,
+"lon": 7.56969,
+"place": "Worb",
+"plz": ""
+},
 "field based - germany": null,
 "field based - united states": null,
 "finland": null,
@@ -1569,6 +1703,7 @@
 "place": "Gersau",
 "plz": ""
 },
+"greece ireland norway poland portugal romania spain united kingdom": null,
 "greece ireland poland portugal spain": null,
 "greece portugal spain": null,
 "greyerz": {
@@ -1820,6 +1955,7 @@
 "place": "Zürich",
 "plz": ""
 },
+"kassel teilen jetzt bewerben quality in every moment starts": null,
 "kenya": {
 "lat": 46.84668,
 "lon": 7.18502,
@@ -1922,6 +2058,13 @@
 "plz": ""
 },
 "los angeles ca": null,
+"louisiana": {
+"lat": 47.0823,
+"lon": 7.31827,
+"place": "Lyss",
+"plz": ""
+},
+"louisiana oklahoma texas": null,
 "louisville": {
 "lat": 47.0823,
 "lon": 7.31827,
@@ -1929,6 +2072,13 @@
 "plz": ""
 },
 "louisville colorado united states": null,
+"louisville colorado united states san francisco california united states": null,
+"lugano": {
+"lat": 46.02943,
+"lon": 8.98888,
+"place": "Lugano",
+"plz": ""
+},
 "lupfig": {
 "lat": 47.44164,
 "lon": 8.19945,
@@ -1937,6 +2087,12 @@
 },
 "luxembourg": null,
 "luxemburg": null,
+"luzern": {
+"lat": 47.05473,
+"lon": 8.30089,
+"place": "Luzern",
+"plz": ""
+},
 "lyss": {
 "lat": 47.0823,
 "lon": 7.31827,
@@ -2034,6 +2190,7 @@
 },
 "mã¼nchen obersendling kistlerhofstraãe": null,
 "mã¼nchen obersendling plinganserstraãe": null,
+"münchen teilen jetzt bewerben quality in every moment starts": null,
 "netherlands": null,
 "neuenburg": {
 "lat": 47.02097,
@@ -2114,6 +2271,12 @@
 "place": "Olten",
 "plz": ""
 },
+"opfikon": {
+"lat": 47.42878,
+"lon": 8.57322,
+"place": "Opfikon",
+"plz": ""
+},
 "oregon": null,
 "oregon united states": null,
 "ostschweiz": null,
@@ -2186,6 +2349,7 @@
 "place": "Roggwil",
 "plz": ""
 },
+"poland spain united kingdom": null,
 "portland": {
 "lat": 47.0242,
 "lon": 7.15343,
@@ -2320,6 +2484,7 @@
 "place": "San Gallo",
 "plz": ""
 },
+"san diego - headquarters": null,
 "san francisco": {
 "lat": 47.42358,
 "lon": 9.38851,
@@ -2468,6 +2633,12 @@
 "place": "St. Gallen",
 "plz": ""
 },
+"stans": {
+"lat": 46.95629,
+"lon": 8.3607,
+"place": "Stans",
+"plz": ""
+},
 "stationsplein 32": null,
 "stationsplein 32 3511 ed utrecht": null,
 "steinhausen": {
@@ -2489,6 +2660,38 @@
 "place": "Stein am Rhein",
 "plz": ""
 },
+"switzerland - aargau": null,
+"switzerland - basel-land": null,
+"switzerland - bern": {
+"lat": 46.95456,
+"lon": 7.42068,
+"place": "Bern",
+"plz": ""
+},
+"switzerland - fribourg": {
+"lat": 46.80337,
+"lon": 7.16178,
+"place": "Fribourg",
+"plz": ""
+},
+"switzerland - solothurn": {
+"lat": 47.20806,
+"lon": 7.5298,
+"place": "Solothurn",
+"plz": ""
+},
+"switzerland - vaud": {
+"lat": 46.47997,
+"lon": 6.23391,
+"place": "Le Vaud",
+"plz": ""
+},
+"switzerland - zurich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zurich",
+"plz": ""
+},
 "sydney": {
 "lat": 47.66553,
 "lon": 8.85758,
@@ -2501,6 +2704,7 @@
 "place": "Stein am Rhein",
 "plz": ""
 },
+"sylt teilen jetzt bewerben quality in every moment starts wi": null,
 "take-away bahnhof chur": null,
 "take-away bahnhof enge": null,
 "take-away bahnhof oerlikon": null,
@@ -2640,6 +2844,12 @@
 },
 "victoria": null,
 "victoria australia remote-friendly australia": null,
+"visp": {
+"lat": 46.28703,
+"lon": 7.86685,
+"place": "Visp",
+"plz": ""
+},
 "visp valais": {
 "lat": 46.28703,
 "lon": 7.86685,
