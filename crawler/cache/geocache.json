@@ -134,6 +134,12 @@
 "place": "Cheseaux-sur-Lausanne",
 "plz": ""
 },
+"1163 etoy": {
+"lat": 46.48495,
+"lon": 6.42,
+"place": "Etoy",
+"plz": ""
+},
 "1196 gland": {
 "lat": 46.41051,
 "lon": 6.28794,
@@ -278,6 +284,31 @@
 "place": "Aigle",
 "plz": ""
 },
+"1920 martigny": {
+"lat": 46.10704,
+"lon": 7.10047,
+"place": "Martigny",
+"plz": ""
+},
+"1934 le châble": {
+"lat": 46.82249,
+"lon": 6.78901,
+"place": "Cheyres-Châbles",
+"plz": ""
+},
+"1936": {
+"lat": 46.10079,
+"lon": 7.2237,
+"place": "Verbier",
+"plz": "1936"
+},
+"1936 verbier": null,
+"1964 conthey": {
+"lat": 46.26029,
+"lon": 7.28109,
+"place": "Conthey",
+"plz": ""
+},
 "2000": {
 "lat": 46.98853,
 "lon": 6.94845,
@@ -384,6 +415,18 @@
 "place": "Heimberg",
 "plz": ""
 },
+"3645 thun": {
+"lat": 46.74046,
+"lon": 7.60764,
+"place": "Thun",
+"plz": ""
+},
+"3752 wimmis": {
+"lat": 46.66159,
+"lon": 7.6442,
+"place": "Wimmis",
+"plz": ""
+},
 "3920 zermatt": {
 "lat": 45.99043,
 "lon": 7.74208,
@@ -478,6 +521,12 @@
 "lat": 47.20806,
 "lon": 7.5298,
 "place": "Solothurn",
+"plz": ""
+},
+"4552 derendingen": {
+"lat": 47.19378,
+"lon": 7.5909,
+"place": "Derendingen",
 "plz": ""
 },
 "4718 holderbank": {
@@ -795,6 +844,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"8004 zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
 "8005  zürich": {
 "lat": 47.37721,
 "lon": 8.52731,
@@ -909,6 +964,12 @@
 "place": "Fehraltorf",
 "plz": ""
 },
+"8330 pfäffikon": {
+"lat": 47.37028,
+"lon": 8.78183,
+"place": "Pfäffikon",
+"plz": ""
+},
 "8340 hinwil": {
 "lat": 47.30289,
 "lon": 8.85042,
@@ -934,6 +995,12 @@
 "plz": ""
 },
 "8404 winterthur": {
+"lat": 47.49905,
+"lon": 8.72023,
+"place": "Winterthur",
+"plz": ""
+},
+"8406 winterthur": {
 "lat": 47.49905,
 "lon": 8.72023,
 "place": "Winterthur",
@@ -968,6 +1035,12 @@
 "lat": 47.06637,
 "lon": 7.41499,
 "place": "Rapperswil",
+"plz": ""
+},
+"8754 glarus": {
+"lat": 47.10642,
+"lon": 9.07922,
+"place": "Glarus Nord",
 "plz": ""
 },
 "8800 thalwil": {
@@ -1014,6 +1087,12 @@
 },
 "8953 limmatal": null,
 "8953 limmattal": null,
+"9001 st. gallen": {
+"lat": 47.42358,
+"lon": 9.38851,
+"place": "St. Gallen",
+"plz": ""
+},
 "9100 herisau": {
 "lat": 47.3804,
 "lon": 9.272,
@@ -1040,6 +1119,12 @@
 },
 "9th arrondissement of paris": null,
 "9th arrondissement of paris 75009 paris france": null,
+"aachen germany": {
+"lat": 47.3804,
+"lon": 8.02389,
+"place": "Eppenberg-Wöschnau",
+"plz": ""
+},
 "aadorf": {
 "lat": 47.50005,
 "lon": 8.91719,
@@ -1150,6 +1235,8 @@
 "place": "Uster",
 "plz": ""
 },
+"avantgarde â mã¼nchen": null,
+"avantgarde â zã¼rich": null,
 "avenida das nações unidas": null,
 "avenida das nações unidas 12901 11° andar são paulo": null,
 "baar": {
@@ -1210,6 +1297,20 @@
 "plz": ""
 },
 "basel paris france": null,
+"basel-landschaft": {
+"lat": 47.55455,
+"lon": 7.59027,
+"place": "Basel",
+"plz": ""
+},
+"basel-stadt": {
+"lat": 47.55455,
+"lon": 7.59027,
+"place": "Basel",
+"plz": ""
+},
+"basel-stadt basel-landschaft": null,
+"basel-stadt, basel-landschaft": null,
 "baz basel": {
 "lat": 47.55455,
 "lon": 7.59027,
@@ -1332,6 +1433,7 @@
 "bothell": null,
 "bothell washington united states": null,
 "bothell washington united states boulder colorado united states college park maryland united states": null,
+"bothell washington united states boulder colorado united states college park maryland united states remote us": null,
 "bothell washington united states college park maryland united states remote us": null,
 "boulder": {
 "lat": 47.11375,
@@ -1339,6 +1441,7 @@
 "place": "Plateau de Diesse",
 "plz": ""
 },
+"boulder colorado united states": null,
 "boulder colorado united states college park maryland united states": null,
 "brazil": {
 "lat": 47.01603,
@@ -1728,6 +1831,7 @@
 "place": "Vuarrens",
 "plz": ""
 },
+"france germany italy spain the netherlands united kingdom": null,
 "france paris": {
 "lat": 46.68638,
 "lon": 6.64669,
@@ -1801,6 +1905,12 @@
 "place": "Berlingen",
 "plz": ""
 },
+"germany - cologne": {
+"lat": 46.79625,
+"lon": 7.12305,
+"place": "Villars-sur-Glâne",
+"plz": ""
+},
 "germany - dusseldorf": null,
 "germany - frankfurt": null,
 "germany - frankfurt am main": null,
@@ -1848,6 +1958,12 @@
 },
 "göteborg västra götaland sweden": null,
 "göteborg västra götaland sweden toronto ontario canada": null,
+"hamburg": {
+"lat": 46.7898,
+"lon": 7.60079,
+"place": "Heimberg",
+"plz": ""
+},
 "homeoffice": null,
 "hong kong": {
 "lat": 47.26746,
@@ -1961,6 +2077,23 @@
 "plz": ""
 },
 "ireland - dublin": null,
+"island berlin alexa": null,
+"island berlin gropius passage": null,
+"island berlin schã¶nhauser allee": null,
+"island braunschweig schlossarkaden": null,
+"island bremen weserpark": null,
+"island darmstadt luisencenter": null,
+"island hamburg city center bergedorf": null,
+"island hamburg elbe einkaufzentrum": null,
+"island hamburg europa passage": null,
+"island hamburg phã¶nix center": null,
+"island leverkusen rathaus-galerie": null,
+"island magdeburg allee center": null,
+"island main taunus zentrum frankfurt": null,
+"island neunkirchen saarpark": null,
+"island nã¼rnberg mercado": null,
+"island stuttgart milaneo": null,
+"island uber arena berlin": null,
 "israel": null,
 "italy": {
 "lat": 47.2746,
@@ -2105,6 +2238,12 @@
 "lat": 47.00727,
 "lon": 7.21738,
 "place": "Kallnach",
+"plz": ""
+},
+"köniz": {
+"lat": 46.89846,
+"lon": 7.39894,
+"place": "Köniz",
 "plz": ""
 },
 "la chaux-de-fonds": {
@@ -2305,6 +2444,12 @@
 "missouri - kansas city": null,
 "mit guter verkehrsanbindung": null,
 "mit guter verkehrsanbindung modern ausgestatteten arbeitspl": null,
+"monthey": {
+"lat": 46.2439,
+"lon": 6.95421,
+"place": "Monthey",
+"plz": ""
+},
 "montreux": {
 "lat": 46.44832,
 "lon": 6.93596,
@@ -2385,6 +2530,7 @@
 "new york city": null,
 "new york city ny": null,
 "new york city ny new york city ny seattle wa remote-friendly united states san francisco ca new york city ny seattle wa": null,
+"new york city ny remote-friendly travel required united states san francisco ca seattle wa washington dc": null,
 "new york city ny san francisco ca": null,
 "new york city ny san francisco ca new york city ny": null,
 "new york city ny san francisco ca new york city ny seattle wa": null,
@@ -2765,6 +2911,12 @@
 "place": "Schaffhausen",
 "plz": ""
 },
+"schafisheim": {
+"lat": 47.37582,
+"lon": 8.1417,
+"place": "Schafisheim",
+"plz": ""
+},
 "schlieren": {
 "lat": 47.3946,
 "lon": 8.44554,
@@ -3025,6 +3177,12 @@
 "lat": 46.03212,
 "lon": 6.9966,
 "place": "Trient",
+"plz": ""
+},
+"toronto canada": {
+"lat": 46.51799,
+"lon": 8.70346,
+"place": "Quinto",
 "plz": ""
 },
 "toronto on canada": null,
