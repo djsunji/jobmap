@@ -117,6 +117,25 @@ h1{margin:0;font-size:30px;line-height:1.08;font-weight:700;letter-spacing:-.02e
 .ticks button:hover{background:var(--ground);color:var(--ink)}
 .ticks button[aria-pressed="true"]{color:var(--ink);font-weight:700}
 
+/* Arbeitsweg */
+.commute-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.commute-head>span:first-child{font-weight:600;font-size:15px}
+.commute-note{font-size:13px;color:var(--ink-2);text-align:right}
+.commute-row{display:grid;grid-template-columns:minmax(0,1fr) 124px;gap:8px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);height:54px;border:1.5px solid var(--rule);border-radius:6px;overflow:hidden}
+.modes button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-left:1.5px solid var(--rule);background:var(--paper);color:var(--ink-2);font-size:13px;font-weight:600}
+.modes button:first-child{border-left:0}
+.modes button:hover{background:var(--ground);color:var(--ink)}
+.modes button[aria-checked="true"]{background:var(--sign);color:var(--sign-ink)}
+.modes svg,.tt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.modes circle,.tt circle{fill:currentColor}
+.modes svg circle[r="3.5"],.tt svg circle[r="3.5"]{fill:none}
+.tt{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tt svg{width:15px;height:15px}
+.tt.est{font-weight:500;color:var(--ink-2)}
+.ways{display:flex;flex-wrap:wrap;gap:4px 14px}
+.ways a{color:inherit}
+
 /* Filter */
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .fbox{position:relative;display:block;height:54px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper)}
@@ -352,6 +371,19 @@ select option,select optgroup{background:var(--paper);color:var(--ink)}
         </div>
       </div>
 
+      <div class="commute" id="commute">
+        <div class="commute-head"><span id="commuteLbl">Arbeitsweg</span><span class="commute-note" id="commuteNote"></span></div>
+        <div class="commute-row">
+          <div class="modes" role="radiogroup" aria-labelledby="commuteLbl" id="modes">
+            <button type="button" role="radio" data-mode="car" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v5.5H4zM6.5 16.5V19M17.5 16.5V19"/><circle cx="7.5" cy="13.8" r=".9"/><circle cx="16.5" cy="13.8" r=".9"/></svg>Auto</button>
+            <button type="button" role="radio" data-mode="bike" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="15.5" r="3.5"/><circle cx="18.5" cy="15.5" r="3.5"/><path d="M5.5 15.5L9 8.5h6.5l3 7M9 8.5l3.5 7h-7M12 6h2.5"/></svg>Velo</button>
+            <button type="button" role="radio" data-mode="pt" aria-checked="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9.5 20.5l1.5-4M14.5 20.5l-1.5-4"/><circle cx="9.3" cy="13.5" r=".8"/><circle cx="14.7" cy="13.5" r=".8"/></svg>ÖV</button>
+          </div>
+          <label class="fbox maxbox"><span>Höchstens</span><select id="fMax">
+            <option value="0">Egal</option><option value="15">15 Min.</option><option value="20">20 Min.</option><option value="30">30 Min.</option><option value="45">45 Min.</option><option value="60">1 Std.</option><option value="90">1½ Std.</option></select></label>
+        </div>
+      </div>
+
       <div class="filters" id="filters">
         <label class="fbox wide"><span>Branche</span><select id="fCat"></select></label>
         <label class="fbox" id="fSubPill" hidden><span>Berufsgruppe</span><select id="fSub"><option value="">Alle</option></select></label>
@@ -375,7 +407,7 @@ select option,select optgroup{background:var(--paper);color:var(--ink)}
       <div class="results-head">
         <h2 class="count" id="count" aria-live="polite">Stellen werden geladen …</h2>
         <label class="sort"><span class="sr-only">Sortieren</span><select id="sort">
-          <option value="dist">Nächste zuerst</option><option value="date">Neueste zuerst</option><option value="salary">Höchster Lohn</option></select></label>
+          <option value="dist">Nächste zuerst</option><option value="date">Neueste zuerst</option><option value="salary">Höchster Lohn</option><option value="travel">Kürzester Arbeitsweg</option></select></label>
       </div>
       <p class="count-sub" id="countSub"></p>
       <div class="list" id="list"></div>
@@ -554,6 +586,9 @@ let saved=new Set(savedTiles.keys());
 const persistSaved=()=>store.set("jobmap-merkliste",[...savedTiles].map(([k,t])=>t?k+"|"+t:k));
 // Kacheln: die Website lädt nur die Stellen im gewählten Umkreis (data/jobs/t<r>-<c>.json)
 const TILES={grid:null,counts:{},loaded:new Set(),pending:new Set()};
+// Fehlen die Stellen neben der Seite (z. B. nach einem Veröffentlichen ohne Daten), kommen sie direkt aus dem Zweig «daten»
+const DATA_RAW="https://raw.githubusercontent.com/djsunji/jobmap/daten/";
+let DATA_BASE="data/jobs/";
 let POINTS=null,outsideN=0,pendingGroup=P.get("gruppe");
 function tileOf(lat,lon){const g=TILES.grid;return g?Math.floor((lat-g.lat0)/g.dlat)+"-"+Math.floor((lon-g.lon0)/g.dlon):null;}
 function neededTiles(){
@@ -570,12 +605,125 @@ function ensureTiles(){
   const need=neededTiles().filter(k=>TILES.counts[k]&&!TILES.loaded.has(k)&&!TILES.pending.has(k));
   if(!need.length)return;
   need.forEach(k=>TILES.pending.add(k));state.loading=true;
-  Promise.all(need.map(k=>fetch("data/jobs/t"+k+".json").then(r=>r.ok?r.json():{jobs:[]}).catch(()=>({jobs:[]}))
+  Promise.all(need.map(k=>fetch(DATA_BASE+"t"+k+".json").then(r=>r.ok?r.json():{jobs:[]}).catch(()=>({jobs:[]}))
     .then(d=>{addJobs(d.jobs||[]);TILES.pending.delete(k);TILES.loaded.add(k);})))
     .then(()=>{state.loading=TILES.pending.size>0;updateOptionalFilters();fillSub();update();});
 }
 const SOURCE_LINKS={Adzuna:["https://www.adzuna.ch","Jobs by Adzuna"],Careerjet:["https://www.careerjet.ch","Jobs by Careerjet"],Jooble:["https://ch.jooble.org","Jobs by Jooble"]};
 let SRC=[];
+
+// ---------- Arbeitsweg: Reisezeit ab dem Standort mit Auto, Velo oder ÖV ----------
+// Sofort eine Schätzung aus der Distanz; genaue Zeiten kommen nach (Auto/Velo: OSRM von FOSSGIS, ÖV: transport.opendata.ch)
+const MODES={car:{word:"Auto",with:"mit dem Auto",gm:"driving"},bike:{word:"Velo",with:"mit dem Velo",gm:"bicycling"},pt:{word:"ÖV",with:"mit dem ÖV",gm:"transit"}};
+const TR={mode:"pt",max:0,cache:store.get("jobmap-reisezeit",{}),st:store.get("jobmap-haltestellen",{}),queue:[],busy:0,done:new Set(),broken:{},pending:0,timer:null,saveTimer:null};
+if(P.get("weg")&&MODES[P.get("weg")])TR.mode=P.get("weg");else{const m=store.get("jobmap-weg",null);if(MODES[m])TR.mode=m;}
+TR.max=+(P.get("max")||store.get("jobmap-max",0))||0;
+const pk=(lat,lon)=>(+lat).toFixed(3)+","+(+lon).toFixed(3);
+const homeKey=()=>state.loc?pk(state.loc.lat,state.loc.lon):"";
+function estMin(mode,d){
+  if(mode==="car"){const r=d*1.35;return 4+r/(25+50*(1-Math.exp(-r/25)))*60;}
+  if(mode==="bike")return 1+d*1.3/16*60;
+  if(d<1.2)return d*1.3/4.8*60;
+  return 10+d*1.4/(20+45*(1-Math.exp(-d/30)))*60;
+}
+function travel(j,mode){  // {min, exact}
+  mode=mode||TR.mode;if(!state.loc||j.dist==null)return null;
+  const c=TR.cache[mode+"|"+homeKey()+">"+pk(j.lat,j.lon)];
+  if(c!=null&&c>=0)return{min:c,exact:true};
+  return{min:estMin(mode,j.dist),exact:false};
+}
+const minText=m=>m<60?Math.max(1,Math.round(m))+" Min.":Math.floor(m/60)+" Std. "+(Math.round(m%60)?Math.round(m%60)+" Min.":"").trim();
+const MODE_SVG={};document.querySelectorAll("#modes button").forEach(b=>MODE_SVG[b.dataset.mode]=b.querySelector("svg").outerHTML);
+function ttHTML(j,mode){const t=travel(j,mode);if(!t)return "";mode=mode||TR.mode;
+  return `<span class="tt${t.exact?"":" est"}" title="${t.exact?"":"geschätzt, "}${minText(t.min)} ${MODES[mode].with}">${MODE_SVG[mode]}${t.exact?"":"ca. "}${minText(t.min)}</span>`;}
+const travelOK=j=>!TR.max||!state.loc||j.dist==null||travel(j).min<=TR.max;
+function saveTravel(){clearTimeout(TR.saveTimer);TR.saveTimer=setTimeout(()=>{
+  const k=Object.keys(TR.cache);if(k.length>4000)k.slice(0,k.length-3000).forEach(x=>delete TR.cache[x]);
+  store.set("jobmap-reisezeit",TR.cache);store.set("jobmap-haltestellen",TR.st);},800);}
+function travelChanged(){clearTimeout(TR.timer);TR.timer=setTimeout(()=>{compute();renderCount();renderList();renderMap();showMapCard();},350);}
+async function getJ(u,ms){const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),ms||12000);
+  try{const r=await fetch(u,{signal:ctl.signal});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json();}finally{clearTimeout(t);}}
+// Auto/Velo: eine Tabellen-Abfrage für bis zu 80 Orte
+const OSRM={car:"https://routing.openstreetmap.de/routed-car/",bike:"https://routing.openstreetmap.de/routed-bike/"};
+async function osrmBatch(mode,home,places){
+  const key=mode+"|"+pk(home.lat,home.lon)+">";
+  const coords=[home,...places].map(p=>(+p.lon).toFixed(5)+","+(+p.lat).toFixed(5)).join(";");
+  try{const d=await getJ(OSRM[mode]+"table/v1/driving/"+coords+"?sources=0&annotations=duration",15000);
+    const row=d.durations&&d.durations[0];if(!row)throw new Error("leer");
+    places.forEach((p,i)=>{const s=row[i+1];TR.cache[key+pk(p.lat,p.lon)]=s==null?-1:s/60+(mode==="car"?3:1);});
+  }catch(e){
+    if(places.length>1){TR.broken[mode]=true;return;}  // Tabelle nicht verfügbar: nur noch einzelne Wege für die gewählte Stelle
+    try{const d=await getJ(OSRM[mode]+"route/v1/driving/"+coords+"?overview=false");const r=d.routes&&d.routes[0];
+      TR.cache[key+pk(places[0].lat,places[0].lon)]=r?r.duration/60+(mode==="car"?3:1):-1;}catch(e2){}
+  }
+}
+// ÖV: nächste Haltestelle, dann Verbindung am nächsten Werktag um 07:30
+async function stationOf(lat,lon){
+  const k=pk(lat,lon);if(TR.st[k]!==undefined)return TR.st[k];
+  const d=await getJ("https://transport.opendata.ch/v1/locations?type=station&x="+(+lat).toFixed(5)+"&y="+(+lon).toFixed(5));
+  const s=(d.stations||[]).find(x=>x.id&&x.coordinate&&x.coordinate.x);
+  TR.st[k]=s?{id:s.id,lat:s.coordinate.x,lon:s.coordinate.y}:null;return TR.st[k];
+}
+function nextWorkday(){const d=new Date();d.setDate(d.getDate()+1);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+const walkMin=km=>km*1.3/4.8*60;
+const durMin=t=>{const m=/(\d+)d(\d+):(\d+):(\d+)/.exec(t||"");return m?+m[1]*1440+ +m[2]*60+ +m[3]+ +m[4]/60:null;};
+async function ptOne(home,p){
+  const key="pt|"+pk(home.lat,home.lon)+">"+pk(p.lat,p.lon),straight=haversine(home.lat,home.lon,p.lat,p.lon);
+  if(straight<1.2){TR.cache[key]=walkMin(straight);return;}
+  const a=await stationOf(home.lat,home.lon),b=await stationOf(p.lat,p.lon);
+  if(!a||!b){TR.cache[key]=-1;return;}
+  const wa=walkMin(haversine(home.lat,home.lon,a.lat,a.lon)),wb=walkMin(haversine(p.lat,p.lon,b.lat,b.lon));
+  if(a.id===b.id){TR.cache[key]=Math.min(walkMin(straight),wa+wb);return;}
+  const d=await getJ("https://transport.opendata.ch/v1/connections?limit=4&from="+encodeURIComponent(a.id)+"&to="+encodeURIComponent(b.id)+"&date="+nextWorkday()+"&time=07:30&fields[]=connections/duration");
+  const ds=(d.connections||[]).map(c=>durMin(c.duration)).filter(x=>x!=null);
+  TR.cache[key]=ds.length?Math.min(walkMin(straight),wa+Math.min(...ds)+wb):-1;
+}
+function pump(){
+  while(TR.busy<2&&TR.queue.length){
+    const job=TR.queue.shift();TR.busy++;
+    job().catch(()=>{}).finally(()=>{TR.busy--;TR.pending=Math.max(0,TR.pending-1);saveTravel();travelChanged();renderCommuteNote();pump();});
+  }
+  renderCommuteNote();
+}
+function want(mode,places,prio){  // Orte, deren genaue Zeit noch fehlt
+  const home=state.loc,hk=mode+"|"+homeKey()+">";
+  const todo=places.filter(p=>{const k=hk+pk(p.lat,p.lon);if(TR.cache[k]!=null||TR.done.has(k))return false;TR.done.add(k);return true;});
+  if(!todo.length)return;
+  const add=f=>{TR.pending++;prio?TR.queue.unshift(f):TR.queue.push(f);};
+  if(mode==="pt")todo.forEach(p=>add(()=>ptOne(home,p)));
+  else if(TR.broken[mode]&&!prio)return;
+  else for(let i=0;i<todo.length;i+=80){const part=todo.slice(i,i+80);add(()=>osrmBatch(mode,home,part));}
+  pump();
+}
+function scheduleTravel(){
+  if(!state.loc||!state.ready||state.saved)return;
+  const seen=new Set(),places=[];
+  for(const j of JOBS){if(j.dist==null||j.dist>state.radius)continue;const k=pk(j.lat,j.lon);if(seen.has(k))continue;seen.add(k);places.push({lat:j.lat,lon:j.lon,d:j.dist});}
+  places.sort((a,b)=>a.d-b.d);
+  want(TR.mode,places.slice(0,TR.mode==="pt"?60:400));  // ÖV: höchstens 60 Orte, die nächsten zuerst
+}
+function travelForJob(j){if(!j||!state.loc)return;["car","bike","pt"].forEach(m=>want(m,[{lat:j.lat,lon:j.lon}],true));}
+function renderCommuteNote(){
+  const n=$("commuteNote");if(!n)return;
+  n.textContent=!state.loc?"Gib zuerst deinen Standort ein.":TR.pending?"Reisezeiten werden berechnet …":TR.mode==="pt"?"ab Standort, werktags um 7.30 Uhr":"ab Standort";
+}
+function waysHTML(j){
+  if(!state.loc)return null;
+  const o=state.loc.lat.toFixed(5)+","+state.loc.lon.toFixed(5),d=(+j.lat).toFixed(5)+","+(+j.lon).toFixed(5);
+  return ["car","bike","pt"].map(m=>{const t=travel(j,m);return `<a href="https://www.google.com/maps/dir/?api=1&origin=${o}&destination=${d}&travelmode=${MODES[m].gm}" target="_blank" rel="noopener" title="Route in Google Maps öffnen">${MODES[m].word} ${t.exact?"":"ca. "}${minText(t.min)}</a>`;}).join("");
+}
+function syncModeUI(){
+  document.querySelectorAll("#modes button").forEach(b=>b.setAttribute("aria-checked",b.dataset.mode===TR.mode));
+  $("fMax").value=String(TR.max);if($("fMax").value!==String(TR.max)){TR.max=0;$("fMax").value="0";}
+  $("fMax").closest(".fbox").classList.toggle("active",TR.max>0);
+  renderCommuteNote();
+}
+$("modes").addEventListener("click",e=>{const b=e.target.closest("button[data-mode]");if(!b)return;TR.mode=b.dataset.mode;store.set("jobmap-weg",TR.mode);syncModeUI();state.limit=150;update();});
+$("modes").addEventListener("keydown",e=>{const ks=["car","bike","pt"],i=ks.indexOf(TR.mode);let n=-1;
+  if(e.key==="ArrowRight"||e.key==="ArrowDown")n=(i+1)%3;else if(e.key==="ArrowLeft"||e.key==="ArrowUp")n=(i+2)%3;if(n<0)return;
+  e.preventDefault();const b=document.querySelector(`#modes [data-mode="${ks[n]}"]`);b.click();b.focus();});
+$("fMax").addEventListener("change",()=>{TR.max=+$("fMax").value;store.set("jobmap-max",TR.max);syncModeUI();state.limit=150;update();});
 
 // ---------- Texte ----------
 const fmtN=n=>Number(n).toLocaleString("de-CH");
@@ -668,6 +816,7 @@ function compute(){
   for(const j of JOBS){
     j.dist=state.loc?haversine(state.loc.lat,state.loc.lon,j.lat,j.lon):null;
     const inR=f.saved||!state.loc||j.dist<=state.radius;
+    if(inR&&!f.saved&&!travelOK(j))continue;
     if(inR&&matches(j,fAll))catCounts[j.cat]=(catCounts[j.cat]||0)+1;
     if(!matches(j,f))continue;
     (inR?visible:outside).push(j);
@@ -682,6 +831,7 @@ function compute(){
   const sv=j=>j.sal?(j.sal.monthly?j.sal.monthly*13:(j.sal.max||j.sal.min||0)):-1;
   if(f.sort==="date")visible.sort((a,b)=>(a.days??999)-(b.days??999)||(a.dist??0)-(b.dist??0));
   else if(f.sort==="salary")visible.sort((a,b)=>sv(b)-sv(a)||(a.dist??0)-(b.dist??0));
+  else if(f.sort==="travel"&&state.loc)visible.sort((a,b)=>travel(a).min-travel(b).min||a.dist-b.dist);
   else if(state.loc)visible.sort((a,b)=>a.dist-b.dist);
 }
 
@@ -699,15 +849,15 @@ function jobHTML(j){
   return `<article class="job${sel?" sel":""}${state.hover===j.id?" hover":""}" style="--c:${catColor(j.cat)}" data-id="${j.id}" tabindex="0" aria-expanded="${sel}">
 <span class="cat-dot" title="${esc(j.cat)}">${catIcon(j.cat)}</span>
 <div class="job-main"><h3>${esc(j.title)}</h3><p class="job-co">${esc(j.company)}${j.company&&j.place?", ":""}${esc(j.place)}</p>${tags?`<ul class="tags">${tags}</ul>`:""}${st?`<p class="sal">${esc(st)}</p>`:""}</div>
-<div class="side">${km}<span class="age">${dayText(j.days)}</span><button type="button" class="save" data-save aria-pressed="${on}" aria-label="${on?"Von der Merkliste entfernen":"Auf die Merkliste setzen"}" title="${on?"Gemerkt":"Merken"}">${HEART}</button></div>
+<div class="side">${km}${state.loc&&!state.saved?ttHTML(j):""}<span class="age">${dayText(j.days)}</span><button type="button" class="save" data-save aria-pressed="${on}" aria-label="${on?"Von der Merkliste entfernen":"Auf die Merkliste setzen"}" title="${on?"Gemerkt":"Merken"}">${HEART}</button></div>
 ${sel?detailHTML(j):""}</article>`;
 }
 function detailHTML(j){
   const st=salText(j),host=hostOf(j.url);
-  const rows=[["Arbeitsort",(j.plz?j.plz+" ":"")+(j.place||"")],["Branche",j.cat+(j.sub&&j.sub!=="Andere"?", "+j.sub:"")],["Anstellung",j.type],["Pensum",pensumText(j.pensum)],["Erfahrung",j.level],["Stellenantritt",j.start],
+  const rows=[["Arbeitsort",(j.plz?j.plz+" ":"")+(j.place||"")],["Arbeitsweg",state.loc?"\u0001":null],["Branche",j.cat+(j.sub&&j.sub!=="Andere"?", "+j.sub:"")],["Anstellung",j.type],["Pensum",pensumText(j.pensum)],["Erfahrung",j.level],["Stellenantritt",j.start],
     ["Lohn",st?st+(j.sal.monthly?"":" pro Jahr (100 %)"):null],["Online",j.days==null?null:j.days===0?"seit heute":j.days===1?"seit gestern":"seit "+j.days+" Tagen"]].filter(r=>r[1]);
   const list=(t,a)=>a&&a.length?`<h4>${t}</h4><ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
-  return `<div class="detail" data-stop><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl>
+  return `<div class="detail" data-stop><dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b==="\u0001"?`<span class="ways">${waysHTML(j)}</span>`:esc(b)}</dd>`).join("")}</dl>
 ${j.desc?`<h4>Aus dem Inserat</h4><p class="desc">${esc(j.desc)}</p>`:""}${list("Deine Aufgaben",j.tasks)}${list("Dein Profil",j.req)}
 <div class="actions">${j.url?`<a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">${isVia(j)?"Zum Inserat bei "+esc(j.source):"Zur Firma"}</a>`:""}<button type="button" class="btn" data-focus>Auf der Karte zeigen</button></div>
 <p class="via">${j.url?(host?"Öffnet "+esc(host)+" in einem neuen Tab.":""):"Beispielinserat ohne Link."}</p></div>`;
@@ -721,12 +871,12 @@ function renderCount(){
   if(state.loading){sub.textContent="Weitere Stellen in deinem Umkreis werden geladen …";return;}
   if(!state.loc){sub.innerHTML="In der ganzen Schweiz."+(srcs?" Quelle: "+srcs+".":"");return;}
   const nr=nextRadius();
-  sub.innerHTML=`Bis ${state.radius} km Luftlinie ab ${esc(state.loc.label)}.`+
+  sub.innerHTML=`Bis ${state.radius} km Luftlinie ab ${esc(state.loc.label)}${TR.max?`, höchstens ${minText(TR.max)} ${MODES[TR.mode].with}`:""}.`+
     (outsideN&&nr&&n?` ${fmtN(outsideN)} weitere liegen ausserhalb: <button type="button" class="linkish" data-widen>auf ${nr} km erweitern</button>.`:"")+(srcs?" Quelle: "+srcs+".":"");
 }
 function emptyHTML(f){
   if(f.saved)return `<div class="empty"><h3>Noch nichts gemerkt</h3><p>Tippe bei einer Stelle auf das Herz. Gemerkte Stellen bleiben in diesem Browser gespeichert.</p></div>`;
-  const nr=nextRadius(),acts=[outsideN&&nr?`<button type="button" class="btn primary" data-widen>Umkreis auf ${nr} km erweitern</button>`:"",anyFilter(f)?`<button type="button" class="btn" data-reset>Filter zurücksetzen</button>`:""].join("");
+  const nr=nextRadius(),acts=[TR.max&&state.loc?`<button type="button" class="btn" data-nomax>Arbeitsweg egal</button>`:"",outsideN&&nr?`<button type="button" class="btn primary" data-widen>Umkreis auf ${nr} km erweitern</button>`:"",anyFilter(f)?`<button type="button" class="btn" data-reset>Filter zurücksetzen</button>`:""].join("");
   return `<div class="empty"><h3>Keine Stellen${state.loc?` im Umkreis von ${state.radius} km`:""}</h3><p>${outsideN?`Weiter weg gibt es ${fmtN(outsideN)} passende Stellen.`:"Versuche ein anderes Stichwort oder setze die Filter zurück."}</p>${acts?`<div class="actions">${acts}</div>`:""}</div>`;
 }
 function renderList(){
@@ -745,6 +895,7 @@ $("list").addEventListener("click",e=>{
   const t=e.target;
   if(t.closest("[data-more]")){state.limit+=150;renderList();return;}
   if(t.closest("[data-reset]")){resetFilters();return;}
+  if(t.closest("[data-nomax]")){TR.max=0;store.set("jobmap-max",0);syncModeUI();update();return;}
   if(t.closest("[data-widen]"))return;
   const card=t.closest(".job");if(!card)return;const id=+card.dataset.id,j=byId(id);
   if(t.closest("[data-save]")){toggleSaved(j,t.closest("[data-save]"));return;}
@@ -765,7 +916,7 @@ function toggleSaved(j,btn){
 }
 function syncSavedUI(){$("savedCount").textContent=saved.size;$("savedCount").hidden=!saved.size;$("navSaved").setAttribute("aria-pressed",state.saved);}
 function select(id,o){
-  o=o||{};const prev=state.selected;state.selected=id;renderList();markSelected(prev,o);
+  o=o||{};const prev=state.selected;state.selected=id;if(id)travelForJob(byId(id));renderList();markSelected(prev,o);
   if(id&&o.scroll){const el=$("list").querySelector(`[data-id="${id}"]`);if(el)el.scrollIntoView({block:"nearest",behavior:RM?"auto":"smooth"});}
 }
 
@@ -939,7 +1090,7 @@ function popHTML(j){
   const st=salText(j),tags=tagsHTML(j);
   return `<div class="pop"><div class="pop-head"><span class="cat-dot" style="--c:${catColor(j.cat)}">${catIcon(j.cat)}</span><div><h3>${esc(j.title)}</h3><p>${esc(j.company)}${j.company&&j.place?", ":""}${esc(j.place)}</p></div></div>
 ${tags?`<ul class="tags" style="--c:${catColor(j.cat)}">${tags}</ul>`:""}
-<div class="pop-foot"><span class="pop-km">${j.dist!=null?kmText(j.dist)+" entfernt":""}${st?`<b>${esc(st)}</b>`:""}</span><span class="pop-btns">${mobile()?'<button type="button" class="btn" data-details>Details</button>':""}${j.url?`<a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">${isVia(j)?"Inserat bei "+esc(j.source):"Zur Firma"}</a>`:""}</span></div></div>`;
+<div class="pop-foot"><span class="pop-km">${j.dist!=null?kmText(j.dist)+" entfernt":""}${state.loc&&j.dist!=null?", "+(travel(j).exact?"":"ca. ")+minText(travel(j).min)+" "+MODES[TR.mode].with:""}${st?`<b>${esc(st)}</b>`:""}</span><span class="pop-btns">${mobile()?'<button type="button" class="btn" data-details>Details</button>':""}${j.url?`<a class="btn primary" href="${esc(j.url)}" target="_blank" rel="noopener">${isVia(j)?"Inserat bei "+esc(j.source):"Zur Firma"}</a>`:""}</span></div></div>`;
 }
 function showMapCard(){
   const c=$("mapCard"),j=state.selected&&byId(state.selected),on=!!(j&&markers.has(j.id));
@@ -1034,7 +1185,7 @@ function syncFilterUI(){
   $("resetWrap").hidden=!anyFilter(f);
   syncSavedUI();
 }
-function update(){ensureTiles();compute();renderCount();renderList();renderCats();renderMap();showMapCard();syncFilterUI();syncURL();}
+function update(){ensureTiles();compute();scheduleTravel();renderCount();renderList();renderCats();renderMap();showMapCard();syncFilterUI();syncURL();}
 function setLoc(loc,o){o=o||{};state.loc=loc;state.selected=null;state.limit=150;$("geoMsg").hidden=true;
   if(state.saved){state.saved=false;}
   update();if(o.fit)fitRadius();if(o.animate)animateRing();saveState();}
@@ -1054,6 +1205,7 @@ function syncURL(){
   const q=$("q").value.trim();if(q)p.set("q",q);
   if(fCat.value)p.set("branche",fCat.value);
   if(fSub.value)p.set("gruppe",fSub.value);
+  if(TR.max){p.set("weg",TR.mode);p.set("max",TR.max);}
   try{history.replaceState(history.state,"",location.pathname+"?"+p.toString().replace(/%2C/g,",").replace(/%20/g,"+"));}catch(e){}
 }
 
@@ -1095,7 +1247,7 @@ if(P.get("q"))$("q").value=P.get("q");
 if(P.get("branche")&&FILTER_CATS.includes(P.get("branche")))fCat.value=P.get("branche");
 setLegend(store.get("jobmap-legende",window.innerHeight>=780&&window.innerWidth>=1360),false);
 applyTheme(isDark()?"dark":"light",false);
-syncRadiusUI();update();fitRadius();
+syncRadiusUI();syncModeUI();update();fitRadius();
 try{history.scrollRestoration="manual";}catch(e){}
 // Link nur mit Ortsangabe (z. B. ?wo=Bern): Ort nachschlagen
 if(P.get("wo")&&!isFinite(parseFloat(P.get("lat")))){const w=P.get("wo"),use=loc=>{if(loc){addr.value=loc.label;setLoc(loc,{fit:true,animate:true});}};
@@ -1122,11 +1274,12 @@ async function getJSON(u){const ctl=window.AbortController?new AbortController()
   try{const r=await fetch(u,{cache:"no-cache",signal:ctl?ctl.signal:undefined});return r.ok?await r.json():null;}catch(e){return null;}finally{clearTimeout(timer);}}
 (async function loadJobs(){
   let ok=false;
-  const idx=await getJSON("data/jobs/index.json");
+  let idx=await getJSON(DATA_BASE+"index.json");
+  if(!(idx&&idx.tiles)&&location.protocol!=="file:"){const r=await getJSON(DATA_RAW+"index.json");if(r&&r.tiles){idx=r;DATA_BASE=DATA_RAW;}}
   if(idx&&idx.grid&&idx.tiles&&idx.count){  // Kacheln: geladen wird nur, was im Umkreis liegt
     TILES.grid=idx.grid;TILES.counts=idx.tiles;state.generated=idx.generated||null;state.total=idx.count;
     SRC=Object.keys(idx.sources||{}).filter(s=>SOURCE_LINKS[s]);ok=true;
-    getJSON("data/jobs/punkte.json").then(d=>{if(d&&d.p){POINTS=d;if(state.ready)update();}});
+    getJSON(DATA_BASE+"punkte.json").then(d=>{if(d&&d.p){POINTS=d;if(state.ready)update();}});
   }else{  // ältere einzelne Datei
     const d=await getJSON("data/jobs.json");
     if(d&&Array.isArray(d.jobs)&&d.jobs.length){addJobs(d.jobs);state.generated=d.generated||null;ok=JOBS.length>0;}
