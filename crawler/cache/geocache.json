@@ -322,6 +322,7 @@
 "place": "Montalchez",
 "plz": "2027"
 },
+"2027 auszubildender": null,
 "2027 bürgenstock": null,
 "2027 einstieg": null,
 "2027 hotel": {
@@ -838,6 +839,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"8002 zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
 "8002 zürich  zürich": {
 "lat": 47.37721,
 "lon": 8.52731,
@@ -1149,6 +1156,8 @@
 "place": "Bern",
 "plz": ""
 },
+"aich für den anlagenbetrieb": null,
+"aich für den anlagenbetrieb die instandhaltung & wartung so": null,
 "alabama": null,
 "alabama florida north carolina south carolina texas": null,
 "alberta": {
@@ -1158,6 +1167,13 @@
 "plz": ""
 },
 "alberta can remote-friendly canada": null,
+"albuquerque": {
+"lat": 47.56833,
+"lon": 7.89589,
+"place": "Wallbach",
+"plz": ""
+},
+"albuquerque new mexico united states": null,
 "allschwil": {
 "lat": 47.54564,
 "lon": 7.53683,
@@ -1193,6 +1209,7 @@
 "plz": ""
 },
 "atlanta": null,
+"atlanta georgia united states": null,
 "atlanta united states": null,
 "aubonne": {
 "lat": 46.49685,
@@ -1277,6 +1294,7 @@
 "place": "Bäriswil",
 "plz": ""
 },
+"barcelona barcelona spain": null,
 "barcelona spain": null,
 "basel": {
 "lat": 47.55455,
@@ -1303,6 +1321,8 @@
 "place": "Basel",
 "plz": ""
 },
+"basel-landschaft basel-stadt": null,
+"basel-landschaft, basel-stadt": null,
 "basel-stadt": {
 "lat": 47.55455,
 "lon": 7.59027,
@@ -1329,6 +1349,28 @@
 "place": "Flumenthal",
 "plz": ""
 },
+"be": {
+"lat": 46.9782,
+"lon": 7.43418,
+"place": "Bremgarten bei Bern",
+"plz": ""
+},
+"be (remote)": {
+"lat": 46.9782,
+"lon": 7.43418,
+"place": "Bremgarten bei Bern",
+"plz": ""
+},
+"be izegem - central warehouse": null,
+"be izegem - skyline": null,
+"be roeselare - distri 2": null,
+"be roeselare - hq": null,
+"be roeselare - waste": null,
+"be, izegem - central warehouse": null,
+"be, izegem - skyline": null,
+"be, roeselare - distri 2": null,
+"be, roeselare - hq": null,
+"be, roeselare - waste": null,
 "beirut lebanon": {
 "lat": 47.11543,
 "lon": 7.25774,
@@ -1469,6 +1511,13 @@
 "place": "Brig-Glis",
 "plz": ""
 },
+"brookshire": {
+"lat": 46.46226,
+"lon": 6.47472,
+"place": "Saint-Prex",
+"plz": ""
+},
+"brookshire texas united states": null,
 "broomfield": {
 "lat": 46.7121,
 "lon": 6.44473,
@@ -1660,6 +1709,12 @@
 "colorado united states": null,
 "colorado-remote": null,
 "colorado-remote united states": null,
+"connecticut": {
+"lat": 46.84668,
+"lon": 7.18502,
+"place": "Guiin",
+"plz": ""
+},
 "copenhagen": {
 "lat": 47.524,
 "lon": 7.73935,
@@ -1711,6 +1766,7 @@
 "place": "Delley-Portalban",
 "plz": ""
 },
+"dallas texas united states": null,
 "dallas tx": null,
 "dallas united states": null,
 "davos": {
@@ -1734,6 +1790,7 @@
 "denmark": null,
 "denmark - copenhagen": null,
 "denver": null,
+"denver colorado united states": null,
 "detroit": null,
 "diessenhofen": {
 "lat": 47.67936,
@@ -1749,6 +1806,8 @@
 },
 "district of columbia": null,
 "district of columbia maryland massachusetts new york virginia": null,
+"downers grove": null,
+"downers grove illinois united states": null,
 "dubai": null,
 "dubai united arab emirates": null,
 "dublin ie": {
@@ -1964,6 +2023,12 @@
 "place": "Heimberg",
 "plz": ""
 },
+"helsinki": {
+"lat": 47.14388,
+"lon": 7.64619,
+"place": "Hellsau",
+"plz": ""
+},
 "homeoffice": null,
 "hong kong": {
 "lat": 47.26746,
@@ -1971,12 +2036,15 @@
 "place": "Schongau",
 "plz": ""
 },
+"hong kong hong kong": null,
 "horgen": {
 "lat": 47.23604,
 "lon": 8.59298,
 "place": "Horgen",
 "plz": ""
 },
+"houston": null,
+"houston texas united states": null,
 "hungary": null,
 "hungary - budapest": null,
 "hybrid": null,
@@ -2064,6 +2132,7 @@
 "place": "Inden",
 "plz": ""
 },
+"innsbruck": null,
 "interlaken": {
 "lat": 46.68422,
 "lon": 7.87863,
@@ -2228,6 +2297,8 @@
 "place": "Guiin",
 "plz": ""
 },
+"kingsport": null,
+"kingsport tennessee united states": null,
 "kriens": {
 "lat": 47.01633,
 "lon": 8.25973,
@@ -2240,6 +2311,7 @@
 "place": "Kallnach",
 "plz": ""
 },
+"köln apostelnstrasse teilen jetzt bewerben quality in every": null,
 "köniz": {
 "lat": 46.89846,
 "lon": 7.39894,
@@ -2323,6 +2395,13 @@
 },
 "london uk remote-friendly travel-required san francisco ca seattle wa new york city ny": null,
 "london united kingdom": null,
+"los alamos": {
+"lat": 47.38959,
+"lon": 7.93143,
+"place": "Lostorf",
+"plz": ""
+},
+"los alamos new mexico united states": null,
 "los angeles": {
 "lat": 47.38959,
 "lon": 7.93143,
@@ -2330,6 +2409,7 @@
 "plz": ""
 },
 "los angeles ca": null,
+"los angeles california united states": null,
 "los angeles united states": null,
 "louisiana": {
 "lat": 47.0823,
@@ -2374,6 +2454,12 @@
 "place": "Luzern",
 "plz": ""
 },
+"lyon": {
+"lat": 47.17458,
+"lon": 7.52614,
+"place": "Lohn-Ammannsegg",
+"plz": ""
+},
 "lyss": {
 "lat": 47.0823,
 "lon": 7.31827,
@@ -2381,6 +2467,7 @@
 "plz": ""
 },
 "madrid": null,
+"madrid madrid spain": null,
 "madrid spain": null,
 "malaysia": {
 "lat": 47.00428,
@@ -2410,6 +2497,14 @@
 "plz": ""
 },
 "miami": null,
+"miami florida united states": null,
+"miami lakes": {
+"lat": 46.84214,
+"lon": 9.23304,
+"place": "Laax",
+"plz": ""
+},
+"miami lakes florida united states": null,
 "miami united states": null,
 "middle east - doha": null,
 "middle east - dubai": null,
@@ -2463,12 +2558,21 @@
 "plz": ""
 },
 "montréal quebec canada": null,
+"montvale": null,
+"montvale new jersey united states": null,
 "moosseedorf": {
 "lat": 47.01114,
 "lon": 7.48706,
 "place": "Moosseedorf",
 "plz": ""
 },
+"morrisville": {
+"lat": 46.93046,
+"lon": 7.09905,
+"place": "Meyriez",
+"plz": ""
+},
+"morrisville north carolina united states": null,
 "mumbai india": {
 "lat": 47.00225,
 "lon": 7.10794,
@@ -2491,6 +2595,13 @@
 "place": "Mönchaltorf",
 "plz": ""
 },
+"münchen": {
+"lat": 47.01679,
+"lon": 7.43973,
+"place": "Münchenbuchsee",
+"plz": ""
+},
+"münchen bavaria germany": null,
 "münchen teilen jetzt bewerben quality in every moment starts": null,
 "netherlands": null,
 "neuchâtel": {
@@ -2539,6 +2650,7 @@
 "new york city ny san francisco ca washington dc": null,
 "new york city ny seattle wa san francisco ca new york city ny seattle wa": null,
 "new york city united states": null,
+"new york new york united states": null,
 "new york ny": {
 "lat": 46.94448,
 "lon": 8.45772,
@@ -2601,6 +2713,12 @@
 },
 "oregon": null,
 "oregon united states": null,
+"oslo": {
+"lat": 47.1358,
+"lon": 7.83747,
+"place": "Auswil",
+"plz": ""
+},
 "ostschweiz": null,
 "ostschweiz sankt gallen": null,
 "oxford": null,
@@ -2639,6 +2757,12 @@
 "plz": ""
 },
 "philadelphia pennsylvania": null,
+"philippines": {
+"lat": 47.57586,
+"lon": 8.93779,
+"place": "Felben-Wellhausen",
+"plz": ""
+},
 "phoenix": {
 "lat": 46.33249,
 "lon": 6.19622,
@@ -2686,6 +2810,12 @@
 "plz": ""
 },
 "portugal - lisbon": null,
+"prague czech republic": {
+"lat": 47.48669,
+"lon": 9.41317,
+"place": "Berg",
+"plz": ""
+},
 "pruntrut": {
 "lat": 47.42101,
 "lon": 7.0684,
@@ -2795,8 +2925,28 @@
 "place": "Renens",
 "plz": ""
 },
+"renton": {
+"lat": 46.0953,
+"lon": 7.7858,
+"place": "Randa",
+"plz": ""
+},
+"renton washington united states": null,
 "reston": null,
 "reston united states": null,
+"reston virginia united states washington district of columbia united states": null,
+"riehen": {
+"lat": 47.58075,
+"lon": 7.65354,
+"place": "Riehen",
+"plz": ""
+},
+"romandie": {
+"lat": 47.19838,
+"lon": 7.32888,
+"place": "Romont",
+"plz": ""
+},
 "romania": {
 "lat": 47.56498,
 "lon": 9.35965,
@@ -2807,6 +2957,12 @@
 "lat": 47.47552,
 "lon": 9.49388,
 "place": "Rorschach",
+"plz": ""
+},
+"rotkreuz hq": {
+"lat": 47.37017,
+"lon": 9.46526,
+"place": "Gais",
 "plz": ""
 },
 "région lausanne": {
@@ -2821,6 +2977,13 @@
 "place": "Saignelégier",
 "plz": ""
 },
+"san antonio": {
+"lat": 47.42358,
+"lon": 9.38851,
+"place": "San Gallo",
+"plz": ""
+},
+"san antonio texas united states": null,
 "san carlos": {
 "lat": 47.42358,
 "lon": 9.38851,
@@ -2975,6 +3138,7 @@
 },
 "singapore": null,
 "singapore - singapore": null,
+"singapore central singapore": null,
 "sitten": {
 "lat": 46.21694,
 "lon": 7.34285,
@@ -2996,6 +3160,12 @@
 "plz": ""
 },
 "south africa": null,
+"south korea": {
+"lat": 46.83236,
+"lon": 9.51654,
+"place": "Coira",
+"plz": ""
+},
 "spain": null,
 "spain - barcelona": null,
 "spain - madrid": null,
@@ -3048,6 +3218,12 @@
 "lat": 47.66553,
 "lon": 8.85758,
 "place": "Stein am Rhein",
+"plz": ""
+},
+"switzerland": {
+"lat": 47.09933,
+"lon": 7.22143,
+"place": "Sutz-Lattrigen",
 "plz": ""
 },
 "switzerland - aargau": null,
@@ -3108,12 +3284,20 @@
 "place": "Villeret",
 "plz": ""
 },
+"tampa florida united states": null,
 "tampere": {
 "lat": 46.71207,
 "lon": 6.88133,
 "place": "Dompierre",
 "plz": ""
 },
+"taos": {
+"lat": 47.11375,
+"lon": 7.1245,
+"place": "Plateau de Diesse",
+"plz": ""
+},
+"taos new mexico united states": null,
 "taylor (tx)": null,
 "taylor tx": null,
 "tel aviv": {
@@ -3122,6 +3306,8 @@
 "place": "Delley-Portalban",
 "plz": ""
 },
+"tel aviv district": null,
+"tel aviv district israel": null,
 "tel aviv-yafo": null,
 "tel aviv-yafo tel aviv district israel": null,
 "tel aviv-yafo tel aviv district israel united kingdom": null,
@@ -3132,6 +3318,7 @@
 "place": "Eisten",
 "plz": ""
 },
+"texas - houston": null,
 "texas united states": null,
 "texas-remote": null,
 "texas-remote united states": null,
@@ -3259,6 +3446,14 @@
 "place": "Hauptwil-Gottshaus",
 "plz": ""
 },
+"us darlington pa warehouse": null,
+"us, darlington, pa (warehouse)": null,
+"usa": {
+"lat": 47.71886,
+"lon": 8.64022,
+"place": "Sciaffusa",
+"plz": ""
+},
 "uster": {
 "lat": 47.35183,
 "lon": 8.72271,
@@ -3336,6 +3531,7 @@
 "plz": ""
 },
 "washington dc united states": null,
+"washington district of columbia united states": null,
 "washington united states": null,
 "weinfelden": {
 "lat": 47.56858,
@@ -3343,6 +3539,8 @@
 "place": "Weinfelden",
 "plz": ""
 },
+"west palm beach": null,
+"west palm beach florida united states": null,
 "wiesbaden": null,
 "wiesbaden hesse germany": null,
 "winterthur": {
