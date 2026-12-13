@@ -32,6 +32,12 @@
 "place": "Biberist",
 "plz": ""
 },
+"- biel": {
+"lat": 47.14949,
+"lon": 7.26901,
+"place": "Biel/Bienne",
+"plz": ""
+},
 "- bäretswil": {
 "lat": 47.34057,
 "lon": 8.86698,
@@ -331,7 +337,14 @@
 "place": "Huttwil",
 "plz": ""
 },
+"2027 industriekaufmann": null,
 "2502 biel": {
+"lat": 47.50904,
+"lon": 7.52285,
+"place": "Biel-Benken",
+"plz": ""
+},
+"2504 biel": {
 "lat": 47.50904,
 "lon": 7.52285,
 "place": "Biel-Benken",
@@ -373,12 +386,25 @@
 "place": "Bern",
 "plz": ""
 },
+"3032 wohlen bei bern": {
+"lat": 46.98215,
+"lon": 7.34786,
+"place": "Wohlen bei Bern",
+"plz": ""
+},
 "3052 zollikofen": {
 "lat": 46.99524,
 "lon": 7.45362,
 "place": "Zollikofen",
 "plz": ""
 },
+"3097": {
+"lat": 46.93087,
+"lon": 7.421,
+"place": "Liebefeld",
+"plz": "3097"
+},
+"3097 liebefeld": null,
 "3122": {
 "lat": 46.90963,
 "lon": 7.47223,
@@ -410,6 +436,12 @@
 "place": "Burgdorf",
 "plz": ""
 },
+"3415 rüegsau": {
+"lat": 47.03999,
+"lon": 7.69301,
+"place": "Rüegsau",
+"plz": ""
+},
 "3627 heimberg": {
 "lat": 46.7898,
 "lon": 7.60079,
@@ -420,6 +452,12 @@
 "lat": 46.74046,
 "lon": 7.60764,
 "place": "Thun",
+"plz": ""
+},
+"3661 uetendorf": {
+"lat": 46.77588,
+"lon": 7.57717,
+"place": "Uetendorf",
 "plz": ""
 },
 "3752 wimmis": {
@@ -512,6 +550,12 @@
 "place": "Sisseln",
 "plz": ""
 },
+"4410 liestal": {
+"lat": 47.48346,
+"lon": 7.72502,
+"place": "Liestal",
+"plz": ""
+},
 "4461 böckten": {
 "lat": 47.46817,
 "lon": 7.83399,
@@ -528,6 +572,12 @@
 "lat": 47.19378,
 "lon": 7.5909,
 "place": "Derendingen",
+"plz": ""
+},
+"4665 oftringen": {
+"lat": 47.31401,
+"lon": 7.9384,
+"place": "Oftringen",
 "plz": ""
 },
 "4718 holderbank": {
@@ -564,6 +614,12 @@
 "lat": 47.30621,
 "lon": 8.05936,
 "place": "Schöftland",
+"plz": ""
+},
+"5070 frick": {
+"lat": 47.50788,
+"lon": 8.01196,
+"place": "Frick",
 "plz": ""
 },
 "5322 koblenz": {
@@ -772,6 +828,12 @@
 "place": "Schattdorf",
 "plz": ""
 },
+"6500 bellinzona": {
+"lat": 46.21048,
+"lon": 8.98863,
+"place": "Bellinzona",
+"plz": ""
+},
 "6592 san'antonino": {
 "lat": 46.15145,
 "lon": 8.98046,
@@ -806,6 +868,12 @@
 "lat": 46.83236,
 "lon": 9.51654,
 "place": "Chur",
+"plz": ""
+},
+"7077 vaz/obervaz": {
+"lat": 46.72249,
+"lon": 9.54444,
+"place": "Vaz/Obervaz",
 "plz": ""
 },
 "7205 zizers": {
@@ -941,6 +1009,12 @@
 "place": "Schaffhausen",
 "plz": ""
 },
+"8212 neuhausen am rheinfall": {
+"lat": 47.6786,
+"lon": 8.59837,
+"place": "Neuhausen am Rheinfall",
+"plz": ""
+},
 "8222 beringen": {
 "lat": 47.69952,
 "lon": 8.58338,
@@ -951,6 +1025,12 @@
 "lat": 47.64059,
 "lon": 9.17558,
 "place": "Kreuzlingen",
+"plz": ""
+},
+"8302 kloten": {
+"lat": 47.45875,
+"lon": 8.58209,
+"place": "Kloten",
 "plz": ""
 },
 "8304 wallisellen": {
@@ -1002,6 +1082,12 @@
 "plz": ""
 },
 "8404 winterthur": {
+"lat": 47.49905,
+"lon": 8.72023,
+"place": "Winterthur",
+"plz": ""
+},
+"8405 winterthur": {
 "lat": 47.49905,
 "lon": 8.72023,
 "place": "Winterthur",
@@ -1068,6 +1154,12 @@
 "place": "Lachen",
 "plz": ""
 },
+"8887 mels": {
+"lat": 47.00428,
+"lon": 9.31739,
+"place": "Mels",
+"plz": ""
+},
 "8902 urdorf": {
 "lat": 47.38089,
 "lon": 8.42744,
@@ -1100,10 +1192,22 @@
 "place": "St. Gallen",
 "plz": ""
 },
+"9016 st. gallen": {
+"lat": 47.42358,
+"lon": 9.38851,
+"place": "St. Gallen",
+"plz": ""
+},
 "9100 herisau": {
 "lat": 47.3804,
 "lon": 9.272,
 "place": "Herisau",
+"plz": ""
+},
+"9320 arbon": {
+"lat": 47.51548,
+"lon": 9.4254,
+"place": "Arbon",
 "plz": ""
 },
 "9323 steinach": {
@@ -1112,10 +1216,34 @@
 "place": "Steinach",
 "plz": ""
 },
+"9443 widnau": {
+"lat": 47.40329,
+"lon": 9.6377,
+"place": "Widnau",
+"plz": ""
+},
 "9469 sennwald": {
 "lat": 47.24121,
 "lon": 9.46279,
 "place": "Sennwald",
+"plz": ""
+},
+"9470 buchs": {
+"lat": 47.45868,
+"lon": 8.44065,
+"place": "Buchs",
+"plz": ""
+},
+"9496 balzers": {
+"lat": 47.06702,
+"lon": 9.50785,
+"place": "Balzers ()",
+"plz": ""
+},
+"9500 wil": {
+"lat": 47.61008,
+"lon": 8.50158,
+"place": "Wil",
 "plz": ""
 },
 "9524 zuzwil": {
@@ -1295,6 +1423,7 @@
 "plz": ""
 },
 "barcelona barcelona spain": null,
+"barcelona catalonia": null,
 "barcelona spain": null,
 "basel": {
 "lat": 47.55455,
@@ -1691,6 +1820,57 @@
 "place": "Chêne-Bourg",
 "plz": ""
 },
+"clinic amsterdam schiphol": null,
+"clinic bern": {
+"lat": 46.95456,
+"lon": 7.42068,
+"place": "Bern",
+"plz": ""
+},
+"clinic breda": {
+"lat": 47.00727,
+"lon": 7.21738,
+"place": "Kallnach",
+"plz": ""
+},
+"clinic brussels": {
+"lat": 47.00727,
+"lon": 7.21738,
+"place": "Kallnach",
+"plz": ""
+},
+"clinic den bosch": null,
+"clinic dã¼sseldorf": null,
+"clinic eindhoven": {
+"lat": 47.00727,
+"lon": 7.21738,
+"place": "Kallnach",
+"plz": ""
+},
+"clinic groningen": {
+"lat": 47.27938,
+"lon": 8.76205,
+"place": "Grüningen",
+"plz": ""
+},
+"clinic kortrijk": {
+"lat": 47.00727,
+"lon": 7.21738,
+"place": "Kallnach",
+"plz": ""
+},
+"clinic mã¼nster": {
+"lat": 46.28719,
+"lon": 9.15134,
+"place": "Santa Maria in Calanca",
+"plz": ""
+},
+"clinic tilburg": {
+"lat": 47.00727,
+"lon": 7.21738,
+"place": "Kallnach",
+"plz": ""
+},
 "college park": {
 "lat": 47.56046,
 "lon": 8.59357,
@@ -2023,6 +2203,8 @@
 "place": "Heimberg",
 "plz": ""
 },
+"headquarters (capelle aan den ijssel)": null,
+"headquarters capelle aan den ijssel": null,
 "helsinki": {
 "lat": 47.14388,
 "lon": 7.64619,
@@ -2892,6 +3074,7 @@
 "remote copenhagen denmark": null,
 "remote germany": null,
 "remote germany berlin": null,
+"remote job": null,
 "remote poland": null,
 "remote spain": null,
 "remote stockholm sweden": null,
@@ -3021,6 +3204,7 @@
 "san francisco ca seattle wa": null,
 "san francisco ca seattle wa new york city ny washington dc": null,
 "san francisco ca washington dc": null,
+"san francisco california": null,
 "san francisco california united states": null,
 "san francisco united states": null,
 "san ramon": {
@@ -3226,6 +3410,7 @@
 "place": "Sutz-Lattrigen",
 "plz": ""
 },
+"switzerland (anywhere)": null,
 "switzerland - aargau": null,
 "switzerland - basel-land": null,
 "switzerland - bern": {
