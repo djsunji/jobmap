@@ -278,6 +278,8 @@
 "plz": "1785"
 },
 "1785 merchtem": null,
+"17th floor": null,
+"17th floor 5 aldermanbury square london ec2v 7hr": null,
 "1800 vevey": {
 "lat": 46.4938,
 "lon": 6.87153,
@@ -862,6 +864,12 @@
 "lat": 46.01788,
 "lon": 8.91561,
 "place": "Bioggio",
+"plz": ""
+},
+"6963 lugano": {
+"lat": 46.02943,
+"lon": 8.98888,
+"place": "Lugano",
 "plz": ""
 },
 "7000 chur": {
@@ -1972,6 +1980,7 @@
 "denver": null,
 "denver colorado united states": null,
 "detroit": null,
+"detroit united states": null,
 "diessenhofen": {
 "lat": 47.67936,
 "lon": 8.72605,
@@ -2331,6 +2340,7 @@
 "island berlin alexa": null,
 "island berlin gropius passage": null,
 "island berlin schã¶nhauser allee": null,
+"island berlin wilma shoppen": null,
 "island braunschweig schlossarkaden": null,
 "island bremen weserpark": null,
 "island darmstadt luisencenter": null,
@@ -2525,6 +2535,12 @@
 "plz": ""
 },
 "lausanne vaud": {
+"lat": 46.5263,
+"lon": 6.68654,
+"place": "Belmont-sur-Lausanne",
+"plz": ""
+},
+"lausanne vaud zürich": {
 "lat": 46.5263,
 "lon": 6.68654,
 "place": "Belmont-sur-Lausanne",
@@ -2998,6 +3014,12 @@
 "place": "Berg",
 "plz": ""
 },
+"pratteln": {
+"lat": 47.51603,
+"lon": 7.69371,
+"place": "Pratteln",
+"plz": ""
+},
 "pruntrut": {
 "lat": 47.42101,
 "lon": 7.0684,
@@ -3102,6 +3124,8 @@
 "remote-friendly travel required united states san francisco ca": null,
 "remote-friendly travel-required san francisco ca seattle wa new york city ny": null,
 "remote-friendly united states": null,
+"remote-germany": null,
+"remote-germany remote": null,
 "renens": {
 "lat": 46.53516,
 "lon": 6.58858,
@@ -3425,6 +3449,12 @@
 "place": "Fribourg",
 "plz": ""
 },
+"switzerland - olten": {
+"lat": 47.33999,
+"lon": 7.89352,
+"place": "Olten",
+"plz": ""
+},
 "switzerland - solothurn": {
 "lat": 47.20806,
 "lon": 7.5298,
@@ -3456,6 +3486,13 @@
 "plz": ""
 },
 "sylt teilen jetzt bewerben quality in every moment starts wi": null,
+"são paulo": {
+"lat": 47.50904,
+"lon": 7.52285,
+"place": "Biel-Benken",
+"plz": ""
+},
+"são paulo brazil": null,
 "take-away bahnhof chur": null,
 "take-away bahnhof enge": null,
 "take-away bahnhof oerlikon": null,
@@ -3558,6 +3595,7 @@
 "plz": ""
 },
 "toronto on canada": null,
+"toronto ontario canada": null,
 "turkey": null,
 "uk": {
 "lat": 46.31306,
@@ -3620,6 +3658,12 @@
 },
 "us - new york": null,
 "us - orlando": {
+"lat": 47.24545,
+"lon": 8.53346,
+"place": "Hausen am Albis",
+"plz": ""
+},
+"us - remote": {
 "lat": 47.24545,
 "lon": 8.53346,
 "place": "Hausen am Albis",
