@@ -400,6 +400,12 @@
 "place": "Zollikofen",
 "plz": ""
 },
+"3073 muri bei bern": {
+"lat": 46.93343,
+"lon": 7.49969,
+"place": "Muri bei Bern",
+"plz": ""
+},
 "3097": {
 "lat": 46.93087,
 "lon": 7.421,
@@ -526,6 +532,12 @@
 "lat": 47.50056,
 "lon": 7.59753,
 "place": "Reinach",
+"plz": ""
+},
+"4202 duggingen": {
+"lat": 47.45182,
+"lon": 7.60904,
+"place": "Duggingen",
 "plz": ""
 },
 "4222 zwingen": {
@@ -897,6 +909,12 @@
 "plz": "7270"
 },
 "7270 davos platz": null,
+"7302 landquart": {
+"lat": 46.95569,
+"lon": 9.57795,
+"place": "Landquart",
+"plz": ""
+},
 "7323 vilters-wangs": {
 "lat": 47.00629,
 "lon": 9.41729,
@@ -997,6 +1015,12 @@
 "lat": 47.43982,
 "lon": 8.47514,
 "place": "Regensdorf",
+"plz": ""
+},
+"8112  otelfingen": {
+"lat": 47.46577,
+"lon": 8.38498,
+"place": "Otelfingen",
 "plz": ""
 },
 "8152 opfikon": {
@@ -1242,6 +1266,13 @@
 "place": "Widnau",
 "plz": ""
 },
+"9451": {
+"lat": 47.36272,
+"lon": 9.60407,
+"place": "Kriessern",
+"plz": "9451"
+},
+"9451 kriessern": null,
 "9469 sennwald": {
 "lat": 47.24121,
 "lon": 9.46279,
@@ -1322,6 +1353,7 @@
 "plz": ""
 },
 "albuquerque new mexico united states": null,
+"aldermaston": null,
 "alicante": {
 "lat": 47.56221,
 "lon": 8.82739,
@@ -1329,6 +1361,14 @@
 "plz": ""
 },
 "alicante alicante spain barcelona barcelona spain bilbao bizkaia spain madrid spain málaga málaga spain palma depot santa cruz de tenerife santa cruz de tenerife spain sevilla spain valencia spain": null,
+"aliso viejo": {
+"lat": 46.34498,
+"lon": 7.87769,
+"place": "Viège",
+"plz": ""
+},
+"aliso viejo ca": null,
+"aliso viejo ca cordoba argentina": null,
 "allschwil": {
 "lat": 47.54564,
 "lon": 7.53683,
@@ -1550,6 +1590,12 @@
 "plz": ""
 },
 "belgium - brussels": null,
+"bengaluru india": {
+"lat": 47.00225,
+"lon": 7.10794,
+"place": "Anet",
+"plz": ""
+},
 "berlin": {
 "lat": 47.66504,
 "lon": 9.02954,
@@ -1687,6 +1733,8 @@
 },
 "brisbane": null,
 "brisbane queensland australia": null,
+"bristol": null,
+"bristol derby london manchester motherwell warwick york": null,
 "brookshire": {
 "lat": 46.46226,
 "lon": 6.47472,
@@ -1738,6 +1786,12 @@
 "lat": 47.53011,
 "lon": 8.54125,
 "place": "Bülach",
+"plz": ""
+},
+"bussigny": {
+"lat": 46.55147,
+"lon": 6.55368,
+"place": "Bussigny",
 "plz": ""
 },
 "bäretswil": {
@@ -1965,6 +2019,13 @@
 "plz": ""
 },
 "copenhagen denmark": null,
+"cordoba": {
+"lat": 47.23719,
+"lon": 7.36304,
+"place": "Court",
+"plz": ""
+},
+"cordoba argentina buenos aires argentina": null,
 "cornavin": {
 "lat": 47.03254,
 "lon": 7.01858,
@@ -2012,6 +2073,7 @@
 "dallas texas united states": null,
 "dallas tx": null,
 "dallas united states": null,
+"dalry": null,
 "davos": {
 "lat": 46.76395,
 "lon": 9.84906,
@@ -2034,6 +2096,13 @@
 "denmark - copenhagen": null,
 "denver": null,
 "denver colorado united states": null,
+"derby": {
+"lat": 46.94796,
+"lon": 7.88331,
+"place": "Trub",
+"plz": ""
+},
+"derby london manchester motherwell york": null,
 "detroit": null,
 "detroit united states": null,
 "diessenhofen": {
@@ -2076,6 +2145,12 @@
 "lat": 47.11375,
 "lon": 7.1245,
 "place": "Plateau de Diesse",
+"plz": ""
+},
+"eastern usa": {
+"lat": 47.71886,
+"lon": 8.64022,
+"place": "Sciaffusa",
 "plz": ""
 },
 "eine verantwortungsvolle und spannende aufgabe in einem sich": null,
@@ -2168,6 +2243,12 @@
 "place": "Frick",
 "plz": ""
 },
+"fully": {
+"lat": 46.16114,
+"lon": 7.12274,
+"place": "Fully",
+"plz": ""
+},
 "ganze schweiz": {
 "lat": 46.89846,
 "lon": 7.39894,
@@ -2230,6 +2311,7 @@
 "place": "Gontenschwil",
 "plz": ""
 },
+"greater boston area": null,
 "greece": {
 "lat": 47.00198,
 "lon": 8.52607,
@@ -2674,6 +2756,12 @@
 },
 "london uk remote-friendly travel-required san francisco ca seattle wa new york city ny": null,
 "london united kingdom": null,
+"london warwick": {
+"lat": 46.84645,
+"lon": 7.68538,
+"place": "Linden",
+"plz": ""
+},
 "los alamos": {
 "lat": 47.38959,
 "lon": 7.93143,
@@ -2755,6 +2843,8 @@
 "plz": ""
 },
 "malaysia - kuala lumpur": null,
+"manchester": null,
+"manchester motherwell york": null,
 "manila": null,
 "manila manila philippines": null,
 "martigny": {
@@ -2770,6 +2860,12 @@
 "plz": ""
 },
 "massachusetts - boston": null,
+"matran": {
+"lat": 46.78464,
+"lon": 7.09296,
+"place": "Matran",
+"plz": ""
+},
 "mbc lab": null,
 "mexico": null,
 "mexico city": {
@@ -2862,6 +2958,12 @@
 "plz": ""
 },
 "morrisville north carolina united states": null,
+"motherwell": {
+"lat": 46.82551,
+"lon": 6.57607,
+"place": "Vugelles-La Mothe",
+"plz": ""
+},
 "mumbai india": {
 "lat": 47.00225,
 "lon": 7.10794,
@@ -2965,6 +3067,8 @@
 "place": "Nuglar-St. Pantaleon",
 "plz": ""
 },
+"nuremberg": null,
+"nuremberg germany": null,
 "nyon": {
 "lat": 46.38345,
 "lon": 6.23263,
@@ -3185,9 +3289,14 @@
 },
 "remote": null,
 "remote (amsterdam": null,
+"remote (australia)": null,
 "remote (belgium)": null,
 "remote (copenhagen": null,
+"remote (israel)": null,
+"remote (netherlands)": null,
+"remote (pakistan)": null,
 "remote (poland)": null,
+"remote (romania)": null,
 "remote (spain)": null,
 "remote (stockholm": null,
 "remote (united states)": null,
@@ -3203,7 +3312,14 @@
 "plz": ""
 },
 "remote amsterdam netherlands": null,
+"remote australia": null,
 "remote belgium": null,
+"remote brazil": {
+"lat": 47.01603,
+"lon": 7.53086,
+"place": "Bäriswil",
+"plz": ""
+},
 "remote canada": {
 "lat": 46.51799,
 "lon": 8.70346,
@@ -3213,10 +3329,39 @@
 "remote copenhagen denmark": null,
 "remote germany": null,
 "remote germany berlin": null,
+"remote ghana": {
+"lat": 46.84668,
+"lon": 7.18502,
+"place": "Guiin",
+"plz": ""
+},
+"remote india": {
+"lat": 47.00225,
+"lon": 7.10794,
+"place": "Anet",
+"plz": ""
+},
+"remote israel": null,
 "remote job": null,
+"remote netherlands": null,
+"remote pakistan": null,
+"remote peru": {
+"lat": 47.19372,
+"lon": 7.23858,
+"place": "Péry-La Heutte",
+"plz": ""
+},
 "remote poland": null,
+"remote romania": null,
+"remote san francisco new york city": null,
 "remote spain": null,
 "remote stockholm sweden": null,
+"remote sweden": {
+"lat": 47.66553,
+"lon": 8.85758,
+"place": "Stein am Rhein",
+"plz": ""
+},
 "remote united states": null,
 "remote us": {
 "lat": 47.24545,
@@ -3357,7 +3502,15 @@
 "san francisco california": null,
 "san francisco california united states": null,
 "san francisco california united states santa clara california united states": null,
+"san francisco new york or remote": null,
+"san francisco or new york": null,
 "san francisco united states": null,
+"san jose ca": {
+"lat": 45.89005,
+"lon": 9.02535,
+"place": "Castel San Pietro",
+"plz": ""
+},
 "san ramon": {
 "lat": 47.42358,
 "lon": 9.38851,
@@ -3416,6 +3569,12 @@
 "plz": ""
 },
 "schlieren": {
+"lat": 47.3946,
+"lon": 8.44554,
+"place": "Schlieren",
+"plz": ""
+},
+"schlieren zurich": {
 "lat": 47.3946,
 "lon": 8.44554,
 "place": "Schlieren",
@@ -3729,6 +3888,7 @@
 "place": "Quinto",
 "plz": ""
 },
+"toronto canada aliso viejo ca detroit michigan cordoba argentina": null,
 "toronto on canada": null,
 "toronto ontario canada": null,
 "toulouse": {
@@ -3898,6 +4058,12 @@
 "place": "Eriz",
 "plz": ""
 },
+"warwick": {
+"lat": 47.14191,
+"lon": 7.3757,
+"place": "Büren an der Aare",
+"plz": ""
+},
 "washington": {
 "lat": 47.3804,
 "lon": 8.02389,
@@ -3910,6 +4076,7 @@
 "place": "Grandcour",
 "plz": ""
 },
+"washington dc maryland": null,
 "washington dc united states": null,
 "washington district of columbia united states": null,
 "washington united states": null,
