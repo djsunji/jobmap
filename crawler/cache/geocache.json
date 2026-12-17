@@ -474,6 +474,12 @@
 "place": "Wimmis",
 "plz": ""
 },
+"3812 wilderswil": {
+"lat": 46.64359,
+"lon": 7.86767,
+"place": "Wilderswil",
+"plz": ""
+},
 "3920 zermatt": {
 "lat": 45.99043,
 "lon": 7.74208,
@@ -963,6 +969,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"8006 zurich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zurich",
+"plz": ""
+},
 "8006 zürich": {
 "lat": 47.37721,
 "lon": 8.52731,
@@ -1431,6 +1443,7 @@
 "austin tx boston ma chicago il san francisco ca seattle wa new york city ny washington dc": null,
 "austin tx chicago il san francisco ca seattle wa new york city ny washington dc": null,
 "austin tx remote-friendly united states boston ma chicago il san francisco ca seattle wa new york city ny washington dc": null,
+"austin tx san francisco ca": null,
 "austin united states": null,
 "australia": {
 "lat": 47.35183,
@@ -1814,6 +1827,12 @@
 "california - san francisco": null,
 "california united states": null,
 "cambridge": null,
+"cambridge ma": {
+"lat": 46.89062,
+"lon": 7.91766,
+"place": "Escholzmatt-Marbach",
+"plz": ""
+},
 "cambridge us massachusetts": null,
 "canada": {
 "lat": 46.51799,
@@ -1874,6 +1893,12 @@
 "plz": ""
 },
 "ch-8856 tuggen": null,
+"ch-bronschhofen": {
+"lat": 46.76961,
+"lon": 8.0548,
+"place": "Schwanden bei Brienz",
+"plz": ""
+},
 "chiasso": {
 "lat": 45.82906,
 "lon": 9.01452,
@@ -1982,6 +2007,7 @@
 "place": "Santa Maria in Calanca",
 "plz": ""
 },
+"clinic rotterdam binnenrotte": null,
 "clinic tilburg": {
 "lat": 47.00727,
 "lon": 7.21738,
@@ -2084,6 +2110,30 @@
 "lat": 47.66504,
 "lon": 9.02954,
 "place": "Berlingen",
+"plz": ""
+},
+"de-berlin": {
+"lat": 47.11375,
+"lon": 7.1245,
+"place": "Plateau de Diesse",
+"plz": ""
+},
+"de-konstanz": {
+"lat": 47.56221,
+"lon": 8.82739,
+"place": "Ellikon an der Thur",
+"plz": ""
+},
+"de-mã¼nchen": {
+"lat": 46.99752,
+"lon": 6.73092,
+"place": "Les Ponts-de-Martel",
+"plz": ""
+},
+"de-remote-nrw": {
+"lat": 47.14191,
+"lon": 7.3757,
+"place": "Büren an der Aare",
 "plz": ""
 },
 "delsberg": {
@@ -2504,6 +2554,7 @@
 "island stuttgart milaneo": null,
 "island uber arena berlin": null,
 "israel": null,
+"israel - kiryat ono": null,
 "italy": {
 "lat": 47.2746,
 "lon": 8.71821,
@@ -2526,6 +2577,12 @@
 "plz": ""
 },
 "jona st. gallen wettingen aargau": null,
+"jp-tokio": {
+"lat": 47.51548,
+"lon": 9.4254,
+"place": "Arbon",
+"plz": ""
+},
 "jung oerlikon": null,
 "jurasüdfuss": null,
 "jurasüdfuss solothurn": {
@@ -2978,6 +3035,7 @@
 "place": "Santa Maria in Calanca",
 "plz": ""
 },
+"mã¼nchen - neubiberg": null,
 "mã¼nchen obersendling kistlerhofstraãe": null,
 "mã¼nchen obersendling plinganserstraãe": null,
 "mönchaltorf": {
@@ -2995,6 +3053,7 @@
 "münchen bavaria germany": null,
 "münchen teilen jetzt bewerben quality in every moment starts": null,
 "netherlands": null,
+"netherlands united kingdom": null,
 "neuchâtel": {
 "lat": 47.02097,
 "lon": 6.94808,
@@ -3007,6 +3066,13 @@
 "place": "Neuenburg",
 "plz": ""
 },
+"new castle": {
+"lat": 46.87417,
+"lon": 7.27855,
+"place": "Wünnewil-Flamatt",
+"plz": ""
+},
+"new castle delaware united states": null,
 "new jersey": {
 "lat": 46.87417,
 "lon": 7.27855,
@@ -3403,11 +3469,18 @@
 "renton washington united states": null,
 "reston": null,
 "reston united states": null,
+"reston virginia united states": null,
 "reston virginia united states washington district of columbia united states": null,
 "riehen": {
 "lat": 47.58075,
 "lon": 7.65354,
 "place": "Riehen",
+"plz": ""
+},
+"roelofarendsveen": {
+"lat": 46.48088,
+"lon": 6.30395,
+"place": "Essertines-sur-Rolle",
 "plz": ""
 },
 "romandie": {
@@ -3986,6 +4059,18 @@
 },
 "us darlington pa warehouse": null,
 "us, darlington, pa (warehouse)": null,
+"us-remote-california": {
+"lat": 46.74817,
+"lon": 6.53831,
+"place": "Valeyres-sous-Rances",
+"plz": ""
+},
+"us-westford-massachusetts": {
+"lat": 47.57586,
+"lon": 8.93779,
+"place": "Felben-Wellhausen",
+"plz": ""
+},
 "usa": {
 "lat": 47.71886,
 "lon": 8.64022,
@@ -4007,6 +4092,12 @@
 "lat": 47.35183,
 "lon": 8.72271,
 "place": "Uster",
+"plz": ""
+},
+"villars-sur-glâne fribourg": {
+"lat": 46.79625,
+"lon": 7.12305,
+"place": "Villars-sur-Glâne",
 "plz": ""
 },
 "visp": {
