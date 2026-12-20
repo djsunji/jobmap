@@ -424,6 +424,12 @@
 "place": "Zollikofen",
 "plz": ""
 },
+"3063 ittigen": {
+"lat": 46.98312,
+"lon": 7.47441,
+"place": "Ittigen",
+"plz": ""
+},
 "3073 muri bei bern": {
 "lat": 46.93343,
 "lon": 7.49969,
@@ -1448,6 +1454,8 @@
 "amsterdam netherlands": null,
 "amsterdam netherlands chicago united states hong kong hong kong london united kingdom new york united states sydney australia": null,
 "amsterdam netherlands remote": null,
+"amsterdam the netherlands": null,
+"amsterdam the netherlands eindhoven the netherlands sittard the netherlands": null,
 "amsterdam, netherlands (remote)": null,
 "anchorage": null,
 "anchorage alaska united states": null,
@@ -1577,7 +1585,12 @@
 "place": "Anet",
 "plz": ""
 },
+"bangalore india chennai india coimbatore india gurgaon india hyderabad india kolkata india mumbai india pune india": null,
+"bangalore india chennai india coimbatore india gurgaon india hyderabad india mumbai india pune india": null,
 "bangalore india delhi india": null,
+"bangalore india gurgaon india hyderabad india mumbai india": null,
+"bangkok": null,
+"bangkok thailand": null,
 "barcelona": {
 "lat": 47.01603,
 "lon": 7.53086,
@@ -1587,6 +1600,14 @@
 "barcelona barcelona spain": null,
 "barcelona catalonia": null,
 "barcelona spain": null,
+"barranquilla": {
+"lat": 47.42608,
+"lon": 9.61048,
+"place": "Berneck",
+"plz": ""
+},
+"barranquilla colombia bogota colombia cali colombia medellin colombia mexico city mexico": null,
+"barranquilla colombia bogota colombia medellin colombia mexico city mexico": null,
 "basel": {
 "lat": 47.55455,
 "lon": 7.59027,
@@ -1704,6 +1725,12 @@
 "place": "Berlingen",
 "plz": ""
 },
+"berlin germany": {
+"lat": 47.66504,
+"lon": 9.02954,
+"place": "Berlingen",
+"plz": ""
+},
 "berlin hauptbahnhof teilen jetzt bewerben quality in every m": null,
 "berlin schlossstrasse teilen jetzt bewerben quality in every": null,
 "berlin tegel": {
@@ -1771,6 +1798,19 @@
 "place": "Birsfelden",
 "plz": ""
 },
+"bogota": {
+"lat": 46.82243,
+"lon": 7.15371,
+"place": "Granges-Paccot",
+"plz": ""
+},
+"bogota colombia": {
+"lat": 46.82243,
+"lon": 7.15371,
+"place": "Granges-Paccot",
+"plz": ""
+},
+"bogota colombia mexico city mexico": null,
 "boston": null,
 "boston chicago dallas detroit new york": null,
 "boston ma": {
@@ -1882,12 +1922,16 @@
 "brussels-capital belgium": null,
 "bucharest": null,
 "bucharest romania": null,
+"budapest": null,
+"budapest hungary": null,
 "buenos aires": {
 "lat": 46.7681,
 "lon": 6.63288,
 "place": "Yverdon-les-Bains",
 "plz": ""
 },
+"buenos aires argentina": null,
+"buenos aires argentina santiago de chile chile": null,
 "buffalo": {
 "lat": 46.67967,
 "lon": 6.56812,
@@ -1919,6 +1963,12 @@
 "place": "Bülach",
 "plz": ""
 },
+"cairo egypt": {
+"lat": 46.83236,
+"lon": 9.51654,
+"place": "Coire",
+"plz": ""
+},
 "calgary": null,
 "calgary alberta canada": null,
 "california": null,
@@ -1935,6 +1985,13 @@
 "plz": ""
 },
 "cambridge us massachusetts": null,
+"campinas": {
+"lat": 45.97296,
+"lon": 8.96955,
+"place": "Campione d'Italia ()",
+"plz": ""
+},
+"campinas são paulo brazil": null,
 "canada": {
 "lat": 46.51799,
 "lon": 8.70346,
@@ -2027,6 +2084,8 @@
 "chicago il united states": null,
 "chicago illinois united states": null,
 "chicago united states": null,
+"chicago united states los angeles united states new york united states": null,
+"chicago united states new york united states": null,
 "chile": {
 "lat": 46.24604,
 "lon": 7.53379,
@@ -2137,12 +2196,25 @@
 },
 "college park maryland united states": null,
 "college park maryland united states remote us": null,
+"cologne germany": {
+"lat": 46.79625,
+"lon": 7.12305,
+"place": "Villars-sur-Glâne",
+"plz": ""
+},
 "colombia": {
 "lat": 46.2869,
 "lon": 6.92468,
 "place": "Collombey-Muraz",
 "plz": ""
 },
+"colombo": {
+"lat": 46.2869,
+"lon": 6.92468,
+"place": "Collombey-Muraz",
+"plz": ""
+},
+"colombo sri lanka": null,
 "colorado": null,
 "colorado united states": null,
 "colorado-remote": null,
@@ -2173,6 +2245,13 @@
 "place": "Cornaux",
 "plz": ""
 },
+"costa mesa": {
+"lat": 46.29822,
+"lon": 6.17855,
+"place": "Mies",
+"plz": ""
+},
+"costa mesa united states los angeles united states san francisco united states": null,
 "costa rica": null,
 "croatia": {
 "lat": 47.23719,
@@ -2288,6 +2367,10 @@
 },
 "district of columbia": null,
 "district of columbia maryland massachusetts new york virginia": null,
+"doha": null,
+"doha qatar": null,
+"dominican republic": null,
+"dominican republic dominican republic": null,
 "downers grove": null,
 "downers grove illinois united states": null,
 "dubai": null,
@@ -2305,6 +2388,7 @@
 "place": "Alpnach",
 "plz": ""
 },
+"dublin ireland": null,
 "dulliken": {
 "lat": 47.34532,
 "lon": 7.94837,
@@ -2318,6 +2402,16 @@
 "plz": ""
 },
 "durban south africa": null,
+"dusseldorf": {
+"lat": 47.03843,
+"lon": 7.4531,
+"place": "Deisswil bei Münchenbuchsee",
+"plz": ""
+},
+"dusseldorf germany": null,
+"dusseldorf germany frankfurt germany": null,
+"dusseldorf germany frankfurt germany munich germany": null,
+"dusseldorf germany munich germany": null,
 "dã¼bendorf mzh": {
 "lat": 46.26454,
 "lon": 8.67395,
@@ -2342,6 +2436,15 @@
 "place": "Sciaffusa",
 "plz": ""
 },
+"edinburgh": null,
+"edinburgh united kingdom": null,
+"eindhoven": {
+"lat": 47.00225,
+"lon": 7.10794,
+"place": "Anet",
+"plz": ""
+},
+"eindhoven the netherlands": null,
 "eine verantwortungsvolle und spannende aufgabe in einem sich": null,
 "emea": {
 "lat": 47.27496,
@@ -2514,6 +2617,12 @@
 "place": "Gontenschwil",
 "plz": ""
 },
+"gothenburg sweden": {
+"lat": 47.66553,
+"lon": 8.85758,
+"place": "Stein am Rhein",
+"plz": ""
+},
 "greater boston area": null,
 "greece": {
 "lat": 47.00198,
@@ -2541,6 +2650,12 @@
 "plz": ""
 },
 "gss suhr inkl. asp gesundheit": null,
+"gurgaon india": {
+"lat": 47.00225,
+"lon": 7.10794,
+"place": "Anet",
+"plz": ""
+},
 "gurugram": null,
 "gurugram india": {
 "lat": 47.00225,
@@ -2582,6 +2697,8 @@
 "place": "Hellsau",
 "plz": ""
 },
+"ho chi minh city": null,
+"ho chi minh city vietnam": null,
 "hobart": null,
 "homeoffice": null,
 "hong kong": {
@@ -2597,6 +2714,12 @@
 "place": "Horgen",
 "plz": ""
 },
+"horw lucerne": {
+"lat": 47.01303,
+"lon": 8.32617,
+"place": "Horw",
+"plz": ""
+},
 "houston": null,
 "houston texas united states": null,
 "hungary": null,
@@ -2607,6 +2730,12 @@
 "hybrid san francisco ca & palo alto ca san francisco - 1800 owens": null,
 "hybrid working (zurich region & commutable areas)": null,
 "hybrid working zurich region & commutable areas": null,
+"hyderabad india": {
+"lat": 47.00225,
+"lon": 7.10794,
+"place": "Anet",
+"plz": ""
+},
 "ictc": null,
 "illinois": {
 "lat": 47.43143,
@@ -2702,6 +2831,9 @@
 "plz": ""
 },
 "ireland - dublin": null,
+"islamabad": null,
+"islamabad pakistan": null,
+"islamabad pakistan karachi pakistan": null,
 "island berlin alexa": null,
 "island berlin gropius passage": null,
 "island berlin schã¶nhauser allee": null,
@@ -2891,6 +3023,8 @@
 },
 "kingsport": null,
 "kingsport tennessee united states": null,
+"krakow": null,
+"krakow poland poznan poland warsaw poland wroclaw poland": null,
 "kriens": {
 "lat": 47.01633,
 "lon": 8.25973,
@@ -2984,6 +3118,7 @@
 "plz": ""
 },
 "leeds united kingdom": null,
+"leeds united kingdom london united kingdom": null,
 "leipzig": null,
 "lenzburg": {
 "lat": 47.38542,
@@ -3002,6 +3137,12 @@
 "lat": 47.48346,
 "lon": 7.72502,
 "place": "Liestal",
+"plz": ""
+},
+"lima peru": {
+"lat": 46.01551,
+"lon": 8.83211,
+"place": "Lema",
 "plz": ""
 },
 "lisboa": null,
@@ -3045,6 +3186,7 @@
 "los angeles ca": null,
 "los angeles california united states": null,
 "los angeles united states": null,
+"los angeles united states new york united states": null,
 "louisiana": {
 "lat": 47.0823,
 "lon": 7.31827,
@@ -3212,6 +3354,12 @@
 "place": "Monthey",
 "plz": ""
 },
+"montreal canada": {
+"lat": 46.51799,
+"lon": 8.70346,
+"place": "Quinto",
+"plz": ""
+},
 "montreux": {
 "lat": 46.44832,
 "lon": 6.93596,
@@ -3340,6 +3488,7 @@
 "plz": ""
 },
 "new york united states": null,
+"new york united states san francisco united states": null,
 "new york us new york": null,
 "new zealand": {
 "lat": 46.87417,
@@ -3411,6 +3560,12 @@
 "lat": 47.33999,
 "lon": 7.89352,
 "place": "Olten",
+"plz": ""
+},
+"ontario canada": {
+"lat": 46.58228,
+"lon": 9.43708,
+"place": "Andeer",
 "plz": ""
 },
 "opfikon": {
@@ -3775,6 +3930,7 @@
 "plz": ""
 },
 "riyadh saudi arabia": null,
+"riyadh saudia arabia": null,
 "roelofarendsveen": {
 "lat": 46.48088,
 "lon": 6.30395,
@@ -3948,6 +4104,13 @@
 "plz": ""
 },
 "santa clara california united states": null,
+"sao paulo": {
+"lat": 47.50904,
+"lon": 7.52285,
+"place": "Biel-Benken",
+"plz": ""
+},
+"sao paulo brazil": null,
 "saudi arabia": {
 "lat": 46.93037,
 "lon": 7.56969,
@@ -4019,6 +4182,12 @@
 "seoul seoul south korea": null,
 "seoul south korea": null,
 "shanghai": {
+"lat": 47.26746,
+"lon": 8.27048,
+"place": "Schongau",
+"plz": ""
+},
+"shanghai china": {
 "lat": 47.26746,
 "lon": 8.27048,
 "place": "Schongau",
@@ -4267,6 +4436,12 @@
 "lat": 47.41211,
 "lon": 8.4631,
 "place": "Oberengstringen",
+"plz": ""
+},
+"to be updated": {
+"lat": 46.49481,
+"lon": 8.49278,
+"place": "Bedretto",
 "plz": ""
 },
 "tokyo": {
