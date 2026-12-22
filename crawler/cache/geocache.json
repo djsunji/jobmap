@@ -134,6 +134,12 @@
 "place": "Belmont-sur-Lausanne",
 "plz": ""
 },
+"1007 lausanne": {
+"lat": 46.5263,
+"lon": 6.68654,
+"place": "Belmont-sur-Lausanne",
+"plz": ""
+},
 "1010 lausanne": {
 "lat": 46.5263,
 "lon": 6.68654,
@@ -195,6 +201,12 @@
 "plz": "1213"
 },
 "1213 petit-lancy": null,
+"1215 meyrin": {
+"lat": 46.23215,
+"lon": 6.07614,
+"place": "Meyrin",
+"plz": ""
+},
 "1217 meyrin": {
 "lat": 46.23215,
 "lon": 6.07614,
@@ -502,6 +514,12 @@
 "lat": 46.66159,
 "lon": 7.6442,
 "place": "Wimmis",
+"plz": ""
+},
+"3800 unterseen": {
+"lat": 46.69525,
+"lon": 7.84114,
+"place": "Unterseen",
 "plz": ""
 },
 "3812 wilderswil": {
@@ -864,6 +882,12 @@
 "lat": 47.19865,
 "lon": 8.48484,
 "place": "Steinhausen",
+"plz": ""
+},
+"6330 cham": {
+"lat": 47.20073,
+"lon": 8.44717,
+"place": "Cham",
 "plz": ""
 },
 "6331 hünenberg": {
@@ -1514,6 +1538,7 @@
 },
 "austin tx boston ma chicago il new york city ny san francisco ca seattle wa washington dc": null,
 "austin tx boston ma chicago il san francisco ca seattle wa new york city ny washington dc": null,
+"austin tx chicago il new york city ny san francisco ca seattle wa": null,
 "austin tx chicago il san francisco ca seattle wa new york city ny washington dc": null,
 "austin tx remote-friendly united states boston ma chicago il san francisco ca seattle wa new york city ny washington dc": null,
 "austin tx san francisco ca": null,
@@ -1598,6 +1623,7 @@
 "plz": ""
 },
 "barcelona barcelona spain": null,
+"barcelona barcelona spain berlin berlin germany frankfurt am main hesse germany london england united kingdom madrid madrid spain prague czech republic roma rome italy": null,
 "barcelona catalonia": null,
 "barcelona spain": null,
 "barranquilla": {
@@ -1820,6 +1846,7 @@
 "plz": ""
 },
 "boston ma new york city ny remote-friendly travel required united states san francisco ca seattle wa washington dc": null,
+"boston ma new york city ny san francisco ca new york city ny seattle wa washington dc": null,
 "boston ma new york city ny san francisco ca seattle wa washington dc": null,
 "boston ma new york city ny washington dc": null,
 "boston ma remote-friendly travel-required san francisco ca seattle wa new york city ny washington dc": null,
@@ -2169,6 +2196,7 @@
 "place": "Grüningen",
 "plz": ""
 },
+"clinic juneco milan assago": null,
 "clinic kortrijk": {
 "lat": 47.00727,
 "lon": 7.21738,
@@ -2316,6 +2344,12 @@
 "place": "Plateau de Diesse",
 "plz": ""
 },
+"de-dresden": {
+"lat": 46.19186,
+"lon": 8.72368,
+"place": "Terre di Pedemonte",
+"plz": ""
+},
 "de-konstanz": {
 "lat": 47.56221,
 "lon": 8.82739,
@@ -2437,6 +2471,7 @@
 "plz": ""
 },
 "edinburgh": null,
+"edinburgh scotland united kingdom": null,
 "edinburgh united kingdom": null,
 "eindhoven": {
 "lat": 47.00225,
@@ -2491,6 +2526,7 @@
 "plz": ""
 },
 "florida north carolina south carolina texas": null,
+"florida united states": null,
 "flughafen zürich": {
 "lat": 47.37721,
 "lon": 8.52731,
@@ -2650,6 +2686,13 @@
 "plz": ""
 },
 "gss suhr inkl. asp gesundheit": null,
+"guadalajara": {
+"lat": 46.86447,
+"lon": 6.48928,
+"place": "La Côte-aux-Fées",
+"plz": ""
+},
+"guadalajara mexico": null,
 "gurgaon india": {
 "lat": 47.00225,
 "lon": 7.10794,
@@ -2689,6 +2732,7 @@
 "place": "Heimberg",
 "plz": ""
 },
+"hamburg hamburg germany": null,
 "headquarters (capelle aan den ijssel)": null,
 "headquarters capelle aan den ijssel": null,
 "helsinki": {
@@ -2697,6 +2741,7 @@
 "place": "Hellsau",
 "plz": ""
 },
+"helsinki finland": null,
 "ho chi minh city": null,
 "ho chi minh city vietnam": null,
 "hobart": null,
@@ -3055,6 +3100,12 @@
 "lat": 47.11421,
 "lon": 6.84379,
 "place": "La Chaux-de-Fonds",
+"plz": ""
+},
+"landquart": {
+"lat": 46.95569,
+"lon": 9.57795,
+"place": "Landquart",
 "plz": ""
 },
 "langenthal": {
@@ -3454,6 +3505,7 @@
 },
 "new jersey - princeton": null,
 "new jersey new york": null,
+"new jersey united states new york new york united states": null,
 "new mexico": {
 "lat": 46.87417,
 "lon": 7.27855,
@@ -3475,6 +3527,7 @@
 "new york city ny san francisco ca": null,
 "new york city ny san francisco ca new york city ny": null,
 "new york city ny san francisco ca new york city ny seattle wa": null,
+"new york city ny san francisco ca new york city ny seattle wa washington dc": null,
 "new york city ny san francisco ca seattle wa": null,
 "new york city ny san francisco ca seattle wa washington dc": null,
 "new york city ny san francisco ca washington dc": null,
@@ -3595,6 +3648,7 @@
 "oxford england united kingdom": null,
 "palo alto - 3160 porter": null,
 "palo alto - 3160 porter san francisco - 1800 owens": null,
+"palo alto hq": null,
 "panama city": {
 "lat": 47.15261,
 "lon": 6.99112,
@@ -4111,6 +4165,12 @@
 "plz": ""
 },
 "sao paulo brazil": null,
+"sarnen": {
+"lat": 46.89375,
+"lon": 8.18678,
+"place": "Sarnen",
+"plz": ""
+},
 "saudi arabia": {
 "lat": 46.93037,
 "lon": 7.56969,
@@ -4209,6 +4269,12 @@
 "singapore - singapore": null,
 "singapore central singapore": null,
 "singapore singapore": null,
+"sion": {
+"lat": 46.21694,
+"lon": 7.34285,
+"place": "Sion",
+"plz": ""
+},
 "sitten": {
 "lat": 46.21694,
 "lon": 7.34285,
@@ -4227,6 +4293,12 @@
 "lat": 46.11181,
 "lon": 6.96015,
 "place": "Salvan",
+"plz": ""
+},
+"solothurn, aargau": {
+"lat": 47.20806,
+"lon": 7.5298,
+"place": "Solothurn",
 "plz": ""
 },
 "south africa": null,
@@ -4432,6 +4504,7 @@
 "place": "Thun",
 "plz": ""
 },
+"thurgau": null,
 "thã¼ringen": {
 "lat": 47.41211,
 "lon": 8.4631,
@@ -4485,6 +4558,13 @@
 "plz": ""
 },
 "toulouse haute-garonne france": null,
+"tromsø": {
+"lat": 46.89397,
+"lon": 9.59712,
+"place": "Trimmis",
+"plz": ""
+},
+"tromsø troms norway": null,
 "turkey": null,
 "uk": {
 "lat": 46.31306,
@@ -4522,6 +4602,12 @@
 "united kingdom - cambridge": null,
 "united kingdom - london": null,
 "united states": null,
+"urdorf": {
+"lat": 47.38089,
+"lon": 8.42744,
+"place": "Urdorf",
+"plz": ""
+},
 "us": {
 "lat": 47.35183,
 "lon": 8.72271,
