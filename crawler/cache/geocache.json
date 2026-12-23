@@ -122,6 +122,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"1002 lausanne": {
+"lat": 46.5263,
+"lon": 6.68654,
+"place": "Belmont-sur-Lausanne",
+"plz": ""
+},
 "1003 lausanne": {
 "lat": 46.5263,
 "lon": 6.68654,
@@ -386,6 +392,12 @@
 "lat": 47.50904,
 "lon": 7.52285,
 "place": "Biel-Benken",
+"plz": ""
+},
+"2563 ipsach be": {
+"lat": 47.11517,
+"lon": 7.2325,
+"place": "Ipsach",
 "plz": ""
 },
 "2800 delémont": {
@@ -1071,6 +1083,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"8045 zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
 "8048 zürich": {
 "lat": 47.37721,
 "lon": 8.52731,
@@ -1131,6 +1149,12 @@
 "lat": 47.69952,
 "lon": 8.58338,
 "place": "Beringen",
+"plz": ""
+},
+"8274 tägerwilen": {
+"lat": 47.64475,
+"lon": 9.12913,
+"place": "Tägerwilen",
 "plz": ""
 },
 "8280 kreuzlingen": {
@@ -1248,6 +1272,12 @@
 "place": "Wetzikon",
 "plz": ""
 },
+"8623 wetzikon": {
+"lat": 47.32245,
+"lon": 8.80632,
+"place": "Wetzikon",
+"plz": ""
+},
 "8640 rapperswil": {
 "lat": 47.06637,
 "lon": 7.41499,
@@ -1328,6 +1358,13 @@
 "place": "St. Gallen",
 "plz": ""
 },
+"9030": {
+"lat": 47.4274,
+"lon": 9.31277,
+"place": "Abtwil SG",
+"plz": "9030"
+},
+"9030 abtwil sg": null,
 "9100 herisau": {
 "lat": 47.3804,
 "lon": 9.272,
@@ -1409,6 +1446,12 @@
 "place": "Aarau",
 "plz": ""
 },
+"aargauer seetal": {
+"lat": 47.08166,
+"lon": 8.62742,
+"place": "Sattel",
+"plz": ""
+},
 "affoltern am albis": {
 "lat": 47.28192,
 "lon": 8.44875,
@@ -1484,6 +1527,15 @@
 "anchorage": null,
 "anchorage alaska united states": null,
 "angel steakhouse": null,
+"any location": {
+"lat": 47.58198,
+"lon": 8.74527,
+"place": "Thalheim an der Thur",
+"plz": ""
+},
+"any location canada": null,
+"any location germany": null,
+"any location united states": null,
 "apj remote": null,
 "apj remote remote singapore": null,
 "apj remote remote singapore tokyo prefecture japan": null,
@@ -1505,6 +1557,12 @@
 "lat": 46.8007,
 "lon": 9.69768,
 "place": "Arosa",
+"plz": ""
+},
+"at | wien": {
+"lat": 47.42951,
+"lon": 8.39287,
+"place": "Oetwil an der Limmat",
 "plz": ""
 },
 "athens depot": null,
@@ -1562,6 +1620,7 @@
 "place": "Uster",
 "plz": ""
 },
+"austria belgium france germany ireland netherlands poland united kingdom": null,
 "austria germany": {
 "lat": 47.35183,
 "lon": 8.72271,
@@ -1848,6 +1907,7 @@
 "boston ma new york city ny remote-friendly travel required united states san francisco ca seattle wa washington dc": null,
 "boston ma new york city ny san francisco ca new york city ny seattle wa washington dc": null,
 "boston ma new york city ny san francisco ca seattle wa washington dc": null,
+"boston ma new york city ny san francisco ca washington dc": null,
 "boston ma new york city ny washington dc": null,
 "boston ma remote-friendly travel-required san francisco ca seattle wa new york city ny washington dc": null,
 "boston ma san francisco ca new york city ny": null,
@@ -2058,6 +2118,12 @@
 "place": "Selzach",
 "plz": ""
 },
+"ch | basel": {
+"lat": 47.55455,
+"lon": 7.59027,
+"place": "Basel",
+"plz": ""
+},
 "ch-6010": {
 "lat": 46.53864,
 "lon": 9.95991,
@@ -2109,6 +2175,7 @@
 },
 "chicago il minneapolis mn": null,
 "chicago il united states": null,
+"chicago il usa": null,
 "chicago illinois united states": null,
 "chicago united states": null,
 "chicago united states los angeles united states new york united states": null,
@@ -2281,6 +2348,12 @@
 },
 "costa mesa united states los angeles united states san francisco united states": null,
 "costa rica": null,
+"crissier": {
+"lat": 46.56153,
+"lon": 6.57579,
+"place": "Crissier",
+"plz": ""
+},
 "croatia": {
 "lat": 47.23719,
 "lon": 7.36304,
@@ -2324,6 +2397,7 @@
 },
 "dallas texas united states": null,
 "dallas tx": null,
+"dallas tx usa": null,
 "dallas united states": null,
 "dalry": null,
 "davos": {
@@ -2336,6 +2410,12 @@
 "lat": 47.66504,
 "lon": 9.02954,
 "place": "Berlingen",
+"plz": ""
+},
+"de | mã¼nchen": {
+"lat": 47.03843,
+"lon": 7.4531,
+"place": "Deisswil bei Münchenbuchsee",
 "plz": ""
 },
 "de-berlin": {
@@ -2377,6 +2457,12 @@
 "denmark": null,
 "denmark - copenhagen": null,
 "denver": null,
+"denver co": {
+"lat": 47.37017,
+"lon": 9.46526,
+"place": "Gais",
+"plz": ""
+},
 "denver colorado united states": null,
 "derby": {
 "lat": 46.94796,
@@ -2473,6 +2559,12 @@
 "edinburgh": null,
 "edinburgh scotland united kingdom": null,
 "edinburgh united kingdom": null,
+"eglisau": {
+"lat": 47.57235,
+"lon": 8.52305,
+"place": "Eglisau",
+"plz": ""
+},
 "eindhoven": {
 "lat": 47.00225,
 "lon": 7.10794,
@@ -2488,6 +2580,18 @@
 "plz": ""
 },
 "emea oxford england united kingdom": null,
+"es | barcelona": {
+"lat": 46.90978,
+"lon": 7.12546,
+"place": "Villars-les-Moines",
+"plz": ""
+},
+"es | vigo": {
+"lat": 45.93457,
+"lon": 8.92642,
+"place": "Vico Morcote",
+"plz": ""
+},
 "eschenbach": {
 "lat": 47.12578,
 "lon": 8.31018,
@@ -2647,6 +2751,12 @@
 "germany - frankfurt": null,
 "germany - frankfurt am main": null,
 "germany - munich": null,
+"glarus": {
+"lat": 47.10642,
+"lon": 9.07922,
+"place": "Glarus Nord",
+"plz": ""
+},
 "gontenschwil": {
 "lat": 47.2657,
 "lon": 8.14294,
@@ -2807,6 +2917,9 @@
 "place": "Illnau-Effretikon",
 "plz": ""
 },
+"in deiner wohnregion": null,
+"in deiner wohnregion aargau": null,
+"in deiner wohnregion luzern": null,
 "india": {
 "lat": 47.00225,
 "lon": 7.10794,
@@ -2914,6 +3027,7 @@
 "itasca": null,
 "jakarta": null,
 "jakarta indonesia": null,
+"japan": null,
 "japan - osaka": null,
 "japan - tokyo": {
 "lat": 47.51548,
@@ -3381,6 +3495,13 @@
 "place": "Meilen",
 "plz": ""
 },
+"milwaukee": {
+"lat": 47.23336,
+"lon": 8.38775,
+"place": "Mühlau",
+"plz": ""
+},
+"milwaukee wi usa": null,
 "minneapolis": {
 "lat": 46.02992,
 "lon": 8.91982,
@@ -3452,6 +3573,12 @@
 "plz": ""
 },
 "munich": null,
+"munich / deu": {
+"lat": 45.97711,
+"lon": 8.91357,
+"place": "Collina d'Oro",
+"plz": ""
+},
 "munich germany": null,
 "mã¼nchen": {
 "lat": 46.28719,
@@ -3556,6 +3683,14 @@
 "plz": ""
 },
 "nigeria": null,
+"nl": {
+"lat": 47.42871,
+"lon": 7.41855,
+"place": "Kleinlützel",
+"plz": ""
+},
+"nl amersfoort - recruitnow": null,
+"nl | amersfoort - recruitnow": null,
 "north america": null,
 "north america united states of america": null,
 "north carolina": null,
@@ -3771,6 +3906,8 @@
 },
 "pristina": null,
 "pristina kosovo": null,
+"provo": null,
+"provo ut on-site": null,
 "pruntrut": {
 "lat": 47.42101,
 "lon": 7.0684,
@@ -3817,6 +3954,12 @@
 "place": "Bern",
 "plz": ""
 },
+"region frauenfeld": {
+"lat": 47.55665,
+"lon": 8.90656,
+"place": "Frauenfeld",
+"plz": ""
+},
 "region fribourg, unterwallis, waadt lavaux-gebiet": null,
 "region zürich": {
 "lat": 47.37721,
@@ -3830,6 +3973,7 @@
 "place": "Reinach",
 "plz": ""
 },
+"reinbek": null,
 "remote": null,
 "remote (amsterdam": null,
 "remote (australia)": null,
@@ -3876,6 +4020,13 @@
 "place": "Zugo",
 "plz": ""
 },
+"remote de - bayern": {
+"lat": 46.1946,
+"lon": 8.81975,
+"place": "Brione sopra Minusio",
+"plz": ""
+},
+"remote de - berlin": null,
 "remote france": {
 "lat": 46.68638,
 "lon": 6.64669,
@@ -3891,6 +4042,12 @@
 "place": "Guiin",
 "plz": ""
 },
+"remote hamburg": {
+"lat": 46.7898,
+"lon": 7.60079,
+"place": "Heimberg",
+"plz": ""
+},
 "remote india": {
 "lat": 47.00225,
 "lon": 7.10794,
@@ -3900,6 +4057,7 @@
 "remote israel": null,
 "remote job": null,
 "remote netherlands": null,
+"remote niedersachsen": null,
 "remote pakistan": null,
 "remote peru": {
 "lat": 47.19372,
@@ -4095,6 +4253,7 @@
 "san francisco ca hybrid": null,
 "san francisco ca new york city ny": null,
 "san francisco ca new york city ny seattle wa": null,
+"san francisco ca new york city ny seattle wa washington dc": null,
 "san francisco ca new york city ny washington dc": null,
 "san francisco ca seattle wa": null,
 "san francisco ca seattle wa new york city ny washington dc": null,
@@ -4517,6 +4676,7 @@
 "place": "Bedretto",
 "plz": ""
 },
+"to be updated - german": null,
 "tokyo": {
 "lat": 47.51548,
 "lon": 9.4254,
@@ -4565,6 +4725,12 @@
 "plz": ""
 },
 "tromsø troms norway": null,
+"trondheim / nor": {
+"lat": 47.10642,
+"lon": 9.07922,
+"place": "Glarus Nord",
+"plz": ""
+},
 "turkey": null,
 "uk": {
 "lat": 46.31306,
@@ -4659,6 +4825,12 @@
 },
 "us darlington pa warehouse": null,
 "us, darlington, pa (warehouse)": null,
+"us-remote": {
+"lat": 46.74817,
+"lon": 6.53831,
+"place": "Valeyres-sous-Rances",
+"plz": ""
+},
 "us-remote-california": {
 "lat": 46.74817,
 "lon": 6.53831,
@@ -4688,6 +4860,12 @@
 "victoria": null,
 "victoria australia remote-friendly australia": null,
 "vienna": null,
+"vienna / aut": {
+"lat": 46.48495,
+"lon": 6.42,
+"place": "Etoy",
+"plz": ""
+},
 "vienna austria": {
 "lat": 47.35183,
 "lon": 8.72271,
@@ -4785,6 +4963,13 @@
 },
 "west palm beach": null,
 "west palm beach florida united states": null,
+"weybridge": {
+"lat": 46.75822,
+"lon": 7.96454,
+"place": "Oberried am Brienzersee",
+"plz": ""
+},
+"weybridge england": null,
 "wien": {
 "lat": 47.58198,
 "lon": 8.74527,
@@ -4813,11 +4998,23 @@
 "place": "Wohlen bei Bern",
 "plz": ""
 },
+"wollerau / ch": {
+"lat": 47.186,
+"lon": 8.69715,
+"place": "Wollerau",
+"plz": ""
+},
 "xxx": null,
 "xxx region fribourg, unterwallis, waadt lavaux-gebiet": null,
 "xxx xxx region fribourg unterwallis waadt lavaux-gebiet": null,
 "york": null,
 "york united kingdom": null,
+"zagreb / hr": {
+"lat": 46.60949,
+"lon": 6.82491,
+"place": "Rue",
+"plz": ""
+},
 "zsa iwb": {
 "lat": 46.63541,
 "lon": 6.31429,
@@ -4861,6 +5058,8 @@
 "place": "Zürich",
 "plz": ""
 },
+"zürich und umgebung": null,
+"zürich und umgebung zürich": null,
 "zürich-flughafen": {
 "lat": 47.37721,
 "lon": 8.52731,
@@ -4878,5 +5077,7 @@
 "lon": 7.10794,
 "place": "Anet",
 "plz": ""
-}
+},
+"übergreifender austausch deutschland agile kreative": null,
+"übergreifender austausch schweiz": null
 }
