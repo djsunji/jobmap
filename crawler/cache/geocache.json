@@ -170,6 +170,12 @@
 "place": "Gland",
 "plz": ""
 },
+"1202 genève": {
+"lat": 46.20456,
+"lon": 6.14246,
+"place": "Genève",
+"plz": ""
+},
 "1204 genf": {
 "lat": 46.20456,
 "lon": 6.14246,
@@ -504,6 +510,12 @@
 "place": "Rüegsau",
 "plz": ""
 },
+"3550 langnau im emmental": {
+"lat": 46.95475,
+"lon": 7.80446,
+"place": "Langnau im Emmental",
+"plz": ""
+},
 "3627 heimberg": {
 "lat": 46.7898,
 "lon": 7.60079,
@@ -622,6 +634,12 @@
 "lat": 47.43581,
 "lon": 7.5302,
 "place": "Zwingen",
+"plz": ""
+},
+"4242 laufen": {
+"lat": 47.6693,
+"lon": 8.65018,
+"place": "Laufen-Uhwiesen",
 "plz": ""
 },
 "4303 kaiseraugst": {
@@ -1452,6 +1470,12 @@
 "place": "Sattel",
 "plz": ""
 },
+"adliswil": {
+"lat": 47.30827,
+"lon": 8.52527,
+"place": "Adliswil",
+"plz": ""
+},
 "affoltern am albis": {
 "lat": 47.28192,
 "lon": 8.44875,
@@ -1567,6 +1591,7 @@
 },
 "athens depot": null,
 "atlanta": null,
+"atlanta ga usa": null,
 "atlanta georgia united states": null,
 "atlanta united states": null,
 "aubonne": {
@@ -1682,6 +1707,7 @@
 "plz": ""
 },
 "barcelona barcelona spain": null,
+"barcelona barcelona spain bergamo depot bilbao bizkaia spain edinburgh scotland united kingdom lisboa lisboa portugal los angeles california united states madrid spain milano milano italy münchen bayern germany olbia-tempio italy porto porto portugal reykjavík reykjavík iceland tromsø troms norway vancouver british columbia canada venezia venezia italy": null,
 "barcelona barcelona spain berlin berlin germany frankfurt am main hesse germany london england united kingdom madrid madrid spain prague czech republic roma rome italy": null,
 "barcelona catalonia": null,
 "barcelona spain": null,
@@ -2270,6 +2296,12 @@
 "place": "Kallnach",
 "plz": ""
 },
+"clinic leeuwarden": {
+"lat": 47.00727,
+"lon": 7.21738,
+"place": "Kallnach",
+"plz": ""
+},
 "clinic mã¼nster": {
 "lat": 46.28719,
 "lon": 9.15134,
@@ -2473,6 +2505,7 @@
 "derby london manchester motherwell york": null,
 "detroit": null,
 "detroit united states": null,
+"deutschland": null,
 "diessenhofen": {
 "lat": 47.67936,
 "lon": 8.72605,
@@ -2877,6 +2910,7 @@
 },
 "houston": null,
 "houston texas united states": null,
+"houston tx": null,
 "hungary": null,
 "hungary - budapest": null,
 "hybrid": null,
@@ -3185,6 +3219,12 @@
 "krakow": null,
 "krakow poland poznan poland warsaw poland wroclaw poland": null,
 "kriens": {
+"lat": 47.01633,
+"lon": 8.25973,
+"place": "Kriens",
+"plz": ""
+},
+"kriens-obernau": {
 "lat": 47.01633,
 "lon": 8.25973,
 "place": "Kriens",
@@ -3509,6 +3549,12 @@
 "plz": ""
 },
 "minneapolis minnesota united states": null,
+"minneapolis mn": {
+"lat": 46.66292,
+"lon": 9.08733,
+"place": "Lumnezia",
+"plz": ""
+},
 "minneapolis united states": null,
 "minnesota": {
 "lat": 46.90978,
@@ -4055,6 +4101,12 @@
 "plz": ""
 },
 "remote israel": null,
+"remote italy": {
+"lat": 47.2746,
+"lon": 8.71821,
+"place": "Oetwil am See",
+"plz": ""
+},
 "remote job": null,
 "remote netherlands": null,
 "remote niedersachsen": null,
@@ -4627,6 +4679,12 @@
 "tel aviv-yafo": null,
 "tel aviv-yafo tel aviv district israel": null,
 "tel aviv-yafo tel aviv district israel united kingdom": null,
+"tenniken": {
+"lat": 47.43285,
+"lon": 7.81521,
+"place": "Tenniken",
+"plz": ""
+},
 "teufen": {
 "lat": 47.39235,
 "lon": 9.38941,
@@ -5070,6 +5128,12 @@
 "lat": 47.27493,
 "lon": 8.60225,
 "place": "Zürichsee",
+"plz": ""
+},
+"ãsterreich": {
+"lat": 47.59747,
+"lon": 8.46832,
+"place": "Wasterkingen",
 "plz": ""
 },
 "índia": {
