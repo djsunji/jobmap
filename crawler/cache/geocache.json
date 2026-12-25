@@ -2747,6 +2747,12 @@
 "place": "Genf",
 "plz": ""
 },
+"genã¨ve": {
+"lat": 47.39235,
+"lon": 7.1244,
+"place": "Courgenay",
+"plz": ""
+},
 "genève": {
 "lat": 46.20456,
 "lon": 6.14246,
@@ -4504,6 +4510,12 @@
 "lat": 46.11181,
 "lon": 6.96015,
 "place": "Salvan",
+"plz": ""
+},
+"solothurn (so)": {
+"lat": 47.20806,
+"lon": 7.5298,
+"place": "Solothurn",
 "plz": ""
 },
 "solothurn, aargau": {
