@@ -570,6 +570,13 @@
 "place": "Sierre",
 "plz": ""
 },
+"4051": {
+"lat": 47.55421,
+"lon": 7.58671,
+"place": "Basel",
+"plz": "4051"
+},
+"4051 aargau": null,
 "4051 basel": {
 "lat": 47.55455,
 "lon": 7.59027,
@@ -1089,6 +1096,12 @@
 "place": "Zürich",
 "plz": ""
 },
+"8022 zürich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zürich",
+"plz": ""
+},
 "8032 zürich": {
 "lat": 47.37721,
 "lon": 8.52731,
@@ -1266,6 +1279,13 @@
 "plz": "8442"
 },
 "8442 hettlingen ch": null,
+"8500": {
+"lat": 47.56046,
+"lon": 8.90378,
+"place": "Frauenfeld",
+"plz": "8500"
+},
+"8500 thurgau": null,
 "8600 dübendorf": {
 "lat": 47.38813,
 "lon": 8.61664,
@@ -1444,6 +1464,13 @@
 "place": "Zuzwil",
 "plz": ""
 },
+"9565": {
+"lat": 47.54842,
+"lon": 9.1092,
+"place": "Rothenhausen",
+"plz": "9565"
+},
+"9565 thurgau": null,
 "9th arrondissement of paris": null,
 "9th arrondissement of paris 75009 paris france": null,
 "aachen germany": {
@@ -1814,6 +1841,7 @@
 "plz": ""
 },
 "belgium - brussels": null,
+"bengaluru": null,
 "bengaluru india": {
 "lat": 47.00225,
 "lon": 7.10794,
@@ -2421,6 +2449,14 @@
 "place": "Zug",
 "plz": ""
 },
+"dach": {
+"lat": 47.6599,
+"lon": 8.62588,
+"place": "Dachsen",
+"plz": ""
+},
+"dach flexible remote": null,
+"dach, flexible/remote": null,
 "dallas": {
 "lat": 46.92584,
 "lon": 6.94079,
@@ -2774,6 +2810,7 @@
 "georgia north carolina south carolina": null,
 "georgia united states": null,
 "germany": null,
+"germany (remote)": null,
 "germany - berlin": {
 "lat": 47.66504,
 "lon": 9.02954,
@@ -2790,6 +2827,7 @@
 "germany - frankfurt": null,
 "germany - frankfurt am main": null,
 "germany - munich": null,
+"germany remote": null,
 "glarus": {
 "lat": 47.10642,
 "lon": 9.07922,
@@ -3572,6 +3610,12 @@
 "missouri - kansas city": null,
 "mit guter verkehrsanbindung": null,
 "mit guter verkehrsanbindung modern ausgestatteten arbeitspl": null,
+"mittelland": {
+"lat": 46.62746,
+"lon": 8.86949,
+"place": "Medel (Lucmagn)",
+"plz": ""
+},
 "monthey": {
 "lat": 46.2439,
 "lon": 6.95421,
@@ -5007,6 +5051,12 @@
 "lat": 47.3804,
 "lon": 8.02389,
 "place": "Eppenberg-Wöschnau",
+"plz": ""
+},
+"washington d.c.": {
+"lat": 45.97711,
+"lon": 8.91357,
+"place": "Collina d'Oro",
 "plz": ""
 },
 "washington dc": {
