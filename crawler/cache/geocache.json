@@ -388,6 +388,7 @@
 "plz": ""
 },
 "2027 industriekaufmann": null,
+"2027 teilen": null,
 "2502 biel": {
 "lat": 47.50904,
 "lon": 7.52285,
@@ -1464,6 +1465,12 @@
 "place": "Zuzwil",
 "plz": ""
 },
+"9534 gähwil": {
+"lat": 47.10642,
+"lon": 9.07922,
+"place": "Glarus Nord",
+"plz": ""
+},
 "9565": {
 "lat": 47.54842,
 "lon": 9.1092,
@@ -1597,6 +1604,7 @@
 "plz": ""
 },
 "argentina chile costa rica mexico philippines uruguay": null,
+"argentina chile dominican republic ecuador latin america mexico uruguay": null,
 "arizona": {
 "lat": 46.78787,
 "lon": 7.22892,
@@ -1747,6 +1755,12 @@
 "barranquilla colombia bogota colombia cali colombia medellin colombia mexico city mexico": null,
 "barranquilla colombia bogota colombia medellin colombia mexico city mexico": null,
 "basel": {
+"lat": 47.55455,
+"lon": 7.59027,
+"place": "Basel",
+"plz": ""
+},
+"basel basel-stadt": {
 "lat": 47.55455,
 "lon": 7.59027,
 "place": "Basel",
@@ -2061,6 +2075,12 @@
 "plz": ""
 },
 "brussels-capital belgium": null,
+"brã¼gg be": {
+"lat": 47.19372,
+"lon": 7.23858,
+"place": "Péry-La Heutte",
+"plz": ""
+},
 "bucharest": null,
 "bucharest romania": null,
 "budapest": null,
@@ -2899,6 +2919,12 @@
 "place": "Gurwolf",
 "plz": ""
 },
+"gã¼mligen": {
+"lat": 47.37017,
+"lon": 9.46526,
+"place": "Gais",
+"plz": ""
+},
 "göteborg": {
 "lat": 46.86447,
 "lon": 6.48928,
@@ -2920,6 +2946,8 @@
 "plz": ""
 },
 "hamburg hamburg germany": null,
+"hartford": null,
+"hartford united states": null,
 "headquarters (capelle aan den ijssel)": null,
 "headquarters capelle aan den ijssel": null,
 "helsinki": {
@@ -3125,6 +3153,12 @@
 "lat": 47.22957,
 "lon": 8.85979,
 "place": "Rapperswil-Jona",
+"plz": ""
+},
+"jona st. gallen": {
+"lat": 47.42358,
+"lon": 9.38851,
+"place": "St. Gallen",
 "plz": ""
 },
 "jona st. gallen wettingen aargau": null,
@@ -3685,6 +3719,12 @@
 "mã¼nchen - neubiberg": null,
 "mã¼nchen obersendling kistlerhofstraãe": null,
 "mã¼nchen obersendling plinganserstraãe": null,
+"mã¼ntschemier": {
+"lat": 46.99752,
+"lon": 6.73092,
+"place": "Les Ponts-de-Martel",
+"plz": ""
+},
 "mönchaltorf": {
 "lat": 47.31098,
 "lon": 8.71926,
@@ -3728,6 +3768,7 @@
 },
 "new jersey - princeton": null,
 "new jersey new york": null,
+"new jersey united states": null,
 "new jersey united states new york new york united states": null,
 "new mexico": {
 "lat": 46.87417,
@@ -3873,6 +3914,7 @@
 "place": "Auswil",
 "plz": ""
 },
+"oslo oslo norway": null,
 "ostschweiz": null,
 "ostschweiz sankt gallen": null,
 "oxford": null,
@@ -3975,6 +4017,13 @@
 "place": "Brüttelen",
 "plz": ""
 },
+"porto": {
+"lat": 47.11543,
+"lon": 7.25774,
+"place": "Port",
+"plz": ""
+},
+"porto porto portugal": null,
 "portugal": {
 "lat": 46.88255,
 "lon": 9.78952,
@@ -4556,18 +4605,26 @@
 "place": "Salvan",
 "plz": ""
 },
+"solothurn": {
+"lat": 47.20806,
+"lon": 7.5298,
+"place": "Solothurn",
+"plz": ""
+},
 "solothurn (so)": {
 "lat": 47.20806,
 "lon": 7.5298,
 "place": "Solothurn",
 "plz": ""
 },
+"solothurn basel-stadt": null,
 "solothurn, aargau": {
 "lat": 47.20806,
 "lon": 7.5298,
 "place": "Solothurn",
 "plz": ""
 },
+"solothurn, basel-stadt": null,
 "south africa": null,
 "south korea": {
 "lat": 46.83236,
@@ -5148,6 +5205,12 @@
 "plz": ""
 },
 "zurich": {
+"lat": 47.37721,
+"lon": 8.52731,
+"place": "Zurich",
+"plz": ""
+},
+"zurich office": {
 "lat": 47.37721,
 "lon": 8.52731,
 "place": "Zurich",
