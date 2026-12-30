@@ -1391,6 +1391,13 @@
 "place": "St. Gallen",
 "plz": ""
 },
+"9015": {
+"lat": 47.41034,
+"lon": 9.30892,
+"place": "St. Gallen",
+"plz": "9015"
+},
+"9015 st. gallen-winkeln": null,
 "9016 st. gallen": {
 "lat": 47.42358,
 "lon": 9.38851,
@@ -1426,6 +1433,12 @@
 "lat": 47.40329,
 "lon": 9.6377,
 "place": "Widnau",
+"plz": ""
+},
+"9444 diepoldsau": {
+"lat": 47.38515,
+"lon": 9.64731,
+"place": "Diepoldsau",
 "plz": ""
 },
 "9451": {
@@ -2225,6 +2238,12 @@
 "place": "Schwanden bei Brienz",
 "plz": ""
 },
+"ch-sirnach": {
+"lat": 47.45344,
+"lon": 8.99903,
+"place": "Sirnach",
+"plz": ""
+},
 "charlotte": {
 "lat": 46.64758,
 "lon": 7.08038,
@@ -2858,6 +2877,12 @@
 "lat": 47.2657,
 "lon": 8.14294,
 "place": "Gontenschwil",
+"plz": ""
+},
+"gossau": {
+"lat": 47.30178,
+"lon": 8.76711,
+"place": "Gossau",
 "plz": ""
 },
 "gothenburg sweden": {
@@ -3710,6 +3735,12 @@
 "plz": ""
 },
 "munich germany": null,
+"muttenz": {
+"lat": 47.52327,
+"lon": 7.6465,
+"place": "Muttenz",
+"plz": ""
+},
 "mã¼nchen": {
 "lat": 46.28719,
 "lon": 9.15134,
@@ -3998,6 +4029,7 @@
 "plz": ""
 },
 "poland - cracow": null,
+"poland - cracow poland - warsaw": null,
 "poland - warsaw": {
 "lat": 46.78227,
 "lon": 7.84805,
@@ -5028,6 +5060,13 @@
 },
 "vancouver": null,
 "vancouver british columbia canada": null,
+"venezia": {
+"lat": 46.30674,
+"lon": 6.87442,
+"place": "Vionnaz",
+"plz": ""
+},
+"venezia venezia italy": null,
 "victoria": null,
 "victoria australia remote-friendly australia": null,
 "vienna": null,
@@ -5179,6 +5218,12 @@
 "lat": 47.186,
 "lon": 8.69715,
 "place": "Wollerau",
+"plz": ""
+},
+"wädenswil": {
+"lat": 47.20575,
+"lon": 8.64943,
+"place": "Wädenswil",
 "plz": ""
 },
 "xxx": null,
