@@ -176,6 +176,12 @@
 "place": "Genève",
 "plz": ""
 },
+"1203 genève": {
+"lat": 46.20456,
+"lon": 6.14246,
+"place": "Genève",
+"plz": ""
+},
 "1204 genf": {
 "lat": 46.20456,
 "lon": 6.14246,
@@ -5235,6 +5241,12 @@
 "lat": 46.60949,
 "lon": 6.82491,
 "place": "Rue",
+"plz": ""
+},
+"zofingen": {
+"lat": 47.29136,
+"lon": 7.95814,
+"place": "Zofingen",
 "plz": ""
 },
 "zsa iwb": {
