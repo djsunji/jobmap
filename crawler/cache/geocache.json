@@ -219,6 +219,12 @@
 "plz": "1213"
 },
 "1213 petit-lancy": null,
+"1215 genf": {
+"lat": 46.20456,
+"lon": 6.14246,
+"place": "Genf",
+"plz": ""
+},
 "1215 meyrin": {
 "lat": 46.23215,
 "lon": 6.07614,
@@ -1771,6 +1777,7 @@
 "place": "Berneck",
 "plz": ""
 },
+"barranquilla colombia bogota colombia cali colombia medellin colombia": null,
 "barranquilla colombia bogota colombia cali colombia medellin colombia mexico city mexico": null,
 "barranquilla colombia bogota colombia medellin colombia mexico city mexico": null,
 "basel": {
@@ -2386,6 +2393,12 @@
 "lat": 47.00727,
 "lon": 7.21738,
 "place": "Kallnach",
+"plz": ""
+},
+"clinic zwolle": {
+"lat": 47.44903,
+"lon": 8.81491,
+"place": "Zell",
 "plz": ""
 },
 "college park": {
@@ -4020,6 +4033,8 @@
 "plz": ""
 },
 "pisa pisa italy": null,
+"pittsburgh": null,
+"pittsburgh pa usa": null,
 "plainsboro": {
 "lat": 46.68656,
 "lon": 6.89064,
@@ -4245,6 +4260,7 @@
 "plz": ""
 },
 "remote job": null,
+"remote massachusetts usa": null,
 "remote netherlands": null,
 "remote niedersachsen": null,
 "remote pakistan": null,
@@ -4276,6 +4292,7 @@
 },
 "remote us ohio": null,
 "remote us washington dc": null,
+"remote virginia usa": null,
 "remote-austria": {
 "lat": 47.35183,
 "lon": 8.72271,
@@ -4677,6 +4694,12 @@
 "lat": 47.41796,
 "lon": 8.36297,
 "place": "Spreitenbach",
+"plz": ""
+},
+"st-lã©gier-chiã©saz": {
+"lat": 46.76138,
+"lon": 7.54221,
+"place": "Forst-Längenbühl",
 "plz": ""
 },
 "st. gallen": {
