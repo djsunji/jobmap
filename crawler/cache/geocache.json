@@ -1933,6 +1933,12 @@
 "place": "Bern",
 "plz": ""
 },
+"bern, solothurn": {
+"lat": 47.20806,
+"lon": 7.5298,
+"place": "Solothurn",
+"plz": ""
+},
 "biberist": {
 "lat": 47.1813,
 "lon": 7.55554,
@@ -2745,6 +2751,12 @@
 "lat": 46.93037,
 "lon": 7.56969,
 "place": "Worb",
+"plz": ""
+},
+"fenil-sur-corsier": {
+"lat": 46.4938,
+"lon": 6.87153,
+"place": "Corsier-sur-Vevey",
 "plz": ""
 },
 "field based - germany": null,
@@ -3725,6 +3737,12 @@
 "lat": 47.01114,
 "lon": 7.48706,
 "place": "Moosseedorf",
+"plz": ""
+},
+"morges": {
+"lat": 46.47904,
+"lon": 6.51307,
+"place": "Morges",
 "plz": ""
 },
 "morrisville": {
